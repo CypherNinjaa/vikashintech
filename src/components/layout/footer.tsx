@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Container, Label, Rule } from "@/components/primitives";
 import { LocalTime } from "@/components/layout/local-time";
+import { GitHubActivity } from "@/components/live/github-activity";
 import { navigation, site, socialList } from "@/data/site";
 
 export function Footer() {
@@ -60,11 +61,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-tag text-ink-faint">
-            © {year} {site.name}
-          </p>
-          <LocalTime />
+        <div className="mt-12 border-t border-rule pt-6">
+          {/* Live, cached hourly. Proves the site is maintained rather than
+              frozen — and every figure is verifiable by clicking through. */}
+          <GitHubActivity />
+
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-mono text-tag text-ink-faint">
+              © {year} {site.name}
+            </p>
+            <LocalTime />
+          </div>
         </div>
       </Container>
     </footer>

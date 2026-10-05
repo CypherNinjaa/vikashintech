@@ -57,16 +57,27 @@ export function Section({
         <div className="lg:grid lg:grid-cols-12 lg:gap-8">
           {label ? (
             <header className="mb-10 lg:col-span-2 lg:mb-0">
-              <Label>
+              {/*
+                Inline with a connecting rule on mobile, where it sits above the
+                content as a heading. Stacked in the margin on lg, where it is
+                marginalia — the number reads as a folio, and "SELECTED WORK"
+                breaking onto its own line is then deliberate rather than a
+                cramped wrap.
+              */}
+              <Label className="flex items-baseline gap-2 lg:flex-col lg:gap-1.5">
                 {index ? (
                   <>
                     <span className="text-ink-faint">{index}</span>
-                    <span className="mx-2 text-ink-faint" aria-hidden>
+                    <span className="text-ink-faint lg:hidden" aria-hidden>
                       ──
                     </span>
+                    <span
+                      aria-hidden
+                      className="hidden h-px w-5 bg-rule-strong lg:block"
+                    />
                   </>
                 ) : null}
-                {label}
+                <span className="lg:text-pretty">{label}</span>
               </Label>
             </header>
           ) : null}

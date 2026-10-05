@@ -19,7 +19,7 @@ export default function Home() {
       {/* ── HERO ───────────────────────────────────────────────────────────
           Asymmetric: text sits in columns 1–9, leaving 10–12 as deliberate
           negative space rather than centring everything. */}
-      <section className="pt-20 pb-(--spacing-section) sm:pt-28">
+      <section className="pt-20 pb-20 sm:pt-28 sm:pb-24">
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-9">

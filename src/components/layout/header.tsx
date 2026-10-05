@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { navigation, site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { CommandHint } from "@/components/command/command-hint";
 
 export function Header() {
   const pathname = usePathname();
@@ -55,6 +56,8 @@ export function Header() {
           </nav>
 
           <span aria-hidden className="mx-1 h-4 w-px bg-rule" />
+
+          <CommandHint />
 
           <ThemeToggle />
         </div>

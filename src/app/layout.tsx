@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { CommandPalette } from "@/components/command/command-palette";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -100,6 +101,8 @@ export default function RootLayout({
             </main>
             <Footer />
           </div>
+
+          <CommandPalette />
         </ThemeProvider>
 
         <script

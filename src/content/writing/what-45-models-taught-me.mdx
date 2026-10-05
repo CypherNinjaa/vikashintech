@@ -1,0 +1,185 @@
+The residency logbook I built for the emergency medicine department at AIIMS
+Patna ended up with forty-five Prisma models. The first version of that schema
+had five.
+
+Both were defensible. The department assesses residents across an enormous
+surface: paediatric and adult clinical skills, case logs, procedure logs,
+diagnostic skills, imaging, transport runs, consent conversations, bad-news
+delivery, seminars, journal clubs, thesis progress, disaster drills, quality
+improvement projects. Roughly forty distinct kinds of record, and every one of
+them is "a thing a resident did that a faculty member signs".
+
+That last sentence is the entire argument for the generic schema, and it is a
+good argument.
+
+## The five-model version
+
+```prisma
+enum LogKind {
+  PROCEDURE
+  CASE
+  DIAGNOSTIC_SKILL
+  TRANSPORT
+  SEMINAR
+  // …thirty-five more
+}
+
+model LogEntry {
+  id          String    @id @default(cuid())
+  studentId   String
+  kind        LogKind
+  performedOn DateTime
+  payload     Json
+  signedAt    DateTime?
+  student     Student   @relation(fields: [studentId], references: [id])
+
+  @@index([studentId, kind, performedOn])
+}
+```
+
+One table, one index, and a new record type is an enum member plus a validation
+schema — no migration, no deploy coupling, no second place to update. I have
+shipped this shape before and it is genuinely the right answer when records are
+written once and read back whole.
+
+These records are not read back whole. They are counted, grouped, filtered by
+competency level, and aggregated into the report the department uses to decide
+whether somebody has completed a residency.
+
+## What the difference actually looks like
+
+Two of the forty-five, reduced to the fields that carry the argument:
+
+```prisma
+model ProcedureLog {
+  id           String            @id @default(cuid())
+  studentId    String
+  category     ProcedureCategory // 48 of these
+  indication   String
+  supervision  SupervisionLevel  // observed | assisted | performed | taught
+  complication String?
+  performedOn  DateTime
+
+  @@index([studentId, category])
+}
+
+model PaediatricClinicalSkill {
+  id          String     @id @default(cuid())
+  studentId   String
+  skill       PaedSkill
+  ageBand     AgeBand    // neonate | infant | child | adolescent
+  competency  Competency // a different scale, four points rather than five
+  performedOn DateTime
+
+  @@index([studentId, skill, competency])
+}
+```
+
+`supervision` and `competency` are separate enums because the department grades
+those two things on separate scales. `ageBand` is required on one and
+meaningless on the other. In the JSON version both are strings in an object,
+validated at the edge by whichever handler remembered to, and invisible to the
+query planner.
+
+## What explicit modelling bought
+
+Three things, in ascending order of how much I came to care about them.
+
+Generated types, which everybody mentions first and which matter least. A report
+that reads `competency` off a procedure log fails to compile instead of
+returning `undefined` in production. Real, but a per-kind validation schema gets
+you most of the way there without forty-five tables.
+
+Constraints the database enforces whether or not the application is having a
+good day. An invalid competency level is rejected by the enum type. A duplicate
+procedure for the same resident on the same date is rejected by a unique index.
+With a JSON payload none of that is expressible: Postgres will cheerfully store
+`{"competency": "banana"}`, and the bad row gets discovered six months later by
+a report that silently undercounts.
+
+Aggregation, which is where the forty extra models paid for themselves. The
+question the department asks constantly is some variant of "who is behind":
+
+```sql
+select
+  pl."student_id",
+  pl.category,
+  count(*) filter (where pl.supervision = 'PERFORMED') as independent,
+  count(*)                                             as logged
+from "ProcedureLog" pl
+where pl."performed_on" >= date_trunc('year', now())
+group by pl."student_id", pl.category
+having count(*) filter (where pl.supervision = 'PERFORMED') < 5;
+```
+
+Against the generic table the same question becomes a filter on
+`payload->>'supervision'`, over a table holding every record type in the
+department, with no column statistics the planner can use — unless I add an
+expression index for each key I care about, at which point I am hand-rolling a
+schema anyway, badly, in a place nobody will think to look.
+
+## What it cost
+
+Migrations. Every new record type is a schema change and a deploy rather than a
+config row. For a department that adds an assessment instrument once a year,
+fine. For a product whose tenants each want their own log type, disqualifying.
+
+Length. One `schema.prisma` holding forty-five models is long enough that
+finding something is a grep, not a read. It is coherent but not navigable.
+Splitting it by bounded context — training records, assessment, scheduling,
+identity — would fix that without changing a single column.
+
+And the real cost: repeated shape. All forty-five carry a `studentId`, a
+`performedOn`, a path to their review, and the same ownership boilerplate.
+Prisma has no inheritance, so there is nothing to factor out. Change the
+ownership rule and you change forty-five models, and the compiler only catches
+the ones where you got a type wrong — not the one you forgot.
+
+Worse, "every record for this resident, newest first" is a screen the app
+obviously needs, and it is forty-five queries merged in application code or a
+hand-written `union all` that has to be edited whenever a model is added. The
+generic table answers it with one `order by`.
+
+## The seam I put in the wrong place
+
+The lesson is not that explicit won. It is that I drew one line across the whole
+schema when the schema has two halves that wanted opposite answers.
+
+The *differences* between record types deserved explicit modelling: fields,
+scales, constraints, the things a report groups by. The *sameness* did not.
+Ownership, timestamps and review are identical across all forty-five, and I
+modelled them forty-five times instead of once.
+
+Review is where that bit. A review record has to point at the thing it reviews,
+and Prisma has no polymorphic relation. So the options were a generic review
+keyed by a type discriminator plus an id — which cannot have a foreign key, so
+the referential integrity I bought in the log tables gets handed straight back
+at the review table — or one review table with forty-five nullable foreign keys
+and a constraint that exactly one is set.
+
+Unattractive as it is, I would take the second now:
+
+```sql
+alter table "FacultyReview"
+  add constraint exactly_one_subject check (
+    (("procedure_log_id"      is not null)::int
+   + ("paediatric_skill_id"   is not null)::int
+   + ("transport_log_id"      is not null)::int
+   -- …forty-two more
+    ) = 1
+  );
+```
+
+Forty-five mostly-null columns and a constraint nobody enjoys reading. But every
+pointer is a real foreign key, and the database refuses an orphaned review. The
+discriminator version reads better in the schema file and relies on the
+application never making a mistake, which is a promise no application keeps.
+
+## The line I would draw now
+
+Model explicitly whatever the database must enforce or a report must group by.
+Keep generic whatever is only written once and read back whole.
+
+Forty-five was not too many models. It was about right for the half of the
+problem that was genuinely forty-five different things, and about forty-four too
+many for the half that was one thing.

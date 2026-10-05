@@ -4,6 +4,15 @@
    COLOR — OKLCH throughout, so light and dark are perceptually matched
    rather than eyeballed. Light is the default; dark is equally considered.
 
+   Every lightness below was SOLVED for a WCAG target, not picked by eye —
+   `node scripts/solve-contrast.mjs` finds the L that hits a given ratio at a
+   fixed hue and chroma. Measured ratios are in the comments; re-verify with
+   `npm run check:contrast` after any change.
+
+   The three ink levels are deliberately spread (18 / 7.5 / 4.6 in light,
+   17.4 / 6.9 / 4.6 in dark) so the hierarchy stays legible as a hierarchy.
+   Lifting only the faintest level to AA would have collapsed it into muted.
+
    Raw values live on :root / .dark. The @theme inline block below maps them
    onto Tailwind utilities, so `bg-paper` follows the active mode for free.
    ─────────────────────────────────────────────────────────────────────────── */
@@ -14,18 +23,19 @@
   --paper-raised: oklch(1 0 0);
   --paper-sunk: oklch(0.962 0.005 85);
 
-  --ink: oklch(0.18 0.008 60);
-  --ink-muted: oklch(0.52 0.008 60);
-  --ink-faint: oklch(0.7 0.006 60);
+  --ink: oklch(0.18 0.008 60); /* 18.0:1 — body */
+  --ink-muted: oklch(0.4386 0.008 60); /*  7.5:1 — secondary prose */
+  --ink-faint: oklch(0.5529 0.006 60); /*  4.6:1 — meta, tags, dates */
 
-  --rule: oklch(0.9 0.005 70);
-  --rule-strong: oklch(0.82 0.006 70);
+  --rule: oklch(0.9 0.005 70); /* decorative divider — exempt */
+  --rule-strong: oklch(0.6585 0.006 70); /*  3.0:1 — link underlines, UI */
 
-  /* Ember — the one accent hue, identical lightness intent in both modes. */
-  --accent: oklch(0.63 0.17 48);
-  --accent-hover: oklch(0.56 0.16 46);
-  --accent-wash: oklch(0.63 0.17 48 / 0.1);
-  --accent-ring: oklch(0.63 0.17 48 / 0.45);
+  /* Ember — the one accent hue. Solved to 4.5:1 so it is safe on text too,
+     rather than carrying a "don't colour text with this" footgun. */
+  --accent: oklch(0.5732 0.17 48); /*  4.5:1 */
+  --accent-hover: oklch(0.5053 0.165 46); /*  6.0:1 */
+  --accent-wash: oklch(0.5732 0.17 48 / 0.1);
+  --accent-ring: oklch(0.5732 0.17 48 / 0.45);
 
   /* Shiki / code surfaces */
   --code-bg: oklch(0.968 0.004 85);
@@ -39,15 +49,15 @@
   --paper-raised: oklch(0.195 0.005 60);
   --paper-sunk: oklch(0.115 0.004 60);
 
-  --ink: oklch(0.955 0.004 85);
-  --ink-muted: oklch(0.68 0.006 70);
-  --ink-faint: oklch(0.48 0.006 70);
+  --ink: oklch(0.955 0.004 85); /* 17.4:1 */
+  --ink-muted: oklch(0.68 0.006 70); /*  6.9:1 */
+  --ink-faint: oklch(0.5793 0.006 70); /*  4.6:1 */
 
   --rule: oklch(0.27 0.006 60);
-  --rule-strong: oklch(0.36 0.007 60);
+  --rule-strong: oklch(0.5 0.007 60); /*  3.3:1 */
 
   /* Lifted + slightly desaturated: the same Ember, legible on near-black. */
-  --accent: oklch(0.74 0.16 52);
+  --accent: oklch(0.74 0.16 52); /*  8.2:1 */
   --accent-hover: oklch(0.8 0.15 54);
   --accent-wash: oklch(0.74 0.16 52 / 0.14);
   --accent-ring: oklch(0.74 0.16 52 / 0.5);
@@ -108,7 +118,9 @@
 
   /* ── Space / measure ───────────────────────────────────────────────────── */
   --spacing-gutter: 1.5rem;
-  --spacing-section: clamp(6rem, 4rem + 8vw, 10rem);
+  /* Generous, but not a void. Paired with a smaller hero bottom padding so the
+     hero-to-first-section gap lands around 10rem rather than stacking to 20. */
+  --spacing-section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
 
   --container-prose: 68ch;
   --container-content: 1120px;
@@ -168,6 +180,13 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* The browser also animates the group (geometry) for 250ms. Both snapshots are
+   the same size here, so it is visually inert — suppressed anyway so a page
+   whose height differs between themes can't produce a stray slide. */
+::view-transition-group(root) {
+  animation: none;
 }
 
 /* New frame on top, clipped open by ThemeToggle's Web Animation. */
