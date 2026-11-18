@@ -52,9 +52,9 @@ export function CommandHint({ className }: { className?: string }) {
       onClick={open}
       aria-label="Open command palette"
       className={cn(
-        "hidden items-center gap-2 rounded border border-rule px-2.5 py-1.5",
-        "font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-faint",
-        "transition-colors duration-200 hover:border-rule-strong hover:text-ink-muted",
+        "hidden items-center gap-2 rounded border border-line px-2.5 py-1.5",
+        "font-mono text-[0.625rem] uppercase tracking-[0.1em] text-faint",
+        "transition-colors duration-200 hover:border-soft hover:text-muted",
         "sm:flex",
         className,
       )}

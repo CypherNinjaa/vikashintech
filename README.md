@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# vikashin.tech
 
-## Getting Started
+Portfolio of **Bikash Kumar** — Full Stack Developer, Patna, India.
 
-First, run the development server:
+Next.js 16 · React 19 · Tailwind 4 · TypeScript
+
+A single-page portfolio following the structure of
+[harshitr.me](https://www.harshitr.me/): a 760px centre column with dashed side
+rules, textured margins, small dense typography, and a playable mini-game.
+
+---
+
+## Running it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | |
+|---|---|
+| `npm run dev` | dev server |
+| `npm run build` | production build |
+| `npm run fonts:subset` | rebuild the subsetted web fonts |
+| `npm run fonts:og` | rebuild the OG-card fonts |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`GITHUB_TOKEN` — **optional**. GitHub's contribution calendar exists only on
+the GraphQL API, which rejects unauthenticated requests. Without a token the
+GitHub section degrades to real repo stats and last-push time (REST, no auth
+needed) plus one line saying the calendar needs a token. No scopes required.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├── app/
+│   ├── page.tsx              the whole site, one page
+│   ├── layout.tsx            header, backdrop, rail, ⌘K
+│   ├── globals.css           every design token
+│   └── opengraph-image.tsx   social card
+├── components/
+│   ├── sections/             profile, about, contact, projects,
+│   │                         experience, tech-stack, github, closing
+│   ├── game/                 penalty-game.tsx — canvas mini-game
+│   ├── primitives/           Column, SectionBand, Chip, Badge, Card…
+│   ├── layout/               header, footer, backdrop, rail, clock, counter
+│   ├── command/              ⌘K palette
+│   ├── theme/                provider + circular-wipe toggle
+│   ├── live/                 GitHub repo activity
+│   └── icons/                brand marks (lucide dropped them)
+├── data/                     site, projects, experience, stack
+└── lib/                      cn, og, github, contributions, theme-wipe
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Notes for future me
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **`cn()` is extended, not plain `twMerge`.** tailwind-merge classifies custom
+  font-size tokens (`text-chip`, `text-section`…) as *colours* and silently
+  drops them when a real colour is in the same call. `src/lib/cn.ts` registers
+  them — keep that list in sync with the `--text-*` entries in `globals.css`.
+- **Tailwind's `dark:` variant is rebound to the class** in `globals.css`.
+  By default it follows `prefers-color-scheme`, which would ignore the theme
+  the visitor actually chose.
+- **lucide-react has no brand icons.** GitHub / LinkedIn / X are inline SVG in
+  `src/components/icons/brands.tsx`.
+- **OG cards reject woff2.** `assets/og/` holds purpose-built TTFs with the
+  macOS `ltag` table stripped — Satori throws `ReferenceError: ltagTable is not
+  defined` on fonts carrying it.
+- **Never `setState` in an effect, never touch a ref during render** — the
+  React Compiler lint rules fail the build. See `local-time.tsx`,
+  `view-counter.tsx` and `penalty-game.tsx` for the patterns that satisfy them.
+- `CONVENTIONS.md` is the binding style guide. `roadmap.md` records status and
+  why the first build was replaced.

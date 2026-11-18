@@ -1,72 +1,38 @@
 /**
- * Source of truth for the work index and home page.
+ * Source of truth for the Projects section.
  *
- * `caseStudy: true` means a full write-up exists at /work/[slug]; the rest link
- * straight out. Figures in `metrics` are the credibility load-bearing part of
- * this file — every one should be verifiable, and none should be rounded up.
+ * `featured` drives the amber FEATURED badge; `live` drives the green LIVE
+ * badge and is only true when there is a public URL that actually works.
+ *
+ * Deliberately flat — no project is treated as more important than the others
+ * beyond the featured flag. The AIIMS logbook is a project here, nothing more.
  */
+
+export type ProjectCategory = "frontend" | "backend" | "fullstack";
 
 export type Project = {
   slug: string;
-  /** Display name. Uppercased by the row component, so write it naturally. */
   name: string;
-  /** One line, concrete, no adjectives. Shown under the name in the index. */
-  thesis: string;
+  /** 2–3 sentences, concrete. Shown in full on the card. */
+  description: string;
   year: string;
-  /** Your role — matters for the AIIMS project, which was an internship. */
-  role: string;
-  /** Who it was built for. Institutions carry weight; name them. */
-  client?: string;
+  category: ProjectCategory;
+  /** Rendered as mono chips. Order matters — most relevant first. */
   stack: readonly string[];
-  links: {
-    live?: string;
-    repo?: string;
-  };
-  /** Appears on the index row and the case-study masthead. */
-  metrics?: readonly { value: string; label: string }[];
-  caseStudy: boolean;
+  links: { live?: string; repo?: string };
   featured: boolean;
+  /** Only true when `links.live` is a working public URL. */
+  live: boolean;
 };
 
 export const projects: readonly Project[] = [
   {
-    slug: "aiims-residency-logbook",
-    name: "PG Residency Logbook",
-    thesis:
-      "A clinical training record system for emergency-medicine residents, replacing paper logbooks across a 45-entity domain.",
-    year: "2026",
-    role: "Software Development Intern — sole developer",
-    client: "AIIMS Patna · Department of Emergency Medicine",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Clerk",
-      "Socket.IO",
-      "Web Push",
-      "Railway",
-    ],
-    links: {
-      repo: "https://github.com/vermaaman02/Hospital-Residency-Logbook",
-    },
-    metrics: [
-      { value: "45", label: "Prisma models" },
-      { value: "46", label: "application routes" },
-      { value: "3", label: "role hierarchy" },
-      { value: "161", label: "commits" },
-    ],
-    caseStudy: true,
-    featured: true,
-  },
-  {
     slug: "amiphoria",
     name: "Amiphoria",
-    thesis:
-      "Event registration and QR entry for a university fest — OCR-verified signups, digital passes, and volunteer-operated check-in on event day.",
+    description:
+      "Event registration and QR entry platform for a university fest, built for 10,000+ attendees. Covers signup, OCR-assisted ID verification, admin approval, digital QR passes, and volunteer-operated scanning on event day.",
     year: "2026",
-    role: "Lead developer",
-    client: "Amity University Patna",
+    category: "fullstack",
     stack: [
       "Next.js",
       "TypeScript",
@@ -75,68 +41,147 @@ export const projects: readonly Project[] = [
       "Clerk",
       "Google Cloud Vision",
       "Three.js",
+      "Nodemailer",
       "Railway",
     ],
     links: {
       live: "https://amitypatnaevents.in",
       repo: "https://github.com/CypherNinjaa/Amiphoria",
     },
-    // TODO(bikash): swap in the real event-day figures — registrations,
-    // check-ins, peak scan rate. Capacity target is 10,000+.
-    metrics: [
-      { value: "10K+", label: "capacity target" },
-      { value: "OCR", label: "verified signups" },
-    ],
-    caseStudy: true,
     featured: true,
+    live: true,
+  },
+  {
+    slug: "residency-logbook",
+    name: "PG Residency Logbook",
+    description:
+      "A clinical training record system for emergency medicine residents, replacing paper logbooks. Models 45 entities across rotation postings, attendance, case and procedure logs, and skill sign-offs, with three-tier role access and PDF reporting.",
+    year: "2026",
+    category: "fullstack",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Clerk",
+      "Socket.IO",
+      "Web Push",
+      "React PDF",
+      "Railway",
+    ],
+    links: {
+      repo: "https://github.com/vermaaman02/Hospital-Residency-Logbook",
+    },
+    featured: true,
+    live: false,
   },
   {
     slug: "mys-connect",
     name: "MYS Connect",
-    thesis:
-      "Member, activity and event management for an NGO — one platform across web and Android.",
+    description:
+      "A community management platform for an NGO, on web and Android. Centralises member records, community activities and event workflows behind one shared backend.",
     year: "2026",
-    role: "Full-stack developer",
-    client: "Maheshwari Yuva Sangathan, Ranchi",
-    stack: ["Next.js", "TypeScript", "React Native", "Expo", "Supabase"],
+    category: "fullstack",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Supabase",
+      "PostgreSQL",
+    ],
     links: {},
-    caseStudy: false,
     featured: true,
+    live: false,
   },
   {
     slug: "seminar-hall-booking",
     name: "Seminar Hall Booking",
-    thesis:
-      "Real-time hall availability and booking with three-role access control for students, staff and admins.",
+    description:
+      "Hall booking for a university campus with real-time availability, search and filtering, and three-role access control for students, staff and admins. Includes booking confirmation and admin analytics.",
     year: "2026",
-    role: "Full-stack developer",
-    client: "Amity University Patna",
-    stack: ["React", "TypeScript", "Supabase", "Material UI"],
+    category: "fullstack",
+    stack: [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Material UI",
+      "React Hook Form",
+      "React Router",
+    ],
     links: {
       repo: "https://github.com/CypherNinjaa/SeminarHall-booking-App",
     },
-    caseStudy: false,
     featured: true,
+    live: false,
   },
   {
     slug: "icaies-2026",
     name: "ICAIES 2026",
-    thesis:
-      "Conference site for an international academic symposium — submissions, programme and speaker pages.",
+    description:
+      "Conference website for an international academic symposium — programme, speakers, submission information and registration.",
     year: "2026",
-    role: "Developer",
+    category: "frontend",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     links: {
       live: "https://icaies3-2026.vercel.app",
       repo: "https://github.com/CypherNinjaa/icaies3-2026",
     },
-    caseStudy: false,
     featured: false,
+    live: true,
+  },
+  {
+    slug: "aup-orientation",
+    name: "AUP Orientation",
+    description:
+      "Orientation microsite for an incoming university cohort, with schedule, venue information and campus guidance.",
+    year: "2026",
+    category: "frontend",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    links: {
+      live: "https://orientation.amitypatnaevents.in",
+      repo: "https://github.com/CypherNinjaa/AUP_orientation_2026",
+    },
+    featured: false,
+    live: true,
+  },
+  {
+    slug: "bcece-college-predictor",
+    name: "BCECE College Predictor",
+    description:
+      "Predicts eligible engineering colleges from a candidate's rank and category, using previous years' cutoff data. Built after watching classmates guess at it on spreadsheets.",
+    year: "2026",
+    category: "fullstack",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    links: {
+      live: "https://bcece-college-predictor.vercel.app",
+      repo: "https://github.com/CypherNinjaa/BCECE-college-predictor",
+    },
+    featured: false,
+    live: true,
+  },
+  {
+    slug: "essencea-salon",
+    name: "Essencea Salon",
+    description:
+      "Client website for a salon — services, gallery and appointment enquiries, with a content layout the owner can update.",
+    year: "2026",
+    category: "frontend",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Cloudinary"],
+    links: { live: "https://essencea-salon.vercel.app" },
+    featured: false,
+    live: true,
   },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
-export const caseStudies = projects.filter((p) => p.caseStudy);
+
+export const projectCategories = [
+  { id: "all", label: "All" },
+  { id: "frontend", label: "Frontend" },
+  { id: "backend", label: "Backend" },
+  { id: "fullstack", label: "Fullstack" },
+] as const;
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

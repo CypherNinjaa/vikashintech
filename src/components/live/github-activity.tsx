@@ -50,10 +50,10 @@ function relativeTime(iso: string): string {
 
 /** Shared by both the populated and the degraded render, so neither shifts. */
 const ROW =
-  "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-tag text-ink-muted";
+  "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-meta text-muted";
 
 const LINK =
-  "text-ink-muted hover:text-ink underline decoration-rule-strong underline-offset-[3px] hover:decoration-accent";
+  "text-muted hover:text-text underline decoration-line-strong underline-offset-[3px] hover:decoration-accent";
 
 export async function GitHubActivity({ className }: { className?: string }) {
   const activity = await getGitHubActivity();
@@ -75,7 +75,7 @@ export async function GitHubActivity({ className }: { className?: string }) {
   }
 
   const parts: { key: string; node: ReactNode }[] = [
-    { key: "live", node: <span className="text-ink-faint">LIVE</span> },
+    { key: "live", node: <span className="text-faint">LIVE</span> },
   ];
 
   const { lastPush } = activity;
@@ -141,7 +141,7 @@ export async function GitHubActivity({ className }: { className?: string }) {
       {parts.map((part, i) => (
         <span key={part.key} className="flex items-center gap-2">
           {i > 0 ? (
-            <span aria-hidden className="text-rule-strong">
+            <span aria-hidden className="text-line-strong">
               ·
             </span>
           ) : null}

@@ -1,7 +1,10 @@
 /**
  * Single source of truth for identity, links and metadata.
- * Every page title, OG card, sitemap entry and JSON-LD block reads from here —
- * so changing the domain or a handle is a one-line edit.
+ *
+ * Note on framing: Bikash is a full-stack developer who has, among other
+ * things, built a system for a hospital department. He is NOT "the AIIMS
+ * intern" — that role belongs in the Experience list and nowhere else. No
+ * title, description, heading or OG card on this site names an employer.
  */
 
 export const site = {
@@ -10,14 +13,13 @@ export const site = {
   /**
    * Bikash/Vikash is a standard transliteration split, and every handle below
    * uses "Vikash". Surfaced in JSON-LD `alternateName` + metadata keywords so a
-   * search for either spelling resolves here, and the handles never look like
-   * someone else's.
+   * search for either spelling resolves here.
    */
   alternateName: "Vikash Kumar",
 
-  role: "Full-stack engineer",
-  /** ≤4 words. Used in the hero meta line and OG cards. */
-  roleShort: "Full-stack engineer",
+  /** The only role label used anywhere on the site. */
+  role: "Full Stack Developer",
+  roleLong: "Full Stack Developer · Web & Android",
 
   location: {
     city: "Patna",
@@ -25,15 +27,12 @@ export const site = {
     country: "India",
     countryCode: "IN",
     timezone: "Asia/Kolkata",
-    /** Shown in the footer beside the live local clock. */
     label: "Patna, India",
   },
 
-  /** Drives the hero status dot and the tone of /contact. */
   availability: {
     open: true,
     label: "Open to work",
-    detail: "Available for full-stack and internship roles",
   },
 
   url: "https://vikashin.tech",
@@ -65,19 +64,27 @@ export const site = {
     years: "2024 — 2027",
   },
 
+  /** Short bullets for the "Developer Snapshot" box. */
+  snapshot: [
+    "Building full-stack products.",
+    "Shipping web and Android apps.",
+    "Exploring backend engineering.",
+    "Learning system design.",
+  ],
+
   meta: {
-    title: "Bikash Kumar — Full-stack engineer",
+    title: "Bikash Kumar — Full Stack Developer",
     description:
-      "Full-stack engineer in Patna, India. I build role-based systems for hospitals, universities and NGOs — Next.js, TypeScript, PostgreSQL, Prisma.",
-    /** Both spellings, so either search finds the site. */
+      "Full Stack Developer from Patna, India. I build web and Android applications with React, Next.js, TypeScript, Node.js and PostgreSQL.",
     keywords: [
       "Bikash Kumar",
       "Vikash Kumar",
-      "full-stack engineer",
-      "Next.js developer",
+      "Full Stack Developer",
+      "Next.js",
+      "React",
       "TypeScript",
+      "React Native",
       "PostgreSQL",
-      "Prisma",
       "Patna",
       "India",
     ],
@@ -86,16 +93,26 @@ export const site = {
 
 export type Site = typeof site;
 
-/** Ordered for the header, footer and ⌘K palette. */
+/** Anchor nav — this is a single-page site, like the reference. */
 export const navigation = [
-  { label: "Work", href: "/work" },
-  { label: "Writing", href: "/writing" },
-  { label: "About", href: "/about" },
-  { label: "Resume", href: "/resume" },
+  { label: "Home", href: "#top" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
 export const socialList = [
   site.socials.github,
   site.socials.linkedin,
   site.socials.x,
+] as const;
+
+/** Sections for the right-edge jump rail, in page order. */
+export const sections = [
+  { id: "about", label: "About", icon: "user" },
+  { id: "contact", label: "Contact", icon: "mail" },
+  { id: "projects", label: "Projects", icon: "folder" },
+  { id: "experience", label: "Experience", icon: "briefcase" },
+  { id: "stack", label: "Tech Stack", icon: "wrench" },
+  { id: "github", label: "GitHub", icon: "activity" },
 ] as const;

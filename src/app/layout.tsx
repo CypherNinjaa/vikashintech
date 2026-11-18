@@ -5,16 +5,14 @@ import "./globals.css";
 import { fontVariables } from "@/styles/fonts";
 import { site } from "@/data/site";
 import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+import { Backdrop } from "@/components/layout/backdrop";
+import { SectionRail } from "@/components/layout/section-rail";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { CommandPalette } from "@/components/command/command-palette";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: site.meta.title,
-    template: `%s — ${site.name}`,
-  },
+  title: site.meta.title,
   description: site.meta.description,
   keywords: [...site.meta.keywords],
   authors: [{ name: site.name, url: site.url }],
@@ -43,16 +41,17 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    // Exactly the resolved sRGB fallback of --paper in each mode, so mobile
-    // browser chrome blends into the page instead of nearly matching it.
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
     { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0a09" },
   ],
 };
 
 /**
- * JSON-LD. `alternateName` carries the Vikash spelling so a search for either
- * form resolves here — and so the vikash* handles never look like a mismatch.
+ * `alternateName` carries the Vikash spelling so a search for either form
+ * resolves here, and the vikash* handles never look like a mismatch.
+ *
+ * Note there is no `worksFor` — Bikash is a developer, not an employee of the
+ * organisations whose projects he has built.
  */
 const personSchema = {
   "@context": "https://schema.org",
@@ -83,25 +82,25 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${fontVariables} min-h-dvh antialiased`}>
         <ThemeProvider>
-          {/* Keyboard users land here first. */}
           <a
             href="#main"
-            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded focus-visible:bg-paper-raised focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:text-ink focus-visible:shadow-lg"
+            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-100 focus-visible:rounded focus-visible:border focus-visible:border-line focus-visible:bg-card focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:text-text"
           >
             Skip to content
           </a>
 
-          <div className="flex min-h-dvh flex-col">
-            <Header />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
+          {/* Textured margins + neon + floating art. Purely decorative. */}
+          <Backdrop />
 
+          <Header />
+          <main id="main" className="relative">
+            {children}
+          </main>
+
+          <SectionRail />
           <CommandPalette />
         </ThemeProvider>
 

@@ -1,42 +1,53 @@
 # Conventions
 
-Read this before writing any component. The design system is already built —
-your job is to compose it, not to invent new tokens, colours or spacing.
+Read this before writing any component. The design system is built — compose
+it, don't invent new tokens.
+
+> **This replaced an earlier editorial design system.** If you find code using
+> `text-ink`, `bg-paper`, `border-rule`, `text-display-*`, `text-lede`,
+> `text-tag` or `text-label`, it is stale — those tokens no longer exist and
+> Tailwind silently drops unknown utilities, so it will fail *visually* without
+> failing the build.
+
+## The design
+
+A single-page portfolio following the structure of harshitr.me: a **760px
+centre column with dashed side rules**, textured margins, and small, dense
+typography. Dark by default; light is a supported alternative.
 
 ## Hard rules
 
-1. **Never hardcode a colour.** Use the semantic utilities only:
-   `bg-paper` `bg-paper-raised` `bg-paper-sunk`
-   `text-ink` `text-ink-muted` `text-ink-faint`
-   `border-rule` `border-rule-strong` `bg-rule` `bg-rule-strong`
-   `text-accent` `bg-accent` `bg-accent-wash`
-   No `text-gray-500`, no `#hex`, no `oklch()` in components. All values are
-   solved for WCAG AA in both modes — see the header comment in `globals.css`.
+1. **Never hardcode a colour.** Semantic utilities only:
+   `bg-bg` `bg-card` `bg-chip` `bg-raised`
+   `text-text` `text-muted` `text-faint`
+   `border-line` `border-line-strong` `border-soft`
+   `text-accent` `bg-accent-soft` · `text-live` `text-featured`
+   No `#hex`, no `oklch()` in components, no `text-gray-500`.
 
-2. **Three type faces, by role.**
-   - `font-display` (Newsreader serif) — headlines only. Applied automatically
-     to `h1`/`h2`/`h3`.
-   - default (Geist sans) — body, UI, paragraphs. No class needed.
-   - `font-mono` (Commit Mono) — labels, tags, dates, numbers, coordinates,
-     code. **Only 400 and 500 exist.** Never `font-bold`/`font-semibold` on
-     mono; it triggers ugly synthetic bolding.
+2. **Type is small and dense.** Section headings are **24px** (`text-section`),
+   not display type. The name is 38px (`text-name`). Chips are 10.5px
+   (`text-chip`). Sizes: `text-name text-section text-card text-chip text-meta
+   text-badge`.
 
-3. **The signature move: exactly ONE italic word per headline.** Use `<Em>` from
-   `@/components/primitives`. One. Never two. A headline with no italic word is
-   fine; a headline with two is a bug.
+3. **Three faces by role.**
+   - `font-serif` (Instrument Serif) — the name and section headings only.
+     Applied automatically to `h1`/`h2`.
+   - default (Geist) — body, UI, card titles.
+   - `font-mono` (Commit Mono) — chips, badges, labels, dates, the clock.
+     **Only 400 and 500 exist** — never `font-bold` on mono.
 
-4. **Accent discipline.** Ember appears in exactly five places site-wide: status
-   dot, link underline on hover, focus rings, active ⌘K item, text selection.
-   Do not add a sixth. No accent-filled buttons, no accent headings, no
-   gradients.
+4. **Cards are rounded and have shadows.** `rounded-xl border border-line
+   bg-card shadow-sm`, lifting on hover. This is the opposite of the previous
+   system; it matches the reference.
 
-5. **Separate with rules and space, never shadows.** No `shadow-*`, no
-   `rounded-xl` cards. Hairline `border-rule` + generous whitespace.
+5. **Motion:** `animate-rise` (reveal), `animate-pulse-dot` (status dots),
+   `animate-float` (margin decorations), the theme wipe, and the `stagger`
+   utility. Nothing else.
 
-6. **Motion: three named animations only** — `animate-rise` (scroll reveal),
-   the theme wipe (already built), and `animate-pulse-dot` (status dot only).
-   Anything else does not ship. All transforms must be inert under
-   `prefers-reduced-motion` (handled globally in `globals.css`).
+6. **Framing — this one matters.** Bikash is a **Full Stack Developer**. He is
+   not "an AIIMS intern", and no employer is named anywhere except as one entry
+   among several in the Experience section. Page titles, headings, OG cards and
+   JSON-LD say the role and nothing else.
 
 ## Primitives — compose these
 
@@ -44,79 +55,54 @@ From `@/components/primitives`:
 
 | Export | Use |
 |---|---|
-| `<Container>` | 1120px measure + responsive padding. Everything sits in one. |
-| `<Section index="01" label="Selected work">` | Vertical rhythm + hanging marginalia label. |
-| `<Label>` | Mono uppercase wide-tracking label. |
-| `<Rule />` | Hairline divider. |
-| `<Prose>` | 68ch reading measure with full typographic styling for long text. |
-| `<Em>` | The one italic word in a headline. |
-| `<TagList items={[...]} />` | Mono stack chips: `TS · NEXT · POSTGRES`. |
-| `<StatusDot />` | Pulsing Ember availability dot. |
+| `<Column>` | The 760px dashed-border centre column. |
+| `<SectionBand id title aside>` | Section heading in a ruled band. |
+| `<Pad>` | Body padding matching the band. |
+| `<Chip>` | Mono tech tag, 10.5px. |
+| `<Badge tone="live\|featured\|neutral" dot>` | LIVE / FEATURED / Private. |
+| `<Card>` | Rounded, bordered, hover-lift. |
+| `<Label>` | Mono uppercase micro-label. |
+| `<Rule />` · `<StatusDot />` | Hairline · pulsing status dot. |
 
-Type scale utilities: `text-display-xl` `text-display-l` `text-display-m`
-`text-lede` `text-label` `text-tag`.
-
-Use `cn()` from `@/lib/cn` to merge classes. Accept an optional `className` prop
-on any component that might need layout tweaks from its parent.
+Use `cn()` from `@/lib/cn`. **Keep its font-size token list in sync with the
+`--text-*` entries in `globals.css`** — tailwind-merge classifies unknown
+`text-*` tokens as colours and silently drops them otherwise.
 
 ## Data
 
-All identity/links come from `@/data/site` (`site`, `navigation`, `socialList`).
-Projects come from `@/data/projects`. **Never hardcode a name, URL, email or
-handle** — import it. The display name is "Bikash Kumar"; handles are `vikash*`
-(a transliteration split, deliberate, already handled in JSON-LD).
+Everything comes from `@/data/*` — `site`, `navigation`, `sections`,
+`projects`, `experience`, `stack`. Never hardcode a name, URL, email or handle.
 
-## Next.js 16.3.8 — version-specific, verified against `node_modules/next/dist/docs/`
+## Next.js 16.3.8 — verified against `node_modules/next/dist/docs/`
 
-These differ from older Next.js. Getting them wrong causes silent failures.
-
-- **`params` and `searchParams` are Promises.** Always:
-  ```ts
-  export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params
-  }
-  ```
-- **Route handlers:** `params` is a Promise too. Prefer the global
-  `RouteContext<'/api/thing/[id]'>` helper (no import needed).
+- **`params` / `searchParams` are Promises** — in pages, route handlers, and
+  `opengraph-image.tsx`.
 - **`fetch` is NOT cached by default.** Pass
-  `{ cache: 'force-cache', next: { revalidate: 3600, tags: ['x'] } }` explicitly.
-- **Cache Components (`"use cache"`) are OFF** in this project. So
-  `export const revalidate` still works. Do **not** add `cacheComponents: true`
-  without migrating — it makes `revalidate`/`dynamic`/`fetchCache` exports throw.
-- **`ImageResponse` imports from `next/og`.** Flexbox only — `display: grid`
-  silently fails. Fonts must be **ttf/otf/woff, never woff2**. Total OG bundle
-  cap 500KB. Load font files with `node:fs` at module scope, resolved from
-  `process.cwd()`. Do **not** set `runtime = 'edge'` — deprecated here.
-- **MDX:** `mdx-components.tsx` goes at `src/mdx-components.tsx` (sibling of
-  `app/`), exports `useMDXComponents()` taking **no arguments**. Under Turbopack,
-  remark/rehype plugins must be passed as **strings** with serializable options —
-  imported plugin functions are silently ignored.
-- `sitemap.ts` returns `MetadataRoute.Sitemap`; `robots.ts` returns
-  `MetadataRoute.Robots`. Both may be async. Both live at the root of `app/`.
+  `{ cache: "force-cache", next: { revalidate, tags } }` explicitly.
+- **Cache Components are OFF.** Turning `cacheComponents: true` on makes every
+  `export const revalidate` throw.
+- **`ImageResponse` from `next/og`.** Flexbox only (`display: grid` silently
+  fails); fonts must be **ttf/otf/woff, never woff2**; 500KB bundle cap; load
+  fonts with `node:fs` at module scope from `process.cwd()`.
+- **No MDX.** It was removed with the case studies; `next.config.ts` is plain.
 
-## Accessibility — non-negotiable
+## Accessibility
 
-- Every interactive element reachable and operable by keyboard.
-- Focus is visible (global `:focus-visible` Ember ring — don't remove it).
-- Decorative icons/elements get `aria-hidden`. Icon-only buttons get
-  `aria-label`.
-- Don't gate rendering on a `mounted` state for theme-dependent UI — render both
-  variants and gate with CSS (`dark:hidden` / `hidden dark:block`). This avoids
-  hydration mismatch and works before JS loads. See
-  `components/theme/theme-toggle.tsx`.
-- Avoid `setState` in an effect — the React Compiler lint rule
-  (`react-hooks/set-state-in-effect`) fails the build. For external data sources
-  like a clock, use `useSyncExternalStore`. See
-  `components/layout/local-time.tsx`.
+- Keyboard-operable throughout; the global `:focus-visible` ring stays.
+- Decorative icons `aria-hidden`; icon-only buttons get `aria-label`.
+- **Never `setState` inside an effect body** — `react-hooks/set-state-in-effect`
+  fails the build. For external sources (clock, localStorage, platform
+  detection) use `useSyncExternalStore`; see `local-time.tsx` and
+  `view-counter.tsx`.
+- **Never read or write a ref during render** — `react-hooks/refs`. Hoist
+  deterministic data to module scope; see `penalty-game.tsx`.
+- Theme-dependent UI renders both variants and gates with CSS (`dark:hidden`),
+  never a `mounted` flag.
 
 ## Before you finish
 
-Run both and ensure they are clean:
-
 ```bash
-npx eslint .
-npm run build
+npx eslint . && npx tsc --noEmit && npm run build
 ```
 
-Prefer server components. Add `"use client"` only when you need state, effects,
-or event handlers.
+Prefer server components; add `"use client"` only for state, effects or events.

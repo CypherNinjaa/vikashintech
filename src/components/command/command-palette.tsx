@@ -33,7 +33,7 @@ import { wipeTheme } from "@/lib/theme-wipe";
  * an engineer who lands here will try it.
  */
 
-const ICON = "size-3.5 shrink-0 text-ink-faint";
+const ICON = "size-3.5 shrink-0 text-faint";
 
 export function CommandPalette() {
   const router = useRouter();
@@ -83,8 +83,25 @@ export function CommandPalette() {
     action();
   }, []);
 
+  /**
+   * Navigate. This is a single-page site, so most targets are in-page anchors —
+   * `router.push("#projects")` does not reliably scroll, so hashes are handled
+   * with `scrollIntoView` instead and the URL updated separately.
+   */
   const go = useCallback(
-    (href: string) => run(() => router.push(href)),
+    (href: string) =>
+      run(() => {
+        if (href.startsWith("#")) {
+          const id = href.slice(1);
+          const node =
+            id === "top" ? document.body : document.getElementById(id);
+          node?.scrollIntoView({ behavior: "smooth", block: "start" });
+          // Keep the address bar honest without triggering a navigation.
+          window.history.replaceState(null, "", href === "#top" ? "/" : href);
+          return;
+        }
+        router.push(href);
+      }),
     [router, run],
   );
 
@@ -128,22 +145,22 @@ export function CommandPalette() {
         aria-hidden
         tabIndex={-1}
         onClick={() => setOpen(false)}
-        className="fixed inset-0 cursor-default bg-paper/70 backdrop-blur-sm"
+        className="fixed inset-0 cursor-default bg-bg/70 backdrop-blur-sm"
       />
 
-      <div className="relative w-full max-w-lg overflow-hidden rounded border border-rule bg-paper-raised shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-rule px-4">
+      <div className="relative w-full max-w-lg overflow-hidden rounded border border-line bg-card shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-line px-4">
           <Command.Input
             placeholder="Search pages, work, actions…"
-            className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
+            className="h-12 w-full bg-transparent text-sm text-text outline-none placeholder:text-faint"
           />
-          <kbd className="shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-faint">
+          <kbd className="shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-faint">
             Esc
           </kbd>
         </div>
 
         <Command.List className="max-h-[min(60vh,24rem)] overflow-y-auto overscroll-contain p-2">
-          <Command.Empty className="px-3 py-8 text-center text-sm text-ink-muted">
+          <Command.Empty className="px-3 py-8 text-center text-sm text-muted">
             No matches.
           </Command.Empty>
 
@@ -164,31 +181,25 @@ export function CommandPalette() {
             </Item>
           </Group>
 
-          <Group heading="Work">
+          <Group heading="Projects">
             {projects.map((project) => {
-              const href = project.caseStudy
-                ? `/work/${project.slug}`
-                : (project.links.live ?? project.links.repo);
+              // Single-page site — every project opens its live site or repo.
+              // Projects with neither are private and have nothing to open.
+              const href = project.links.live ?? project.links.repo;
               if (!href) return null;
-
-              const isExternal = !project.caseStudy;
 
               return (
                 <Item
                   key={project.slug}
-                  value={`work ${project.name} ${project.stack.join(" ")}`}
-                  onSelect={() =>
-                    isExternal ? openExternal(href) : go(href)
-                  }
+                  value={`project ${project.name} ${project.stack.join(" ")}`}
+                  onSelect={() => openExternal(href)}
                 >
                   <Folder className={ICON} aria-hidden />
                   <span className="truncate">{project.name}</span>
-                  {isExternal ? (
-                    <ArrowUpRight
-                      className="ml-auto size-3 shrink-0 text-ink-faint"
-                      aria-hidden
-                    />
-                  ) : null}
+                  <ArrowUpRight
+                    className="ml-auto size-3 shrink-0 text-faint"
+                    aria-hidden
+                  />
                 </Item>
               );
             })}
@@ -217,7 +228,7 @@ export function CommandPalette() {
               <GitHubMark className={ICON} />
               GitHub
               <ArrowUpRight
-                className="ml-auto size-3 shrink-0 text-ink-faint"
+                className="ml-auto size-3 shrink-0 text-faint"
                 aria-hidden
               />
             </Item>
@@ -229,7 +240,7 @@ export function CommandPalette() {
               <LinkedInMark className={ICON} />
               LinkedIn
               <ArrowUpRight
-                className="ml-auto size-3 shrink-0 text-ink-faint"
+                className="ml-auto size-3 shrink-0 text-faint"
                 aria-hidden
               />
             </Item>
@@ -241,7 +252,7 @@ export function CommandPalette() {
               <XMark className={ICON} />
               X
               <ArrowUpRight
-                className="ml-auto size-3 shrink-0 text-ink-faint"
+                className="ml-auto size-3 shrink-0 text-faint"
                 aria-hidden
               />
             </Item>
@@ -262,7 +273,7 @@ function Group({
   return (
     <Command.Group
       heading={heading}
-      className="mb-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-label [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:text-ink-faint"
+      className="mb-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-badge [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:text-faint"
     >
       {children}
     </Command.Group>
@@ -283,7 +294,7 @@ function Item({
       value={value}
       onSelect={onSelect}
       // The selected row is one of the five sanctioned accent uses.
-      className="flex cursor-pointer items-center gap-3 rounded px-3 py-2 text-sm text-ink-muted data-[selected=true]:bg-accent-wash data-[selected=true]:text-ink"
+      className="flex cursor-pointer items-center gap-3 rounded px-3 py-2 text-sm text-muted data-[selected=true]:bg-accent-soft data-[selected=true]:text-text"
     >
       {children}
     </Command.Item>

@@ -3,10 +3,144 @@ import type { ElementType, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Container — the 1120px content measure. Everything sits inside one.
+   Column — the 760px centre column with dashed side rules.
+
+   The dashed border is the reference site's signature structural detail: the
+   whole page is one narrow framed column with textured margins either side.
    ─────────────────────────────────────────────────────────────────────────── */
 
-export function Container({
+export function Column({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative z-10 mx-auto w-full max-w-(--container-column)",
+        "border-x border-dashed border-line",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   SectionBand — a section heading in a full-width band with hairline rules
+   above and below, exactly as the reference does it. Heading is serif, 24px,
+   small and dense — not display type.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+export function SectionBand({
+  id,
+  title,
+  /** Optional right-aligned slot: filter tabs, a hint, a link. */
+  aside,
+  className,
+}: {
+  id?: string;
+  title: string;
+  aside?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      id={id}
+      className={cn(
+        "flex scroll-mt-20 flex-wrap items-center justify-between gap-3",
+        "border-y border-line px-5 py-3.5 sm:px-6",
+        className,
+      )}
+    >
+      <h2 className="text-section text-text">{title}</h2>
+      {aside ? <div className="flex items-center gap-2">{aside}</div> : null}
+    </div>
+  );
+}
+
+/** Body padding inside the column, matched to the band padding. */
+export function Pad({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return <div className={cn("px-5 py-6 sm:px-6", className)}>{children}</div>;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Chip — a mono tech tag. 10.5px, as measured on the reference.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+export function Chip({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded border border-line bg-chip",
+        "px-2 py-0.5 font-mono text-chip text-muted",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Badge — LIVE (green) and FEATURED (amber), as on the reference's cards.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+export function Badge({
+  tone = "neutral",
+  dot = false,
+  className,
+  children,
+}: {
+  tone?: "live" | "featured" | "neutral";
+  dot?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const tones = {
+    live: "text-live border-live/30 bg-live/10",
+    featured: "text-featured border-featured/30 bg-featured/10",
+    neutral: "text-muted border-line bg-chip",
+  } as const;
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded border px-1.5 py-0.5",
+        "font-mono text-badge uppercase tracking-[0.08em]",
+        tones[tone],
+        className,
+      )}
+    >
+      {dot ? (
+        <span className="size-1.5 rounded-full bg-current animate-pulse-dot" />
+      ) : null}
+      {children}
+    </span>
+  );
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Card — rounded, bordered, lifts on hover. The reference uses shadows and
+   rounded corners here, so this design does too.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+export function Card({
   as: Tag = "div",
   className,
   children,
@@ -18,7 +152,9 @@ export function Container({
   return (
     <Tag
       className={cn(
-        "mx-auto w-full max-w-(--container-content) px-6 sm:px-8",
+        "group flex h-full flex-col justify-between rounded-xl border border-line",
+        "bg-card p-5 shadow-sm transition-all duration-300",
+        "hover:-translate-y-1 hover:border-soft hover:shadow-md",
         className,
       )}
     >
@@ -27,75 +163,7 @@ export function Container({
   );
 }
 
-/* ───────────────────────────────────────────────────────────────────────────
-   Section — vertical rhythm + the hanging editorial label.
-
-   The label lives in the left margin on wide viewports (true marginalia) and
-   stacks above the content below `lg`, where there is no margin to hang in.
-   ─────────────────────────────────────────────────────────────────────────── */
-
-export function Section({
-  index,
-  label,
-  className,
-  children,
-  id,
-}: {
-  /** Zero-padded section number, e.g. "01". Rendered before the label. */
-  index?: string;
-  label?: string;
-  className?: string;
-  children: ReactNode;
-  id?: string;
-}) {
-  return (
-    <section
-      id={id}
-      className={cn("scroll-mt-24 py-(--spacing-section)", className)}
-    >
-      <Container>
-        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-          {label ? (
-            <header className="mb-10 lg:col-span-2 lg:mb-0">
-              {/*
-                Inline with a connecting rule on mobile, where it sits above the
-                content as a heading. Stacked in the margin on lg, where it is
-                marginalia — the number reads as a folio, and "SELECTED WORK"
-                breaking onto its own line is then deliberate rather than a
-                cramped wrap.
-              */}
-              <Label className="flex items-baseline gap-2 lg:flex-col lg:gap-1.5">
-                {index ? (
-                  <>
-                    <span className="text-ink-faint">{index}</span>
-                    <span className="text-ink-faint lg:hidden" aria-hidden>
-                      ──
-                    </span>
-                    <span
-                      aria-hidden
-                      className="hidden h-px w-5 bg-rule-strong lg:block"
-                    />
-                  </>
-                ) : null}
-                <span className="lg:text-pretty">{label}</span>
-              </Label>
-            </header>
-          ) : null}
-
-          <div className={cn(label ? "lg:col-span-10" : "lg:col-span-12")}>
-            {children}
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ───────────────────────────────────────────────────────────────────────────
-   Label — mono, uppercase, wide tracking. The engineer detail that keeps the
-   serif from reading as a design-agency site.
-   ─────────────────────────────────────────────────────────────────────────── */
-
+/** Mono label — section sub-headings and box titles. */
 export function Label({
   as: Tag = "div",
   className,
@@ -108,7 +176,7 @@ export function Label({
   return (
     <Tag
       className={cn(
-        "font-mono text-label font-medium uppercase text-ink-muted",
+        "font-mono text-badge uppercase tracking-[0.14em] text-faint",
         className,
       )}
     >
@@ -117,102 +185,19 @@ export function Label({
   );
 }
 
-/* ───────────────────────────────────────────────────────────────────────────
-   Rule — a hairline. This design separates with rules and space, never with
-   card shadows.
-   ─────────────────────────────────────────────────────────────────────────── */
-
 export function Rule({ className }: { className?: string }) {
-  return <hr className={cn("h-px border-0 bg-rule", className)} />;
+  return <hr className={cn("h-px border-0 bg-line", className)} />;
 }
 
-/* ───────────────────────────────────────────────────────────────────────────
-   Prose — 68ch reading measure. Used by case studies and posts.
-   ─────────────────────────────────────────────────────────────────────────── */
-
-export function Prose({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "max-w-(--container-prose) text-ink-muted",
-        "[&_p]:my-5 [&_p]:leading-[1.7]",
-        "[&_strong]:font-medium [&_strong]:text-ink",
-        "[&_a]:text-ink [&_a]:underline [&_a]:decoration-rule-strong [&_a]:underline-offset-[3px]",
-        "[&_a:hover]:decoration-accent",
-        "[&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:text-display-m [&_h2]:text-ink",
-        "[&_h3]:mt-10 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:text-ink",
-        "[&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:my-2",
-        "[&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-5",
-        "[&_blockquote]:my-8 [&_blockquote]:border-l [&_blockquote]:border-accent [&_blockquote]:pl-5",
-        "[&_blockquote]:font-display [&_blockquote]:text-xl [&_blockquote]:italic [&_blockquote]:text-ink",
-        "[&_code]:rounded [&_code]:bg-code-bg [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.875em]",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ───────────────────────────────────────────────────────────────────────────
-   Display — the signature move. Exactly one word per headline set in the
-   serif italic; `<Em>` marks it.
-   ─────────────────────────────────────────────────────────────────────────── */
-
-export function Em({ children }: { children: ReactNode }) {
-  return <em className="font-display italic">{children}</em>;
-}
-
-/* ───────────────────────────────────────────────────────────────────────────
-   Tag — mono stack chips: TS · NEXT · POSTGRES
-   ─────────────────────────────────────────────────────────────────────────── */
-
-export function TagList({
-  items,
-  className,
-}: {
-  items: readonly string[];
-  className?: string;
-}) {
-  return (
-    <ul
-      className={cn(
-        "flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-tag uppercase text-ink-faint",
-        className,
-      )}
-    >
-      {items.map((item, i) => (
-        <li key={item} className="flex items-center gap-2">
-          {i > 0 ? (
-            <span aria-hidden className="text-rule-strong">
-              ·
-            </span>
-          ) : null}
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* ───────────────────────────────────────────────────────────────────────────
-   StatusDot — the only place a pulse animation is allowed.
-   ─────────────────────────────────────────────────────────────────────────── */
-
+/** Status dot — the one pulsing element outside of badges. */
 export function StatusDot({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn("relative grid size-2 place-items-center", className)}
+      className={cn("inline-grid size-2 place-items-center", className)}
     >
-      <span className="absolute inset-0 rounded-full bg-accent animate-pulse-dot" />
-      <span className="size-1 rounded-full bg-accent" />
+      <span className="absolute size-2 rounded-full bg-live/40 animate-pulse-dot" />
+      <span className="size-1.5 rounded-full bg-live" />
     </span>
   );
 }

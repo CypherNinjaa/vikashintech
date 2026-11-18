@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local verification artefacts (screenshots, fetched HTML/CSS, dev logs)
+/.verify

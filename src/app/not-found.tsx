@@ -1,58 +1,34 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-import { Container, Em, Label } from "@/components/primitives";
+import { Column, Pad } from "@/components/primitives";
 
-/** The two places worth sending someone who landed nowhere. */
-const exits = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-] as const;
-
-/**
- * The root 404. Next renders this for `notFound()` and for any unmatched URL
- * in the app, inside the root layout — so the header, footer and theme are
- * already here and this file only owns the message.
- */
 export default function NotFound() {
   return (
-    <section className="pt-20 pb-(--spacing-section) sm:pt-28">
-      <Container>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-9">
-            <Label>404 · Not found</Label>
-
-            {/* One word in the serif italic. Never two. */}
-            <h1 className="mt-6 text-display-l text-balance text-ink">
-              Nothing is filed under that <Em>address</Em>.
-            </h1>
-
-            <p className="mt-8 max-w-xl text-lede text-ink-muted">
-              The link may be out of date, or the address mistyped. Either way,
-              there is no page at it.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-              {exits.map((exit) => (
-                <Link
-                  key={exit.href}
-                  href={exit.href}
-                  className="group inline-flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink"
-                >
-                  <span className="underline decoration-rule-strong underline-offset-[3px] transition-colors group-hover:decoration-accent">
-                    {exit.label}
-                  </span>
-                  <ArrowRight
-                    aria-hidden
-                    strokeWidth={1.5}
-                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <Column className="min-h-[70vh] bg-bg">
+      <Pad className="py-20 text-center">
+        <p className="font-mono text-badge uppercase tracking-[0.14em] text-faint">
+          404
+        </p>
+        <h1 className="mt-4 text-section text-text">
+          Nothing is filed under that address.
+        </h1>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
+          The page you were after does not exist. Everything on this site lives
+          on one page.
+        </p>
+        <Link
+          href="/"
+          className="group mt-7 inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2 text-sm text-text transition-all hover:-translate-y-0.5 hover:border-soft"
+        >
+          <ArrowLeft
+            aria-hidden
+            strokeWidth={1.5}
+            className="size-3.5 text-faint transition-transform duration-200 group-hover:-translate-x-0.5"
+          />
+          Back home
+        </Link>
+      </Pad>
+    </Column>
   );
 }

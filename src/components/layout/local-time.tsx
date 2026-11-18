@@ -3,34 +3,31 @@
 import { useSyncExternalStore } from "react";
 
 import { site } from "@/data/site";
+import { cn } from "@/lib/cn";
 
 /**
- * Bikash's local time, ticking. A small "this person is somewhere real" signal
- * in the footer — and a quiet hint at timezone overlap for anyone hiring.
+ * The live local clock, ticking every second like the reference's.
  *
- * A clock is an external data source, not derived React state, so this uses
- * `useSyncExternalStore` rather than an effect that calls setState. The server
- * snapshot is `null`, which is what keeps SSR from rendering a timestamp the
- * client would immediately contradict on hydration.
+ * A clock is external data, not derived React state, so this uses
+ * `useSyncExternalStore` rather than an effect that calls setState (which the
+ * React Compiler lint rule rejects). The server snapshot is `null`, which keeps
+ * SSR from rendering a timestamp the client immediately contradicts.
  */
 
-const formatter = new Intl.DateTimeFormat("en-GB", {
+const formatter = new Intl.DateTimeFormat("en-US", {
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  second: "2-digit",
+  hour12: true,
   timeZone: site.location.timezone,
 });
 
 function subscribe(onChange: () => void) {
-  const id = setInterval(onChange, 10_000);
+  const id = setInterval(onChange, 1000);
   return () => clearInterval(id);
 }
 
-/**
- * Returns "HH:MM". Referentially stable between minute changes — React compares
- * with Object.is, and equal strings compare equal, so this does not re-render
- * on every tick of the interval.
- */
+/** "04:39:46 PM" — a stable string, so equal seconds do not re-render. */
 function getSnapshot() {
   return formatter.format(new Date());
 }
@@ -39,12 +36,26 @@ function getServerSnapshot(): string | null {
   return null;
 }
 
-export function LocalTime() {
+export function LocalTime({ className }: { className?: string }) {
   const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
-    <span className="font-mono text-tag tabular-nums text-ink-faint">
-      {time ? `${site.location.label} · ${time}` : site.location.label}
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 font-mono text-meta text-faint",
+        className,
+      )}
+    >
+      <span className="size-1.5 rounded-full bg-live animate-pulse-dot" aria-hidden />
+      {site.location.label}
+      {time ? (
+        <>
+          <span aria-hidden className="text-line-strong">
+            ·
+          </span>
+          <span className="tabular-nums">{time}</span>
+        </>
+      ) : null}
     </span>
   );
 }

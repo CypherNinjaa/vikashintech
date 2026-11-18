@@ -44,8 +44,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       title="Switch theme"
       className={cn(
         "relative grid size-9 shrink-0 place-items-center rounded-full",
-        "text-ink-muted transition-colors duration-200",
-        "hover:bg-paper-sunk hover:text-ink",
+        "text-muted transition-colors duration-200",
+        "hover:bg-chip hover:text-text",
         className,
       )}
     >

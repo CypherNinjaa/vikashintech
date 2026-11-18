@@ -1,59 +1,35 @@
-import { Newsreader } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 
 /**
- * Three voices, in deliberate tension — that tension is the design.
+ * Matches the reference site's typographic roles:
  *
- *   display  Newsreader    editorial serif. Carries 76px without preciousness.
- *                          Its italic is the single accent of the whole system.
- *   sans     Geist         body + UI. A half-step off Inter.
- *   mono     Commit Mono   labels, tags, dates, numbers, code.
+ *   display  Instrument Serif   section headings (24px) and the name (38px).
+ *                               Small and dense — not editorial display type.
+ *   sans     Geist              body, UI, card titles.
+ *   mono     Commit Mono        chips, badges, labels, meta, the clock.
  *
- * Deliberately NOT Inter / Instrument Serif / JetBrains Mono — that trio is on
- * several thousand developer portfolios and reads as a template on sight.
- *
- * Note the variable names: these are the *raw font* vars. globals.css maps them
- * onto the semantic `--font-display / --font-sans / --font-mono` theme keys, so
- * they must not share names or the mapping becomes self-referential.
+ * The reference pairs Instrument Serif with a custom sans (Amiamie) and
+ * JetBrains Mono. Geist stands in for Amiamie, which is not publicly
+ * available; Commit Mono stands in for JetBrains Mono and is subset to 20KB.
  */
 
-export const fontDisplay = Newsreader({
+export const fontDisplay = Instrument_Serif({
   subsets: ["latin"],
-  /**
-   * Pinned to 400, normal + italic — NOT the variable font.
-   *
-   * The variable build (with the `opsz` axis) weighs 272KB across both styles
-   * for a face this design only ever sets at one weight. Static instances are
-   * ~55KB for the pair. Optical sizing is a genuine loss at 76px, but not a
-   * 215KB one.
-   */
-  weight: ["400"],
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-serif",
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 export const fontSans = GeistSans; // → --font-geist-sans
 
-/**
- * Subsetted to the 104 glyphs this design actually sets in mono — labels, tags,
- * dates, numbers, coordinates, inline code. 94KB of full latin became 20KB.
- * Regenerate with `npm run fonts:subset` after upgrading @fontsource/commit-mono.
- */
 export const fontMono = localFont({
   src: [
-    {
-      path: "../fonts/commit-mono-400.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../fonts/commit-mono-500.woff2",
-      weight: "500",
-      style: "normal",
-    },
+    { path: "../fonts/commit-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/commit-mono-500.woff2", weight: "500", style: "normal" },
   ],
   variable: "--font-commit",
   display: "swap",
