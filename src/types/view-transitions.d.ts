@@ -1,15 +1,11 @@
-/**
- * View Transitions API — not yet in TypeScript's bundled DOM lib.
- * Only the surface we actually use in `lib/theme-wipe.ts`.
- */
+export {};
 
-interface ViewTransition {
-  readonly ready: Promise<void>;
-  readonly finished: Promise<void>;
-  readonly updateCallbackDone: Promise<void>;
-  skipTransition(): void;
-}
-
-interface Document {
-  startViewTransition?: (callback: () => void | Promise<void>) => ViewTransition;
+declare global {
+  interface Document {
+    startViewTransition?: (callback: () => void | Promise<void>) => {
+      ready: Promise<void>;
+      finished: Promise<void>;
+      updateCallbackDone: Promise<void>;
+    };
+  }
 }

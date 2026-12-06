@@ -1,34 +1,41 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-
-import { Column, Pad } from "@/components/primitives";
+import { ArrowLeft, FolderKanban, Terminal } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <Column className="min-h-[70vh] bg-bg">
-      <Pad className="py-20 text-center">
-        <p className="font-mono text-badge uppercase tracking-[0.14em] text-faint">
-          404
-        </p>
-        <h1 className="mt-4 text-section text-text">
-          Nothing is filed under that address.
+    <section className="container-shell section-rhythm">
+      <div className="max-w-xl">
+        <p className="type-mono-telemetry text-[var(--text-muted)]">HTTP 404</p>
+        <h1 className="type-section mt-3 text-[var(--text-primary)]">
+          This route does not exist.
         </h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-          The page you were after does not exist. Everything on this site lives
-          on one page.
+        <p className="mt-4 text-base text-[var(--text-secondary)]">
+          The page may have moved or the URL may be mistyped. Return to the main workbench or jump directly to selected case studies.
         </p>
-        <Link
-          href="/"
-          className="group mt-7 inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2 text-sm text-text transition-all hover:-translate-y-0.5 hover:border-soft"
-        >
-          <ArrowLeft
-            aria-hidden
-            strokeWidth={1.5}
-            className="size-3.5 text-faint transition-transform duration-200 group-hover:-translate-x-0.5"
-          />
-          Back home
-        </Link>
-      </Pad>
-    </Column>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Return home
+          </Link>
+          <Link
+            href="/work"
+            className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+          >
+            <FolderKanban className="h-4 w-4" aria-hidden="true" />
+            Browse selected work
+          </Link>
+          <Link
+            href="/md"
+            className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+          >
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+            Plain-text brief
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

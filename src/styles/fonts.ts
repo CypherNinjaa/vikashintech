@@ -1,43 +1,27 @@
-import { Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
+import { Caveat, IBM_Plex_Mono } from "next/font/google";
 
-/**
- * Matches the reference site's typographic roles:
- *
- *   display  Instrument Serif   section headings (24px) and the name (38px).
- *                               Small and dense — not editorial display type.
- *   sans     Geist              body, UI, card titles.
- *   mono     Commit Mono        chips, badges, labels, meta, the clock.
- *
- * The reference pairs Instrument Serif with a custom sans (Amiamie) and
- * JetBrains Mono. Geist stands in for Amiamie, which is not publicly
- * available; Commit Mono stands in for JetBrains Mono and is subset to 20KB.
- */
+export const switzer = localFont({
+  src: "../fonts/Switzer-Variable.woff2",
+  variable: "--font-switzer",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  preload: true,
+});
 
-export const fontDisplay = Instrument_Serif({
+export const caveat = Caveat({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  weight: ["400", "500", "600"],
+  variable: "--font-caveat",
   display: "swap",
-  fallback: ["Georgia", "Times New Roman", "serif"],
+  preload: true,
 });
 
-export const fontSans = GeistSans; // → --font-geist-sans
-
-export const fontMono = localFont({
-  src: [
-    { path: "../fonts/commit-mono-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/commit-mono-500.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-commit",
+export const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+  preload: true,
 });
-
-export const fontVariables = [
-  fontDisplay.variable,
-  fontSans.variable,
-  fontMono.variable,
-].join(" ");

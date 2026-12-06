@@ -1,28 +1,26 @@
 import type { Metadata, Viewport } from "next";
-
+import { switzer, caveat, ibmPlexMono } from "@/styles/fonts";
+import { site } from "@/lib/site";
+import { FloatingControls } from "@/components/layout/FloatingControls";
+import { Footer } from "@/components/layout/Footer";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import "./globals.css";
-
-import { fontVariables } from "@/styles/fonts";
-import { site } from "@/data/site";
-import { Header } from "@/components/layout/header";
-import { Backdrop } from "@/components/layout/backdrop";
-import { SectionRail } from "@/components/layout/section-rail";
-import { ThemeProvider } from "@/components/theme/theme-provider";
-import { CommandPalette } from "@/components/command/command-palette";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.meta.title,
+  title: {
+    default: site.meta.title,
+    template: "%s — vikashintech",
+  },
   description: site.meta.description,
   keywords: [...site.meta.keywords],
   authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
-  alternates: { canonical: "/" },
+  creator: site.brand,
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: site.url,
-    siteName: site.name,
+    siteName: site.brand,
     title: site.meta.title,
     description: site.meta.description,
   },
@@ -30,47 +28,43 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.meta.title,
     description: site.meta.description,
-    creator: `@${site.socials.x.username}`,
+    creator: site.socials.x.handle,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
 };
 
-/**
- * `alternateName` carries the Vikash spelling so a search for either form
- * resolves here, and the vikash* handles never look like a mismatch.
- *
- * Note there is no `worksFor` — Bikash is a developer, not an employee of the
- * organisations whose projects he has built.
- */
-const personSchema = {
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('vikashintech-theme');
+    var theme = (stored === 'light' || stored === 'dark' || stored === 'blue') ? stored : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+`;
+
+const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  alternateName: site.alternateName,
+  alternateName: [site.legalName, site.alternateName, site.brand],
   url: site.url,
   email: `mailto:${site.email}`,
   jobTitle: site.role,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.location.city,
-    addressRegion: site.location.region,
-    addressCountry: site.location.countryCode,
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: site.education.institution,
-  },
   sameAs: [
     site.socials.github.url,
     site.socials.linkedin.url,
@@ -80,35 +74,36 @@ const personSchema = {
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${fontVariables} min-h-dvh antialiased`}>
-        <ThemeProvider>
-          <a
-            href="#main"
-            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-100 focus-visible:rounded focus-visible:border focus-visible:border-line focus-visible:bg-card focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:text-text"
-          >
-            Skip to content
-          </a>
-
-          {/* Textured margins + neon + floating art. Purely decorative. */}
-          <Backdrop />
-
-          <Header />
-          <main id="main" className="relative">
-            {children}
-          </main>
-
-          <SectionRail />
-          <CommandPalette />
-        </ThemeProvider>
-
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${switzer.variable} ${caveat.variable} ${ibmPlexMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
-          // Static, author-controlled object — no user input reaches this.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+      </head>
+      <body className="antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[var(--accent-solid)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--accent-foreground)]"
+        >
+          Skip to main content
+        </a>
+        <FloatingControls />
+        <main id="main-content" className="min-h-[calc(100dvh-160px)]">
+          {children}
+        </main>
+        <Footer />
+        <CommandPalette />
       </body>
     </html>
   );
