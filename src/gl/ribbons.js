@@ -1,10 +1,6 @@
-import * as THREE from 'three';
-
 /**
- * Iridescent silk ribbons — dozens of thin strands bundled into one ribbon that
- * twists as it travels across the sky. Each strand is an instance of a long thin
- * strip; the vertex shader bends it, the fragment shader paints a pastel
- * spectrum with soft edges. Additive blending + CSS `mix-blend-mode: screen`.
+ * Iridescent silk ribbons — dynamically imports Three.js after first paint so
+ * the initial bundle stays lightweight and FCP is instant.
  */
 const vertex = /* glsl */ `
   attribute float aIdx;
@@ -39,9 +35,7 @@ const vertex = /* glsl */ `
     float spread = 0.62 + 0.38 * twist;
     float y = centerY(x, t) + s * width * spread;
 
-    // fibrous drift per strand
     y += 0.010 * sin(x * 5.0 + aRnd * 6.2831 + t * 0.7) * (0.4 + aRnd);
-    // pointer swell
     y += uMouseAmp * 0.07 * exp(-pow((x - uMouseX) * 1.5, 2.0));
     y += uLift;
 
@@ -73,7 +67,6 @@ const fragment = /* glsl */ `
     float edge = 1.0 - abs(vUv.y - 0.5) * 2.0;
     edge = smoothstep(0.0, 0.9, edge);
     float ends = smoothstep(0.0, 0.16, vX + 0.5) * smoothstep(0.0, 0.16, 0.5 - vX);
-    // reveal sweeps in from the left
     float reveal = smoothstep(0.0, 0.2, uReveal * 1.25 - (vX + 0.5));
 
     float hue = vIdx * 0.88 + vX * 0.42 - uTime * 0.025;
@@ -87,11 +80,13 @@ const fragment = /* glsl */ `
   }
 `;
 
-export function initRibbons(canvas, { reduce = false } = {}) {
+export async function initRibbons(canvas, { reduce = false } = {}) {
+  if (!canvas) return null;
+  const THREE = await import('three');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  } catch (e) {
+  } catch {
     canvas.remove();
     return null;
   }
@@ -153,14 +148,12 @@ export function initRibbons(canvas, { reduce = false } = {}) {
     camera.right = aspect;
     camera.updateProjectionMatrix();
     uniforms.uAspect.value = aspect;
-    // thinner strands on tall screens
     uniforms.uThick.value = aspect < 1 ? 0.007 : 0.009;
     if (reduce) renderer.render(scene, camera);
   };
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  // pointer swell
   const mouse = { x: 0, amp: 0, tx: 0, tamp: 0 };
   window.addEventListener(
     'pointermove',

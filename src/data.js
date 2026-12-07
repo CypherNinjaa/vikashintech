@@ -1,48 +1,66 @@
-// Vikashintech portfolio content — real projects, stack, and links.
+// Vikashintech (Bikash Kumar) portfolio content — verified from live sites & resume.
 
 export const person = {
   name: 'Vikashintech',
-  fullName: 'Vikash Kumar',
+  fullName: 'Bikash Kumar',
   short: 'Vikash',
-  role: 'Full-stack mobile & web developer',
+  role: 'Full-stack mobile, web & systems developer',
   email: 'vikashkelly@gmail.com',
-  location: 'India, working worldwide',
-  availability: 'Available for mobile & web projects',
+  location: 'Patna, Bihar, India',
+  resume: './Bikash-Kumar-Resume.pdf',
+  contactEndpoint: 'https://contact.vikashin.tech',
+  availability: 'Available for projects',
   socials: [
     { label: 'GitHub', href: 'https://github.com/cypherninjaa' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vikashintech/' },
     { label: 'X', href: 'https://x.com/vikasintech' },
     { label: 'Instagram', href: 'https://www.instagram.com/vikashintech/' },
+    { label: 'Hashnode', href: 'https://hashnode.com/@vikashintech' },
   ],
 };
 
 export const capabilities = [
-  { icon: 'phone', title: 'Mobile apps', text: 'Flutter, Dart & Android' },
-  { icon: 'window', title: 'Web apps', text: 'Next.js, React & PWAs' },
-  { icon: 'cloud', title: 'Systems & sync', text: 'Rust, Node & local-first' },
-  { icon: 'spark', title: 'Motion & 3D', text: 'GSAP, Three.js & craft' },
+  { icon: 'phone', title: 'Android & mobile', text: 'Flutter, Kotlin, React Native' },
+  { icon: 'window', title: 'Full-stack web', text: 'Next.js, React 19, TypeScript' },
+  { icon: 'cloud', title: 'Backend & edge', text: 'Node, Postgres, Cloudflare' },
+  { icon: 'spark', title: 'Systems & motion', text: 'Rust, GSAP, Three.js' },
 ];
 
 export const projects = [
   {
     id: 'ambry',
     title: 'Ambry',
-    kind: 'Private photo backup for Android',
-    platform: 'Android (8.0+)',
+    kind: 'Serverless encrypted photo backup for Android',
+    platform: 'Android 8.0+ (Google Play Closed Testing)',
     year: '2026',
-    stack: ['Flutter', 'Dart', 'Kotlin', 'TDLib', 'AES-256-GCM'],
-    result: 'Client-side encrypted, zero storage server, AGPL v3',
+    stack: ['Flutter', 'Dart', 'Kotlin / JNI', 'Rust', 'SQLite', 'TDLib', 'AES-256-GCM'],
+    result: 'Client-side Argon2id + AES-256-GCM, 0 Ambry servers, AGPL v3',
     url: 'https://ambry.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa/free-storage',
     cta: 'Visit live',
-    image: './images/work-ambry.jpg',
+    image: './images/work-ambry.webp',
+    demo: './demos/demo-ambry.webm',
     tint: '#D98A4E',
+    artBg: '#F6F2EA',
     summary:
-      'Back up Android photos and videos straight to private channels in your own Telegram account. Adapted from Immich’s Flutter app and paired with Telegram’s official TDLib, Ambry processes your library on device with AES-256-GCM encryption on by default—no Ambry storage server in between.',
+      'An open-source Android photo and video backup app that stores media inside private channels in your own Telegram account with zero backend server. Adapted from Immich’s Flutter client so hashing, EXIF parsing, thumbnails, albums, and search all execute locally on device.',
+    problem:
+      'Backing up a decade of family photos usually forces a choice between paying cloud storage rent forever or maintaining a self-hosted home server with uptime headaches.',
+    arch: {
+      caption: 'Direct on-device pipeline — zero Ambry storage servers in the middle',
+      nodes: [
+        { label: 'Android Roll', sub: 'EXIF · Hash · Thumbs' },
+        { label: 'Crypto Core', sub: 'Argon2id + AES-256-GCM' },
+        { label: 'Kotlin / JNI', sub: 'TDLib + Range Stream' },
+        { label: 'Private Channels', sub: 'User Telegram Vault' },
+      ],
+    },
+    tradeoff:
+      'Eliminating the server meant moving indexing, key recovery, and seekable video playback onto the phone. I built a Kotlin/JNI bridge to TDLib with a local HTTP Range streamer for encrypted chunks, Argon2id key derivation backed by a 24-word recovery kit, and daily encrypted index snapshots so restoring on a new phone needs only your Telegram login and recovery phrase.',
     did: [
-      'Adapted Flutter photo timeline, albums, and on-device media indexing',
-      'Integrated Telegram TDLib for direct private-channel media storage',
-      'Built client-side AES-256-GCM encryption enabled by default',
+      'Adapted Immich’s Flutter client for on-device hashing, EXIF parsing, thumbnails, albums, and search',
+      'Engineered AES-256-GCM client-side encryption with Argon2id key derivation, Android Keystore, and 24-word recovery kit',
+      'Built a Kotlin/JNI bridge to Telegram TDLib with HTTP Range video streaming and daily encrypted index snapshots',
     ],
   },
   {
@@ -51,19 +69,34 @@ export const projects = [
     kind: 'Local-first student productivity OS',
     platform: 'Web, Offline PWA',
     year: '2026',
-    stack: ['React 19', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Dexie / PWA'],
-    result: 'Offline PWA, 3D textbook reader & GitHub Gist sync',
+    stack: ['React 19', 'TypeScript', 'Three.js', 'Zustand', 'Dexie', 'Tailwind CSS'],
+    result: 'Offline PWA, 3D textbook flipbook & GitHub Gist sync',
     url: 'https://study.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa/study_schedule',
     cta: 'Visit live',
-    image: './images/work-study.jpg',
+    image: './images/work-study.webp',
+    demo: './demos/demo-study.webm',
     tint: '#D48753',
+    artBg: '#161413',
     summary:
-      'A free, local-first academic workspace to organize semesters, weekly timetables, exam syllabus scope, and daily habits. Ships with a Three.js 3D textbook reader, Picture-in-Picture Pomodoro focus timer, and 24-hour analytics—stored locally in IndexedDB with optional GitHub Gist sync.',
+      'A free, local-first academic command center for organizing semesters, weekly class timetables, exam syllabus scope, and daily habits. Ships with a Three.js 3D textbook reader, Picture-in-Picture Pomodoro timer, and 24-hour study analytics stored locally in one portable JSON model.',
+    problem:
+      'Student planners either lock study notes behind paid accounts or break completely on campus Wi-Fi—while juggling timetables, PDFs, habits, and Pomodoro timers across four separate tabs.',
+    arch: {
+      caption: 'Local-first browser OS with zero mandatory backend',
+      nodes: [
+        { label: 'React 19 UI', sub: '⌘K · Analytics · PiP' },
+        { label: 'Three.js Reader', sub: '3D PDF / EPUB Flipbook' },
+        { label: 'Dexie + Zustand', sub: 'IndexedDB Single-JSON' },
+        { label: 'PWA + Gist Sync', sub: 'Offline SW + Optional Cloud' },
+      ],
+    },
+    tradeoff:
+      'Keeping the entire workspace 100% offline-first without an auth database meant designing deterministic JSON snapshots in IndexedDB (Dexie) paired with optional GitHub Gist sync, while isolating the Three.js/PDF.js 3D textbook renderer from core state updates so scrolling and focus timers stay locked at 60 fps.',
     did: [
-      'Engineered offline-first state and storage with Zustand, Dexie, and Gist sync',
-      'Built an interactive Three.js 3D flipbook textbook reader and PiP focus timer',
-      'Designed study allocation analytics, streaks, exam countdowns, and XP progression',
+      'Architected local-first IndexedDB storage (Dexie + Zustand) with portable JSON backup and GitHub Gist sync',
+      'Built a Three.js 3D flipbook reader for PDFs/EPUBs alongside a Picture-in-Picture Pomodoro focus timer',
+      'Designed 24-hour study allocation charts, exam countdowns, streak tracking, and 35-achievement XP progression',
     ],
   },
   {
@@ -72,19 +105,34 @@ export const projects = [
     kind: 'Luxury unisex salon brand & booking web app',
     platform: 'Web (Cloudflare Workers)',
     year: '2026',
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Framer Motion'],
-    result: 'Edge-deployed brand site, service catalog & instant booking',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Framer Motion', 'Cloudflare'],
+    result: 'Edge-deployed salon site with WhatsApp booking & local SEO',
     url: 'https://essencea.in/',
     repo: 'https://github.com/CypherNinjaa/essencea-salon',
     cta: 'Visit live',
-    image: './images/work-essencea.jpg',
+    image: './images/work-essencea.webp',
+    demo: './demos/demo-essencea.webm',
     tint: '#C9A45A',
+    artBg: '#17130F',
     summary:
-      'Flagship web experience for Essencea Unisex Salon on Dak Bungalow Road, Patna. Crafted for precision hair styling, skin treatments, HD airbrush bridal makeup, and nail care—pairing a warm luxury aesthetic with smooth Framer Motion transitions and one-tap call or WhatsApp booking.',
+      'Production client website for Essencea Unisex Salon on Dak Bungalow Road, Patna. Built for hair styling, skin treatments, HD airbrush bridal makeup, and nail services—combining editorial visuals, specialist showcases, and direct WhatsApp/call appointment booking.',
+    problem:
+      'Local luxury salons often lose high-intent mobile visitors to slow, generic templates where finding bridal packages or booking on WhatsApp takes too many taps.',
+    arch: {
+      caption: 'Edge-rendered marketing & conversion flow for mobile-first Patna traffic',
+      nodes: [
+        { label: 'Next.js 16 App', sub: 'Catalog · Team · Gallery' },
+        { label: 'Cloudflare Edge', sub: 'Wrangler Workers Deploy' },
+        { label: 'SEO & Maps', sub: 'Schema.org · Open Graph' },
+        { label: 'Instant Booking', sub: 'WhatsApp + Direct Call' },
+      ],
+    },
+    tradeoff:
+      'Balancing full-bleed bridal photography and Framer Motion choreography with fast load times on Indian 4G networks required aggressive asset sizing, clean edge caching on Cloudflare Workers, and keeping the booking path one tap away at every scroll depth.',
     did: [
-      'Designed and engineered the brand showcase, signature service carousels, and specialist directory',
-      'Built responsive appointment, membership, gallery, and WhatsApp booking flows',
-      'Deployed on Cloudflare Workers with Next.js 16, React 19, and Tailwind CSS 4',
+      'Designed and built service catalog, bridal showcases, membership, gallery, and specialist pages',
+      'Integrated instant WhatsApp appointment booking, Google Maps, and local SEO / Open Graph metadata',
+      'Shipped cleanly on Cloudflare Workers with Next.js 16, React 19, and Tailwind CSS 4',
     ],
   },
   {
@@ -94,91 +142,132 @@ export const projects = [
     platform: 'Windows 11 (x64 native)',
     year: '2026',
     stack: ['Rust', 'Win32 / DWM', 'BLE GATT', 'GDI', 'MIT'],
-    result: '~296 KB single executable, <1 MB idle RAM, zero Electron',
+    result: '~296 KB single executable, ~0.35 MB idle RAM, zero Electron',
     url: 'https://github.com/CypherNinjaa/BatteryPulse/releases/latest',
     repo: 'https://github.com/CypherNinjaa/BatteryPulse',
     cta: 'Download release',
-    image: './images/work-batterypulse.jpg',
+    image: './images/work-batterypulse.webp',
+    demo: './demos/demo-batterypulse.webm',
     tint: '#22C55E',
+    artBg: '#111618',
+    interactive: 'batterypulse',
     summary:
-      'See live battery percentages of your wireless mouse, earbuds, headphones, keyboard, controller, and laptop directly on the Windows 11 taskbar. Built in pure Rust with native Win32/DWM rendering and a rounded quick flyout—no WebView2, no Electron, and no installer required.',
+      'Displays live battery percentages for wireless mice, earbuds, headphones, keyboards, Xbox controllers, and laptops directly on the Windows 11 taskbar—packed into a single ~296 KB pure-Rust native executable consuming under 1 MB of RAM.',
+    problem:
+      'Windows 11 buries Bluetooth battery levels deep inside Settings, while typical tray utilities ship 100+ MB Electron or WebView2 runtimes just to draw a two-digit number.',
+    arch: {
+      caption: 'Zero-runtime pure-Rust architecture vs 100+ MB Electron tray apps',
+      nodes: [
+        { label: 'Device Telemetry', sub: 'BLE GATT · HID · XInput' },
+        { label: 'Pure Rust Core', sub: '~0.35 MB Idle · No Runtime' },
+        { label: 'Win32 GDI + DWM', sub: 'HiDPI Native Rounding' },
+        { label: 'Taskbar + Flyout', sub: 'Direct Pill · 296 KB .exe' },
+      ],
+    },
+    tradeoff:
+      'Dropping Electron and Direct2D meant hand-writing HiDPI Win32 GDI rendering, DWM rounded window chrome, and taskbar geometry tracking in Rust (`windows` crate 0.61) with `opt-level = "z"`, fat LTO, and stripped symbols—cutting footprint by >99% compared to web-wrapped tray tools.',
     did: [
       'Engineered direct Windows 11 taskbar pills and a native rounded flyout panel in pure Rust',
-      'Integrated BLE GATT, System Power, HID, and Xbox controller battery telemetry',
-      'Optimized release binary to ~296 KB and ~0.35 MB idle RAM with Windows auto-start',
+      'Unified battery polling across BLE GATT, System Power, USB/2.4G HID, and Xbox controllers',
+      'Optimized release compilation to ~296 KB single executable (~0.35 MB idle RAM) with Registry auto-start',
     ],
   },
 ];
 
 export const numbers = [
+  { label: 'AIIMS routes shipped', value: 46, suffix: '', decimals: 0 },
+  { label: 'Fest QR capacity', value: 10, suffix: 'K+', decimals: 0 },
   { label: 'Public GitHub repos', value: 61, suffix: '', decimals: 0 },
-  { label: 'Featured shipped builds', value: 4, suffix: '', decimals: 0 },
-  { label: 'Platforms covered', value: 4, suffix: '', decimals: 0 },
-  { label: 'Client-side privacy', value: 100, suffix: '%', decimals: 0 },
+  { label: 'BatteryPulse idle RAM', value: 0.35, suffix: 'MB', decimals: 2 },
 ];
 
 export const stack = [
-  'Flutter',
-  'Dart',
-  'Kotlin',
+  'React.js',
   'Next.js',
-  'React',
   'TypeScript',
+  'Flutter',
+  'Kotlin',
+  'React Native',
+  'Node.js',
+  'PostgreSQL',
+  'Prisma',
+  'Supabase',
+  'Rust',
   'Three.js',
   'GSAP',
-  'Rust',
-  'Node.js',
   'Cloudflare',
-  'PostgreSQL',
-  'MongoDB',
 ];
 
 export const process = [
   {
     title: 'Listen',
-    text: 'Start with the real problem and the people who will open the app every day. Cut everything that gets in the way.',
-    detail: 'Scope, user flows, technical plan',
+    text: 'Start with the real bottleneck—whether that is clinical logbooks at AIIMS, 10K fest gates, or encrypted backups—and cut everything unnecessary.',
+    detail: 'User interviews, constraints, written spec',
   },
   {
     title: 'Shape',
-    text: 'Prototype the layout, motion, and edge cases early on real devices so the interface feels calm before code scales up.',
-    detail: 'Interactive prototypes, design system',
+    text: 'Design data models, RBAC roles, and responsive prototypes together so interface craft and system reliability reinforce each other.',
+    detail: 'Architecture, prototypes, design tokens',
   },
   {
     title: 'Build',
-    text: 'Ship across mobile, web, and native systems—local-first where it matters, fast on low-end hardware, cleanly structured.',
-    detail: 'Flutter, Next.js, Rust, offline sync',
+    text: 'Ship production web, Android, and native tools with zero build errors—local-first and edge-fast where it counts.',
+    detail: 'Next.js, Flutter, Node, Rust, Postgres',
   },
   {
     title: 'Tend',
-    text: 'Release early, measure real performance, refine rough corners, and keep the product dependable after launch.',
-    detail: 'Testing, releases, ongoing polish',
+    text: 'Watch real-world usage, tune performance on modest hardware, harden security, and iterate smoothly after launch.',
+    detail: 'Observability, releases, long-term polish',
   },
 ];
 
 export const experience = [
-  { years: 'Mobile', role: 'Android & cross-platform apps', place: 'Flutter, Dart, Kotlin, TDLib' },
-  { years: 'Web', role: 'Full-stack & interactive web', place: 'Next.js 16, React 19, Three.js, Cloudflare' },
-  { years: 'Systems', role: 'Native, local-first & APIs', place: 'Rust, Win32, Node.js, MongoDB, PostgreSQL' },
+  {
+    years: 'Feb — May 2026',
+    role: 'Software Development Intern',
+    place: 'AIIMS Patna · Dept. of Emergency Medicine (Remote)',
+    detail: 'Engineered a 46-route RBAC PG Residency Digital Logbook (Next.js, PostgreSQL, Prisma, Clerk) with unified review inbox, web push & PDF/Excel exports.',
+  },
+  {
+    years: 'Sep 2025 — Now',
+    role: 'Freelance Full Stack Developer',
+    place: 'Independent (Remote)',
+    detail: 'Launched essencea.in, built a custom WordPress legal news platform with Meta Graph auto-sharing, and shipped the BCECE College Predictor (Groq LLM + Upstash Redis).',
+  },
+  {
+    years: '2025',
+    role: 'MERN Stack Summer Training & Intern',
+    place: 'C-DAC Patna',
+    detail: 'Production MERN engineering, REST APIs, and full-stack certification.',
+  },
+  {
+    years: '2024 — 2027',
+    role: 'BCA (CGPA 7.65) · Tech Head',
+    place: 'Amity University Patna · Technocrats Club',
+    detail: 'Leading campus engineering initiatives · 1st Prize, Techphilia 8.0 (Social Media Design).',
+  },
 ];
 
 export const builds = [
   {
-    name: 'GramSchool Flow',
-    tag: 'TypeScript · Offline-first',
-    text: 'Offline-first bilingual (Hindi/English) classroom register, weekly lesson planner, school admin & n8n automation platform for rural educators.',
-    href: 'https://github.com/cypherninjaa/gramschool-flow',
+    name: 'Amiphoria',
+    tag: 'Next.js · Cloud Vision OCR · 10K+ Fest',
+    text: 'Registration, Aadhaar OCR + face-api.js liveness checks (salted hashes), emailed QR passes, volunteer gate scanning, and audit logs for Amity Patna’s 10K+ fest.',
+    href: 'https://github.com/cypherninjaa',
+    cta: 'View on GitHub',
   },
   {
-    name: 'RuralClinic Pharmacy',
-    tag: 'React 19 · Express · MongoDB',
-    text: 'Smart prescription dispensing, 4-tier inventory matching, and automated stock safety system built for rural clinic pharmacies.',
-    href: 'https://github.com/cypherninjaa/ruralclinic-pharmacy',
+    name: 'MYS Connect',
+    tag: 'Android (Google Play) · Web Admin',
+    text: 'Published Android app and web admin portal for Maheshwari Yuva Sangathan, Ranchi—verified member directory, emergency blood donor network, and QR event passes.',
+    href: 'https://admin.mysranchi.in',
+    cta: 'Open admin portal',
   },
   {
-    name: 'BCECE College Predictor',
-    tag: 'TypeScript · AI Counseling',
-    text: 'Rank-based engineering & pharmacy college admission predictor for Bihar BCECE aspirants with category cutoffs and Groq LLM counseling.',
-    href: 'https://github.com/CypherNinjaa/BCECE-college-predictor',
+    name: 'Seminar Hall Booking',
+    tag: 'React Native · Expo · Supabase RLS',
+    text: 'Replaced WhatsApp hall booking at Amity University Patna with buffer-aware conflict detection, Super Admin/Admin/Faculty RBAC via Supabase RLS, and PDF/CSV reports.',
+    href: 'https://github.com/cypherninjaa/SeminarHall-booking-App',
+    cta: 'View on GitHub',
   },
 ];

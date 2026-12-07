@@ -1,8 +1,6 @@
-import * as THREE from 'three';
-
 /**
- * Night sky: twinkling stars in the upper sky plus warm fireflies drifting
- * low over the meadow. Rendered only while the contact section is on screen.
+ * Night sky: twinkling stars + drifting fireflies.
+ * Defers Three.js dynamic import until the visitor scrolls near the night section.
  */
 const starVert = /* glsl */ `
   attribute float aSize;
@@ -55,13 +53,14 @@ const flyFrag = /* glsl */ `
   }
 `;
 
-export function initNight(canvas, { reduce = false } = {}) {
+async function mountNight(canvas, reduce) {
+  const THREE = await import('three');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
-  } catch (e) {
+  } catch {
     canvas.remove();
-    return null;
+    return;
   }
   const dpr = Math.min(window.devicePixelRatio, 1.75);
   renderer.setPixelRatio(dpr);
@@ -72,14 +71,13 @@ export function initNight(canvas, { reduce = false } = {}) {
 
   const small = window.innerWidth < 768;
 
-  // Stars
   const S = small ? 500 : 1100;
   const sp = new Float32Array(S * 3);
   const ss = new Float32Array(S);
   const sph = new Float32Array(S);
   const sspd = new Float32Array(S);
   for (let i = 0; i < S; i++) {
-    sp[i * 3] = Math.random() * 2 - 1; // scaled by aspect in resize via mesh.scale
+    sp[i * 3] = Math.random() * 2 - 1;
     sp[i * 3 + 1] = Math.pow(Math.random(), 0.8) * 1.1 - 0.05;
     ss[i] = Math.random() < 0.06 ? 3 + Math.random() * 3 : 1 + Math.random() * 1.8;
     sph[i] = Math.random() * 6.28;
@@ -97,7 +95,6 @@ export function initNight(canvas, { reduce = false } = {}) {
   );
   scene.add(stars);
 
-  // Fireflies
   const F = small ? 22 : 46;
   const fp = new Float32Array(F * 3);
   const fph = new Float32Array(F);
@@ -135,10 +132,10 @@ export function initNight(canvas, { reduce = false } = {}) {
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  if (reduce) return { renderer };
+  if (reduce) return;
 
-  let visible = false;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '100px' }).observe(canvas);
+  let visible = true;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '120px' }).observe(canvas);
   const timer = new THREE.Timer();
   timer.connect(document);
   renderer.setAnimationLoop(() => {
@@ -147,5 +144,19 @@ export function initNight(canvas, { reduce = false } = {}) {
     uniforms.uTime.value += Math.min(timer.getDelta(), 0.05);
     renderer.render(scene, camera);
   });
-  return { renderer };
+}
+
+export function initNight(canvas, { reduce = false } = {}) {
+  if (!canvas) return;
+  let loaded = false;
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting || loaded) return;
+      loaded = true;
+      io.disconnect();
+      mountNight(canvas, reduce);
+    },
+    { rootMargin: '450px' },
+  );
+  io.observe(canvas);
 }

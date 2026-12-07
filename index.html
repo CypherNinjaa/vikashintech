@@ -2,32 +2,85 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vikashintech — Full-stack mobile & web developer</title>
-    <meta name="description" content="Vikashintech (Vikash Kumar) — Full-stack mobile, web, and systems developer building Ambry, Study Schedule, Essencea, and BatteryPulse." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vikashintech — Bikash Kumar · Full-stack mobile, web & systems developer</title>
+    <meta name="description" content="Bikash Kumar (Vikashintech) — Full-stack mobile, web, and systems developer from Patna, India building Ambry, Study Schedule, Essencea, BatteryPulse, and AIIMS clinical software." />
+    <link rel="canonical" href="https://vikashin.tech/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Vikashintech — Full-stack mobile & web developer" />
-    <meta property="og:description" content="Full-stack mobile, web, and systems developer building Ambry, Study Schedule, Essencea, and BatteryPulse." />
-    <meta property="og:image" content="https://cypherninjaa.github.io/vikashintech/images/hero-dawn.jpg" />
+    <meta property="og:url" content="https://vikashin.tech/" />
+    <meta property="og:site_name" content="Vikashintech" />
+    <meta property="og:title" content="Vikashintech — Full-stack mobile, web & systems developer" />
+    <meta property="og:description" content="Bikash Kumar builds private, fast Android, web, and Rust products—including Ambry, Study Schedule, Essencea, and BatteryPulse." />
+    <meta property="og:image" content="https://vikashin.tech/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@vikasintech" />
+    <meta name="twitter:title" content="Vikashintech — Full-stack mobile, web & systems developer" />
+    <meta name="twitter:description" content="Bikash Kumar builds Ambry, Study Schedule, Essencea, and BatteryPulse." />
+    <meta name="twitter:image" content="https://vikashin.tech/images/og-image.jpg" />
     <meta name="theme-color" content="#9CC7EA" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='9' fill='%23FFD27A'/><path d='M2 24h28' stroke='%2318233A' stroke-width='3' stroke-linecap='round'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="./images/hero-dawn.jpg" />
+    <link rel="preload" as="image" href="./images/hero-dawn.webp" type="image/webp" />
+
+    <!-- Structured Data (Person + WebSite) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://vikashin.tech/#person",
+            "name": "Bikash Kumar",
+            "alternateName": ["Vikashintech", "Vikash Kumar"],
+            "url": "https://vikashin.tech/",
+            "image": "https://vikashin.tech/images/vikash-portrait.webp",
+            "jobTitle": "Full-Stack Mobile, Web & Systems Developer",
+            "email": "mailto:vikashkelly@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Patna",
+              "addressRegion": "Bihar",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Amity University Patna"
+            },
+            "sameAs": [
+              "https://github.com/cypherninjaa",
+              "https://www.linkedin.com/in/vikashintech/",
+              "https://x.com/vikasintech",
+              "https://www.instagram.com/vikashintech/",
+              "https://hashnode.com/@vikashintech"
+            ],
+            "knowsAbout": ["React", "Next.js", "TypeScript", "Flutter", "Android", "Kotlin", "Node.js", "PostgreSQL", "Rust", "Three.js", "Cloudflare Workers"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vikashin.tech/#website",
+            "url": "https://vikashin.tech/",
+            "name": "Vikashintech",
+            "publisher": { "@id": "https://vikashin.tech/#person" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body data-chapter="dawn">
     <a class="skip" href="#work">Skip to work</a>
 
-    <!-- The sky: one fixed layer re-coloured by scroll position -->
+    <!-- The sky: one fixed layer re-coloured by scroll position or ⌘K switcher -->
     <div class="sky" aria-hidden="true"><div class="sky__sun"></div></div>
     <div class="grain" aria-hidden="true"></div>
 
     <!-- Cursor bubble -->
     <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
 
+    <!-- Top liquid glass header -->
     <header class="nav">
       <a class="nav__brand" href="#top" aria-label="Vikashintech, back to top">
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="8" /><path d="M3 24.5h26" /></svg>
@@ -39,61 +92,92 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn--light nav__cta" href="#contact">Let’s talk</a>
-      <button class="nav__menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav__tools">
+        <button class="nav__icon" type="button" data-open-palette aria-label="Open command palette (Ctrl+K)" title="Command palette (⌘K)">
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="nav__icon" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle subtle sound and haptics" title="Sound & haptics (muted)">
+          <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="m22 9-6 6m0-6 6 6" /></svg>
+          <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+        </button>
+        <a class="nav__resume" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume</a>
+        <a class="btn btn--light nav__cta" href="#contact">Let’s talk</a>
+      </div>
     </header>
 
-    <div class="sheet" id="sheet" hidden>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
+    <!-- Mobile liquid-glass bottom dock (mirrors desktop glass pill, hides on scroll down) -->
+    <nav class="dock" aria-label="Mobile navigation">
+      <a class="dock__link" href="#work">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 10h18" /></svg>
+        <span>Work</span>
+      </a>
+      <a class="dock__link" href="#process">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 4 14 2-7h3" /></svg>
+        <span>Process</span>
+      </a>
+      <a class="dock__link" href="#about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>
+        <span>About</span>
+      </a>
+      <a class="dock__link" href="#contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
+        <span>Contact</span>
+      </a>
+      <button class="dock__btn" type="button" data-open-palette aria-label="Open command palette">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" /></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
 
     <!-- Chapter meter: Dawn / Day / Dusk / Night -->
-    <div class="meter" aria-hidden="true">
+    <button class="meter" type="button" data-open-palette aria-label="Current sky chapter — click to switch sky mood">
       <span class="meter__num">01</span>
       <span class="meter__track"><span class="meter__fill"></span></span>
       <span class="meter__num meter__num--end">04</span>
       <span class="meter__label">Dawn</span>
-    </div>
+    </button>
 
     <main id="top">
       <!-- 01 DAWN ─────────────────────────────────────────── -->
       <section class="hero" data-chapter="dawn" data-sky="#9CC7EA,#F8D7BE" aria-labelledby="hero-title">
         <div class="hero__art">
-          <img src="./images/hero-dawn.jpg" width="2400" height="1340" alt="A developer on a folding chair works on a laptop on a grassy hill as the sun rises over misty valleys." fetchpriority="high" />
+          <img src="./images/hero-dawn.webp" width="2400" height="1340" alt="A developer on a folding chair works on a laptop on a grassy hill as the sun rises over misty valleys." fetchpriority="high" />
         </div>
         <canvas class="hero__ribbons" aria-hidden="true"></canvas>
         <div class="hero__scrim" aria-hidden="true"></div>
 
         <div class="hero__inner shell">
-          <p class="pill pill--glass hero__badge"><span class="dot"></span><span data-bind="availability"></span></p>
+          <p class="pill pill--glass hero__badge">
+            <span class="dot"></span>
+            <span data-live-ist>Patna, IN · IST</span>
+            <span class="badge-sep" aria-hidden="true">·</span>
+            <span data-bind="availability"></span>
+          </p>
           <h1 class="hero__title" id="hero-title">
             <span class="line"><span class="line__in">Calm software</span></span>
             <span class="line line--iris"><span class="line__in">for busy days.</span></span>
           </h1>
           <p class="hero__lede">
-            I’m Vikash, a full-stack mobile and web developer. I build private, fast Android and web products—from
-            interface craft and motion to the architecture underneath.
+            <span data-greeting></span>I’m Bikash Kumar (Vikashintech)—a full-stack mobile, web, and systems developer
+            building private Android apps, fast Next.js platforms, and tiny Rust utilities.
           </p>
           <div class="hero__actions">
             <a class="btn btn--light" href="#work" data-cursor="Go">
               See selected work
               <span class="btn__icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
             </a>
-            <a class="link-play" href="#process">
-              <span class="link-play__ring"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" /></svg></span>
-              How I work
+            <a class="link-play" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">
+              <span class="link-play__ring"><svg viewBox="0 0 24 24"><path d="M12 4v12m-5-4 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" /></svg></span>
+              Resume PDF
             </a>
           </div>
         </div>
 
-        <button class="glass-card hero__now" data-open="ambry" data-cursor="Open">
+        <button class="glass-card hero__now" data-open="ambry" data-cursor="Inspect">
           <span class="glass-card__icon"><svg viewBox="0 0 24 24"><path d="M3 14c3 0 3-4 6-4s3 4 6 4 3-4 6-4" /><path d="M3 19c3 0 3-4 6-4s3 4 6 4 3-4 6-4" opacity=".5" /></svg></span>
           <span class="glass-card__text">
             <strong>Now shipping</strong>
-            <span>Ambry — Private photo backup</span>
+            <span>Ambry v1.0 — Encrypted Android vault</span>
           </span>
           <span class="glass-card__go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
         </button>
@@ -104,8 +188,8 @@
       <!-- 02 DAY ──────────────────────────────────────────── -->
       <section class="work" id="work" data-chapter="day" data-sky="#6FB2E8,#E3F1FC" aria-labelledby="work-title">
         <div class="work__clouds" aria-hidden="true">
-          <img class="cloud cloud--l" src="./images/cloud-a.png" width="900" height="600" alt="" />
-          <img class="cloud cloud--r" src="./images/cloud-b.png" width="900" height="502" alt="" />
+          <img class="cloud cloud--l" src="./images/cloud-a.webp" width="900" height="600" alt="" decoding="async" />
+          <img class="cloud cloud--r" src="./images/cloud-b.webp" width="900" height="502" alt="" decoding="async" />
         </div>
         <div class="tiles" aria-hidden="true">
           <i style="--x: 8%; --y: 18%; --s: 54px" data-speed="0.6"></i>
@@ -134,7 +218,7 @@
                 <div><dt>Highlights</dt><dd data-k="result"></dd></div>
               </dl>
               <div class="caption__actions">
-                <button class="btn btn--ink caption__open">Read the case study</button>
+                <button class="btn btn--ink caption__open">Engineering case study</button>
                 <a class="btn btn--outline caption__visit" href="#" target="_blank" rel="noopener">Visit live</a>
               </div>
             </div>
@@ -145,11 +229,32 @@
 
       <section class="numbers" data-chapter="day" data-sky="#8CC4EE,#F4F9FD" aria-labelledby="numbers-title">
         <div class="day-arc" aria-hidden="true"></div>
-        <img class="cloud cloud--float" src="./images/cloud-c.png" width="900" height="900" alt="" aria-hidden="true" data-speed="1.3" />
+        <img class="cloud cloud--float" src="./images/cloud-c.webp" width="900" height="900" alt="" aria-hidden="true" data-speed="1.3" decoding="async" />
         <div class="shell numbers__inner">
-          <p class="pill pill--soft">Vikashintech in numbers</p>
-          <h2 class="display display--md" id="numbers-title" data-split>Built in the open, crafted to last.</h2>
+          <p class="pill pill--soft">Production impact</p>
+          <h2 class="display display--md" id="numbers-title" data-split>Built in the open, shipped to real users.</h2>
           <ul class="tickets" data-render="numbers"></ul>
+
+          <!-- Interactive "touch my craft" artifact: miniature playable BatteryPulse pill -->
+          <div class="craft-strip">
+            <div class="bp-sim bp-sim--light" data-bp-sim>
+              <div class="bp-sim__head">
+                <span class="bp-sim__dot"></span>
+                <span>Touch my craft · BatteryPulse taskbar pill</span>
+                <span class="bp-sim__ram">296 KB Rust · 0.35 MB RAM</span>
+              </div>
+              <div class="bp-sim__bar">
+                <button type="button" class="bp-pill" data-bp-mode="separate" aria-pressed="true" title="Toggle Separate or Single Pill">
+                  <span class="bp-pill__item"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="5"/><path d="M12 8v3"/></svg><span class="bp-bar"><i style="--pct:82%"></i></span><b data-bp-val="mouse">82%</b></span>
+                  <span class="bp-pill__sep" aria-hidden="true"></span>
+                  <span class="bp-pill__item" data-bp-extra><svg viewBox="0 0 24 24"><path d="M6 14v-2a6 6 0 0 1 12 0v2"/><rect x="4" y="13" width="4" height="6" rx="1.5"/><rect x="16" y="13" width="4" height="6" rx="1.5"/></svg><span class="bp-bar bp-bar--sky"><i style="--pct:90%"></i></span><b data-bp-val="buds">90%</b></span>
+                </button>
+                <button type="button" class="bp-action" data-bp-charge>⚡ Charge</button>
+                <button type="button" class="bp-action bp-action--ghost" data-open-palette>⌘K Palette</button>
+              </div>
+            </div>
+          </div>
+
           <div class="stack">
             <p class="stack__label">Tools I reach for</p>
             <ul class="stack__row" data-render="stack"></ul>
@@ -160,8 +265,8 @@
       <!-- 03 DUSK ─────────────────────────────────────────── -->
       <section class="process" id="process" data-chapter="dusk" data-sky="#F2B98C,#F7E2C8" aria-labelledby="process-title">
         <div class="process__pin">
-          <img class="cloud process__cloud-a" src="./images/cloud-a.png" width="900" height="600" alt="" aria-hidden="true" />
-          <img class="cloud process__cloud-b" src="./images/cloud-c.png" width="900" height="900" alt="" aria-hidden="true" />
+          <img class="cloud process__cloud-a" src="./images/cloud-a.webp" width="900" height="600" alt="" aria-hidden="true" decoding="async" />
+          <img class="cloud process__cloud-b" src="./images/cloud-c.webp" width="900" height="900" alt="" aria-hidden="true" decoding="async" />
           <header class="process__head shell">
             <p class="pill pill--soft">How a project runs</p>
             <h2 class="display display--md" id="process-title">Four steps, no surprises.</h2>
@@ -176,49 +281,59 @@
       <section class="about" id="about" data-chapter="dusk" data-sky="#E7895F,#F6C27F" aria-labelledby="about-title">
         <div class="shell about__grid">
           <figure class="about__art">
-            <div class="arch arch--tall"><img src="./images/golden-hour.jpg" width="896" height="1200" alt="Painted portrait of a person resting in tall golden grass with headphones on." loading="lazy" /></div>
+            <div class="arch arch--tall"><img src="./images/vikash-portrait.webp" width="900" height="1200" alt="Bikash Kumar (Vikashintech) outdoors in golden-hour sunlight." loading="lazy" decoding="async" /></div>
             <div class="orb orb--lg" aria-hidden="true" data-speed="1.2"></div>
             <div class="orb orb--sm" aria-hidden="true" data-speed="1.8"></div>
           </figure>
           <div class="about__copy">
-            <p class="pill pill--glass-dark">About</p>
+            <p class="pill pill--glass-dark">About & experience</p>
             <h2 class="display display--md" id="about-title" data-split>Software that respects your time and privacy.</h2>
             <p>
-              I’m Vikash Kumar, building under Vikashintech. I work across mobile, web, and systems—pairing tactile
-              interfaces with local-first architecture so apps stay fast even without a server in the middle.
+              I’m Bikash Kumar—a BCA student at Amity University Patna, former Software Development Intern at AIIMS
+              Patna’s Department of Emergency Medicine, and freelance full-stack engineer shipping production web and
+              Android software.
             </p>
             <p>
-              Whether it’s encrypted Android photo backup on Telegram, an offline 3D study OS, or a 300 KB Rust utility,
-              I care about the details people feel every day.
+              Whether it’s a 46-route clinical residency logbook, Aadhaar OCR check-in for a 10K+ fest, or an encrypted
+              zero-server Telegram photo vault, I care equally about architecture reliability and tactile craft.
             </p>
+            <div class="about__cta">
+              <a class="btn btn--ink" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Download Resume PDF</a>
+              <button class="btn btn--outline" type="button" data-open-palette>Open ⌘K palette</button>
+            </div>
             <ol class="timeline" data-render="experience"></ol>
           </div>
         </div>
       </section>
 
       <!-- 04 NIGHT ────────────────────────────────────────── -->
-      <section class="words" data-chapter="night" data-sky="#1B2457,#7A5C8E" aria-labelledby="words-title">
+      <section class="words" id="builds" data-chapter="night" data-sky="#1B2457,#7A5C8E" aria-labelledby="words-title">
         <div class="shell">
-          <h2 class="display display--md words__title" id="words-title" data-split>More open-source builds & tools.</h2>
+          <h2 class="display display--md words__title" id="words-title" data-split>More production & campus builds.</h2>
           <ul class="words__list" data-render="builds"></ul>
         </div>
       </section>
 
       <section class="contact" id="contact" data-chapter="night" data-sky="#060D26,#16224F" aria-labelledby="contact-title">
         <div class="contact__art" aria-hidden="true">
-          <img src="./images/night-meadow.jpg" width="1376" height="768" alt="" loading="lazy" />
+          <img src="./images/night-meadow.webp" width="1376" height="768" alt="" loading="lazy" decoding="async" />
         </div>
         <canvas class="contact__sky" aria-hidden="true"></canvas>
         <div class="contact__inner shell">
           <h2 class="contact__title" id="contact-title" data-split>Tell me what you’re building.</h2>
-          <p class="contact__lede">Share a sentence or two about the idea. I reply within two working days, usually with a few questions and a rough plan.</p>
-          <form class="mailpill" novalidate>
-            <label class="sr-only" for="email">Your email</label>
-            <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required />
-            <button class="btn btn--dusk" type="submit">Say hello</button>
+          <p class="contact__lede">Drop your email and a short note—delivered directly to my inbox via Cloudflare Email Routing. I reply within 24–48 hours.</p>
+          <form class="contact-form" novalidate>
+            <input type="text" name="company" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="mailpill">
+              <label class="sr-only" for="email">Your email</label>
+              <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required />
+              <button class="btn btn--dusk" type="submit">Send hello</button>
+            </div>
+            <label class="sr-only" for="message">Project note (optional)</label>
+            <input id="message" name="message" class="contact-note-input" type="text" placeholder="Optional: what are we building together?" maxlength="600" />
           </form>
           <p class="form-note" role="status" aria-live="polite"></p>
-          <p class="contact__alt">Or write to <a href="#" data-bind-href="mailto" data-bind="email"></a></p>
+          <p class="contact__alt">Or write directly to <a href="#" data-bind-href="mailto" data-bind="email"></a></p>
         </div>
       </section>
     </main>
@@ -233,21 +348,39 @@
           Back to first light
         </a>
         <ul class="footer__links" data-render="socials"></ul>
-        <p class="footer__fine"><span>© 2026 Vikashintech</span><span data-bind="location"></span><a href="#" data-bind-href="mailto" data-bind="email"></a></p>
+        <p class="footer__fine">
+          <span>© 2026 Bikash Kumar · Vikashintech</span>
+          <span data-bind="location"></span>
+          <a href="#" data-bind-href="mailto" data-bind="email"></a>
+          <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume PDF</a>
+        </p>
       </div>
     </footer>
 
+    <!-- Engineering Case Study Dialog -->
     <dialog class="case" aria-labelledby="case-title">
-      <div class="case__art"><img alt="" /></div>
+      <div class="case__art"></div>
       <div class="case__body">
         <button class="case__close" aria-label="Close case study"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         <p class="case__kind"></p>
         <h3 class="case__title" id="case-title"></h3>
         <p class="case__summary"></p>
-        <h4>What I did</h4>
+
+        <h4>The problem</h4>
+        <p class="case__problem"></p>
+
+        <h4>System architecture</h4>
+        <div class="case__arch"></div>
+
+        <h4>Hardest engineering tradeoff</h4>
+        <p class="case__tradeoff"></p>
+
+        <h4>Key contributions</h4>
         <ul class="case__did"></ul>
+
         <h4>Built with</h4>
         <ul class="case__stack"></ul>
+
         <p class="case__result"></p>
         <div class="case__links">
           <a class="btn btn--ink case__live" href="#" target="_blank" rel="noopener">Visit live site</a>
@@ -256,6 +389,33 @@
       </div>
     </dialog>
 
+    <!-- ⌘K Command Palette Dialog -->
+    <dialog class="palette" aria-label="Command palette">
+      <div class="palette__head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input class="palette__input" type="search" placeholder="Jump to project, switch sky mood, copy email…" autocomplete="off" />
+        <button class="palette__close" type="button" aria-label="Close command palette">Esc</button>
+      </div>
+      <ul class="palette__list" role="listbox"></ul>
+      <div class="palette__foot">
+        <span>↑↓ navigate</span>
+        <span>↵ select</span>
+        <span>⌘K toggle</span>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
     <script type="module" src="/src/main.js"></script>
+    <!-- Cloudflare Web Analytics (privacy-first, cookie-free, production domain only) -->
+    <script>
+      if (/(^|\.)vikashin\.tech$/.test(location.hostname)) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.dataset.cfBeacon = '{"token":"86750f98e5d9407dbfe9ef35068dd93d"}';
+        document.head.appendChild(s);
+      }
+    </script>
   </body>
 </html>

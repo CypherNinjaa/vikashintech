@@ -3,9 +3,11 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { renderAll, fillCaption, fillCase } from './render.js';
+import { renderAll, fillCaption, fillCase, bindBatterySim, person } from './render.js';
 import { initRibbons } from './gl/ribbons.js';
 import { initNight } from './gl/night.js';
+import { createSound } from './audio.js';
+import { initPalette } from './palette.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -14,6 +16,51 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 renderAll();
+const sound = createSound();
+
+/* ------------------------------------------------------------------ */
+/* Live presence (IST clock + subtle visitor greeting) + Toast        */
+/* ------------------------------------------------------------------ */
+const istFmt = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+function updatePresence() {
+  const istEl = $('[data-live-ist]');
+  if (istEl) istEl.textContent = `Patna, IN · ${istFmt.format(new Date()).toUpperCase()} IST`;
+  const greetEl = $('[data-greeting]');
+  if (greetEl) {
+    const h = new Date().getHours();
+    greetEl.textContent =
+      h >= 5 && h < 12 ? 'Good morning — ' : h >= 12 && h < 17 ? 'Good afternoon — ' : h >= 17 && h < 22 ? 'Good evening — ' : 'Burning the midnight oil? ';
+  }
+}
+updatePresence();
+setInterval(updatePresence, 30000);
+
+const toastEl = $('.toast');
+let toastTimer = null;
+function showToast(text) {
+  if (!toastEl) return;
+  toastEl.textContent = text;
+  toastEl.classList.add('is-show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+}
+
+/* Sound toggle */
+$$('[data-sound-toggle]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    const on = sound.toggle();
+    $$('[data-sound-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.toggle('is-on', on);
+    });
+    showToast(on ? 'Subtle chimes & haptics on' : 'Sound muted');
+  }),
+);
 
 /* ------------------------------------------------------------------ */
 /* Smooth scroll                                                       */
@@ -29,8 +76,8 @@ if (!reduce) {
 const scrollTo = (target) => {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.6 });
-  else el.scrollIntoView();
+  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
+  else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 };
 
 $$('a[href^="#"]').forEach((a) =>
@@ -38,15 +85,22 @@ $$('a[href^="#"]').forEach((a) =>
     const id = a.getAttribute('href');
     if (id.length < 2) return;
     e.preventDefault();
-    closeSheet();
+    sound.play('tick');
     scrollTo(id === '#top' ? document.body : id);
   }),
 );
 
 /* ------------------------------------------------------------------ */
-/* Chapter sky — the whole page is one day                             */
+/* Chapter sky — the whole page is one day (with manual ⌘K override)  */
 /* ------------------------------------------------------------------ */
 const CHAPTERS = ['dawn', 'day', 'dusk', 'night'];
+const SKY_PRESETS = {
+  dawn: ['#9CC7EA', '#F8D7BE', 0.6],
+  day: ['#6FB2E8', '#E3F1FC', 0.6],
+  dusk: ['#E7895F', '#F6C27F', 1],
+  night: ['#060D26', '#16224F', 0],
+};
+
 const sections = $$('[data-sky]');
 const skyStops = sections.map((s) => s.dataset.sky.split(','));
 const root = document.documentElement;
@@ -55,13 +109,38 @@ const meterNum = $('.meter__num');
 const meterLabel = $('.meter__label');
 const themeMeta = $('meta[name="theme-color"]');
 let currentChapter = '';
+let skyOverride = 'auto';
 
 const smooth = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
 
+function applyChapterUI(chapter, topColor, playChime = false) {
+  if (chapter !== currentChapter) {
+    currentChapter = chapter;
+    document.body.dataset.chapter = chapter;
+    document.body.dataset.theme = chapter === 'night' ? 'dark' : 'light';
+    const n = CHAPTERS.indexOf(chapter);
+    meterNum.textContent = String(n + 1).padStart(2, '0');
+    meterLabel.textContent = chapter[0].toUpperCase() + chapter.slice(1);
+    gsap.to(meterFill, { scaleX: (n + 1) / 4, duration: 0.8, ease: 'expo.out' });
+    if (!reduce) gsap.fromTo(meterLabel, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
+    if (playChime) sound.play(chapter);
+  }
+  themeMeta.setAttribute('content', topColor);
+}
+
 function updateSky() {
+  if (skyOverride !== 'auto') {
+    const [top, bot, sun] = SKY_PRESETS[skyOverride];
+    root.style.setProperty('--sky-top', top);
+    root.style.setProperty('--sky-bot', bot);
+    root.style.setProperty('--sun', sun);
+    applyChapterUI(skyOverride, top, false);
+    return;
+  }
+
   const mid = window.scrollY + window.innerHeight * 0.55;
   let i = sections.length - 1;
   for (let k = 0; k < sections.length; k++) {
@@ -82,41 +161,60 @@ function updateSky() {
 
   const chapter = (k > 0.5 ? next : sec).dataset.chapter;
   root.style.setProperty('--sun', chapter === 'night' ? 0 : chapter === 'dusk' ? 1 : 0.6);
-  if (chapter !== currentChapter) {
-    currentChapter = chapter;
-    document.body.dataset.chapter = chapter;
-    document.body.dataset.theme = chapter === 'night' ? 'dark' : 'light';
-    const n = CHAPTERS.indexOf(chapter);
-    meterNum.textContent = String(n + 1).padStart(2, '0');
-    meterLabel.textContent = chapter[0].toUpperCase() + chapter.slice(1);
-    gsap.to(meterFill, { scaleX: (n + 1) / 4, duration: 0.8, ease: 'expo.out' });
-    if (!reduce) gsap.fromTo(meterLabel, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
-  }
-  themeMeta.setAttribute('content', top);
+  applyChapterUI(chapter, top, true);
 }
-// The intro animates the sky itself, so live updates start after it.
+
+function setSkyOverride(mode) {
+  skyOverride = mode;
+  if (mode === 'auto') {
+    updateSky();
+    return;
+  }
+  const [top, bot, sun] = SKY_PRESETS[mode];
+  if (reduce) {
+    updateSky();
+  } else {
+    gsap.to(root, { '--sky-top': top, '--sky-bot': bot, '--sun': sun, duration: 0.9, ease: 'power2.out' });
+    applyChapterUI(mode, top, false);
+  }
+}
+
 let skyLive = reduce;
 const onScroll = () => skyLive && updateSky();
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 
 /* ------------------------------------------------------------------ */
-/* Nav: glass after the hero, hide on scroll down                     */
+/* Desktop glass header & mobile liquid-glass bottom dock             */
 /* ------------------------------------------------------------------ */
 const nav = $('.nav');
+const dock = $('.dock');
 let lastY = 0;
+
 window.addEventListener(
   'scroll',
   () => {
     const y = window.scrollY;
+    const goingDown = y > lastY + 4;
+    const goingUp = y < lastY - 4;
+    const nearBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 120;
+
     nav.classList.toggle('is-scrolled', y > 40);
-    nav.classList.toggle('is-hidden', y > lastY && y > window.innerHeight * 0.8 && sheet.hidden);
+    if (goingDown && y > window.innerHeight * 0.8) nav.classList.add('is-hidden');
+    else if (goingUp || y < 80) nav.classList.remove('is-hidden');
+
+    if (dock) {
+      dock.classList.toggle('is-scrolled', y > 40);
+      if (goingDown && y > 180 && !nearBottom) dock.classList.add('is-hidden');
+      else if (goingUp || y < 120 || nearBottom) dock.classList.remove('is-hidden');
+    }
+
     lastY = y;
   },
   { passive: true },
 );
 
-const navLinks = $$('.nav__links a');
+const navLinks = $$('.nav__links a, .dock__link');
 $$('#work, #process, #about, #contact').forEach((sec) =>
   ScrollTrigger.create({
     trigger: sec,
@@ -124,32 +222,28 @@ $$('#work, #process, #about, #contact').forEach((sec) =>
     end: 'bottom 50%',
     refreshPriority: -1,
     onToggle: (self) => {
-      const a = navLinks.find((l) => l.getAttribute('href') === `#${sec.id}`);
-      if (a) a.setAttribute('aria-current', self.isActive ? 'true' : 'false');
+      navLinks
+        .filter((l) => l.getAttribute('href') === `#${sec.id}`)
+        .forEach((a) => a.setAttribute('aria-current', self.isActive ? 'true' : 'false'));
     },
   }),
 );
 
-/* Mobile sheet */
-const sheet = $('#sheet');
-const menuBtn = $('.nav__menu');
-function closeSheet() {
-  sheet.hidden = true;
-  menuBtn.setAttribute('aria-expanded', 'false');
-  menuBtn.setAttribute('aria-label', 'Open menu');
-}
-menuBtn.addEventListener('click', () => {
-  const open = sheet.hidden;
-  sheet.hidden = !open;
-  menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  if (open && !reduce) gsap.from(sheet.children, { y: 16, opacity: 0, stagger: 0.05, duration: 0.5, ease: 'expo.out' });
+/* ------------------------------------------------------------------ */
+/* Hero: lazy Three.js ribbons + orchestrated sunrise intro           */
+/* ------------------------------------------------------------------ */
+let ribbons = null;
+const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 80));
+scheduleIdle(async () => {
+  ribbons = await initRibbons($('.hero__ribbons'), { reduce });
+  if (!ribbons || reduce) return;
+  gsap.to(ribbons.uniforms.uReveal, { value: 1, duration: 2.8, ease: 'power2.inOut' });
+  gsap.to(ribbons.uniforms.uLift, {
+    value: 0.35,
+    ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+  });
 });
-
-/* ------------------------------------------------------------------ */
-/* Hero: ribbons + the one orchestrated intro (sunrise)               */
-/* ------------------------------------------------------------------ */
-const ribbons = initRibbons($('.hero__ribbons'), { reduce });
 
 function intro() {
   if (reduce) {
@@ -165,26 +259,26 @@ function intro() {
   });
   root.style.setProperty('--sky-top', '#0d1838');
   root.style.setProperty('--sky-bot', '#2a3a6e');
-  tl.fromTo('.hero__art img', { scale: 1.12, filter: 'brightness(0.35) saturate(0.6) hue-rotate(-12deg)' }, { scale: 1, filter: 'brightness(1) saturate(1) hue-rotate(0deg)', duration: 2.6, ease: 'power2.out' }, 0)
-    .to(root, { '--sky-top': skyStops[0][0], '--sky-bot': skyStops[0][1], duration: 2.2, ease: 'power2.out' }, 0)
-    .from('.hero__scrim', { opacity: 0, duration: 1.6 }, 0.4)
-    .from('.line__in', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.55)
-    .from('.hero__badge', { y: 14, opacity: 0, duration: 1 }, 0.5)
-    .from(['.hero__lede', '.hero__actions'], { y: 18, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.95)
-    .from('.nav', { y: -20, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.8)
-    .from('.hero__now', { x: 24, opacity: 0, duration: 1.1 }, 1.2)
-    .from('.chip', { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, 1.15)
-    .from('.meter', { opacity: 0, duration: 1, clearProps: 'opacity' }, 1.4);
-  if (ribbons) tl.to(ribbons.uniforms.uReveal, { value: 1, duration: 3.2, ease: 'power2.inOut' }, 0.5);
+  tl.fromTo(
+    '.hero__art img',
+    { scale: 1.12, filter: 'brightness(0.35) saturate(0.6) hue-rotate(-12deg)' },
+    { scale: 1, filter: 'brightness(1) saturate(1) hue-rotate(0deg)', duration: 2.4, ease: 'power2.out' },
+    0,
+  )
+    .to(root, { '--sky-top': skyStops[0][0], '--sky-bot': skyStops[0][1], duration: 2.0, ease: 'power2.out' }, 0)
+    .from('.hero__scrim', { opacity: 0, duration: 1.5 }, 0.35)
+    .from('.line__in', { yPercent: 110, duration: 1.25, stagger: 0.11 }, 0.5)
+    .from('.hero__badge', { y: 14, opacity: 0, duration: 0.95 }, 0.45)
+    .from(['.hero__lede', '.hero__actions'], { y: 18, opacity: 0, duration: 1.05, stagger: 0.08 }, 0.85)
+    .from('.nav', { y: -20, opacity: 0, duration: 0.95, clearProps: 'transform,opacity' }, 0.75)
+    .from('.hero__now', { x: 24, opacity: 0, duration: 1.05 }, 1.1)
+    .from('.chip', { y: 24, opacity: 0, duration: 0.95, stagger: 0.06 }, 1.05)
+    .from('.meter', { opacity: 0, duration: 0.9, clearProps: 'opacity' }, 1.3);
 }
 
 if (!reduce) {
-  // Scroll: headline lifts faster than the painting, ribbons rise and fade
   gsap.to('.hero__inner', { yPercent: -22, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__art img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  if (ribbons) {
-    gsap.to(ribbons.uniforms.uLift, { value: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -216,7 +310,6 @@ if (!reduce) {
     );
   });
 
-  // Clouds part as the work section arrives (Agentix move)
   const cl = gsap.timeline({ scrollTrigger: { trigger: '.work', start: 'top 85%', end: 'top -25%', scrub: 1 } });
   cl.fromTo('.cloud--l', { xPercent: 10, yPercent: 0 }, { xPercent: -55, yPercent: -10, ease: 'none' }, 0).fromTo(
     '.cloud--r',
@@ -225,11 +318,10 @@ if (!reduce) {
     0,
   );
 
-  // Arch images drift gently inside their frames
   $$('.work__item .arch img').forEach((img) => {
     gsap.fromTo(img, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: img.closest('.work__item'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  gsap.fromTo('.about .arch img', { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.about .arch img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 
 /* ------------------------------------------------------------------ */
@@ -258,7 +350,7 @@ $$('.work__item').forEach((item, i) => {
 });
 
 /* ------------------------------------------------------------------ */
-/* Numbers: ticket counters                                           */
+/* Numbers: ticket counters + inline BatteryPulse micro-artifact      */
 /* ------------------------------------------------------------------ */
 $$('.ticket__value').forEach((el) => {
   const target = parseFloat(el.dataset.count);
@@ -278,6 +370,9 @@ $$('.ticket__value').forEach((el) => {
 if (!reduce) {
   gsap.from('.ticket', { y: 40, rotate: (i) => [-3, 2, -2, 3][i], opacity: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.tickets', start: 'top 85%', once: true } });
 }
+
+const inlineSim = $('.numbers [data-bp-sim]');
+if (inlineSim) bindBatterySim(inlineSim, () => sound.play('tick'));
 
 /* ------------------------------------------------------------------ */
 /* Process: pinned horizontal track of giant numerals                 */
@@ -326,7 +421,6 @@ mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
   });
 });
 
-/* Hide chapter meter cleanly when footer enters */
 ScrollTrigger.create({
   trigger: '.footer',
   start: 'top 92%',
@@ -334,7 +428,7 @@ ScrollTrigger.create({
 });
 
 /* ------------------------------------------------------------------ */
-/* Night                                                               */
+/* Night + real Cloudflare Email Routing Worker form                  */
 /* ------------------------------------------------------------------ */
 initNight($('.contact__sky'), { reduce });
 if (!reduce) {
@@ -342,43 +436,95 @@ if (!reduce) {
   gsap.fromTo('.contact__art img', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 }
 
-/* Contact form (demo — no backend yet) */
-const form = $('.mailpill');
+const form = $('.contact-form');
 const note = $('.form-note');
-form.addEventListener('submit', (e) => {
+form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const input = form.email;
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
-  if (!ok) {
-    note.textContent = 'Enter an email like name@company.com so I can reply.';
-    input.focus();
+  const emailInput = form.email;
+  const msgInput = form.message;
+  const btn = form.querySelector('button[type="submit"]');
+  const email = emailInput.value.trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    note.textContent = 'Enter a valid email like you@company.com so I can reply.';
+    emailInput.focus();
     if (!reduce) gsap.fromTo(form, { x: -6 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
     return;
   }
-  note.textContent = 'Thanks. Your hello is on its way, expect a reply within two working days.';
-  form.reset();
+
+  btn.disabled = true;
+  const prevLabel = btn.textContent;
+  btn.textContent = 'Sending…';
+  note.textContent = '';
+
+  try {
+    const res = await fetch(person.contactEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,
+        message: msgInput?.value.trim() || '',
+        company: form.company?.value || '',
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Could not deliver right now.');
+    }
+    note.textContent = data.message || 'Delivered straight to Vikash’s inbox. Expect a reply within 24–48 hours.';
+    showToast('Message delivered via Cloudflare Email');
+    sound.play('ok');
+    form.reset();
+  } catch (err) {
+    note.textContent = `${err.message} You can also email ${person.email} directly.`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prevLabel;
+  }
 });
 
 /* ------------------------------------------------------------------ */
-/* Case study dialog                                                  */
+/* Engineering case study dialog                                      */
 /* ------------------------------------------------------------------ */
 const dialog = $('.case');
+function openCase(id) {
+  if (!fillCase(dialog, id, { reduce })) return;
+  dialog.showModal();
+  lenis?.stop();
+  dock?.classList.add('is-hidden');
+  sound.play('open');
+  if (!reduce) {
+    gsap.fromTo(dialog, { y: 36, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'expo.out' });
+  }
+}
+
 document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-open]');
   if (!opener) return;
-  if (!fillCase(dialog, opener.dataset.open)) return;
-  dialog.showModal();
-  lenis?.stop();
-  if (!reduce) {
-    gsap.fromTo(dialog, { y: 40, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' });
-    gsap.fromTo('.case__art img', { scale: 1.15 }, { scale: 1, duration: 1.2, ease: 'expo.out' });
-  }
+  openCase(opener.dataset.open);
 });
-$('.case__close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (e) => {
+$('.case__close')?.addEventListener('click', () => dialog.close());
+dialog?.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
-dialog.addEventListener('close', () => lenis?.start());
+dialog?.addEventListener('close', () => {
+  dialog.querySelector('video')?.pause();
+  lenis?.start();
+  dock?.classList.remove('is-hidden');
+  sound.play('close');
+});
+
+/* ------------------------------------------------------------------ */
+/* ⌘K Command Palette                                                 */
+/* ------------------------------------------------------------------ */
+initPalette({
+  scrollTo,
+  openCase,
+  setSkyOverride,
+  getSkyOverride: () => skyOverride,
+  sound,
+  showToast,
+});
 
 /* ------------------------------------------------------------------ */
 /* Cursor bubble                                                      */
