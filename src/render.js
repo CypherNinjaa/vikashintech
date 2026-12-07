@@ -31,7 +31,7 @@ const renderers = {
           <div class="work__mobile-cap">
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.kind)}</p>
-            <a class="work__mobile-link" href="${p.url}" target="_blank" rel="noopener">Visit live site</a>
+            <a class="work__mobile-link" href="${p.url}" target="_blank" rel="noopener">${esc(p.cta || 'Visit live')}</a>
           </div>
         </li>`,
       )
@@ -117,7 +117,8 @@ export function fillCaption(root, i) {
   const visit = root.querySelector('.caption__visit');
   if (visit) {
     visit.href = p.url;
-    visit.setAttribute('aria-label', `Visit ${p.title} live site`);
+    visit.textContent = p.cta || 'Visit live';
+    visit.setAttribute('aria-label', `${p.cta || 'Visit live'}: ${p.title}`);
   }
 }
 
@@ -135,7 +136,10 @@ export function fillCase(dialog, id) {
   dialog.querySelector('.case__stack').innerHTML = p.stack.map((d) => `<li>${esc(d)}</li>`).join('');
   dialog.querySelector('.case__result').textContent = p.result;
   const live = dialog.querySelector('.case__live');
-  if (live) live.href = p.url;
+  if (live) {
+    live.href = p.url;
+    live.textContent = p.cta === 'Download release' ? 'Download release' : 'Visit live site';
+  }
   const repo = dialog.querySelector('.case__repo');
   if (repo) repo.href = p.repo;
   return true;
