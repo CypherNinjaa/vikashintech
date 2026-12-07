@@ -367,46 +367,73 @@ if (!reduce) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Process: liquid-glass stacking cards (each leaves previous # open) */
+/* Process: full-height liquid-glass stacking curtains                */
 /* ------------------------------------------------------------------ */
 const mm = gsap.matchMedia();
 mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-  const stage = $('.stack-stage');
-  const cards = $$('.stack-card', stage);
-  const stepX = (i) => stage.clientWidth * 0.14 * i; // 14% of stage = ~24% peek on a 58%-wide card
-  const offRight = () => stage.clientWidth + 90;
+  const stage = $('.curtain-stage');
+  const cards = $$('.curtain', stage);
+  const copies = cards.map((c) => $('.curtain__copy', c));
+  const dockX = (i) => stage.clientWidth * 0.12 * i;
+  const peekX = (i) => stage.clientWidth - (cards.length - i) * (stage.clientWidth * 0.068);
 
-  // Initial state: Card 1 docked at 0, Cards 2-4 waiting off-right
-  gsap.set(cards[0], { x: 0, scale: 1, opacity: 1 });
-  cards.slice(1).forEach((card) => gsap.set(card, { x: offRight, scale: 1, opacity: 0.95 }));
+  // Initial state: Card 1 open on left, Cards 2-4 peeking cleanly along the right edge
+  gsap.set(cards[0], { x: 0 });
+  cards.slice(1).forEach((card, k) => {
+    gsap.set(card, { x: peekX(k + 1) });
+    gsap.set(copies[k + 1], { opacity: 0.15, y: 14 });
+  });
 
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: '.process',
       pin: '.process__pin',
       start: 'top top',
-      end: () => `+=${Math.max(1900, window.innerHeight * 2.6)}`,
-      scrub: 0.85,
+      end: () => `+=${Math.max(2200, window.innerHeight * 2.8)}`,
+      scrub: 0.75,
       invalidateOnRefresh: true,
       onUpdate: (self) => gsap.set('.process__bar span', { scaleX: self.progress }),
     },
   });
 
-  // Card 2 stacks onto Card 1 (leaving Card 1's "1" visible on the left), then 3, then 4
+  // Each panel glides from its right peek strip over the previous panel, leaving only the previous numeral uncovered on the left
   cards.slice(1).forEach((card, k) => {
     const idx = k + 1;
     const at = k;
-    tl.to(card, { x: () => stepX(idx), opacity: 1, duration: 1, ease: 'power2.inOut' }, at);
-    // Gently tuck earlier cards slightly in scale so depth reads like physical liquid glass
-    for (let prev = 0; prev < idx; prev++) {
-      const depth = idx - prev;
-      tl.to(cards[prev], { scale: 1 - depth * 0.018, duration: 1, ease: 'power2.inOut' }, at);
-    }
+    tl.fromTo(
+      card,
+      { x: () => peekX(idx) },
+      { x: () => dockX(idx), duration: 1, ease: 'power2.inOut' },
+      at,
+    );
+    // Fade the covered panel's body copy cleanly as the frosted glass pane sweeps across it (keeping its giant numeral crisp)
+    tl.to(copies[idx - 1], { opacity: 0, x: -20, duration: 0.52, ease: 'power2.in' }, at + 0.18);
+    // Reveal the newly opened panel's copy
+    tl.fromTo(copies[idx], { opacity: 0.15, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, at + 0.35);
   });
 
-  // Drift sunset clouds subtly behind the liquid-glass cards
-  tl.to('.process__cloud-a', { xPercent: -26, duration: 3, ease: 'none' }, 0);
-  tl.to('.process__cloud-b', { xPercent: -48, yPercent: 16, duration: 3, ease: 'none' }, 0);
+  // Drift sunset clouds & glass tiles gently behind the full-height liquid-glass sheets
+  tl.to('.process__cloud-a', { xPercent: -12, duration: 3, ease: 'none' }, 0);
+  tl.to('.process__cloud-b', { xPercent: 18, yPercent: -6, duration: 3, ease: 'none' }, 0);
+  tl.to('.process__tiles i', { y: -18, duration: 3, stagger: 0.08, ease: 'none' }, 0);
+
+  // Clicking any peeking or docked curtain smoothly scrolls directly to that step
+  const onPick = (i) => () => {
+    const st = tl.scrollTrigger;
+    if (!st) return;
+    const target = st.start + (i / (cards.length - 1)) * (st.end - st.start);
+    if (lenis) lenis.scrollTo(target, { duration: 1.05 });
+    else window.scrollTo({ top: target, behavior: 'smooth' });
+  };
+  const handlers = cards.map((card, i) => {
+    const fn = onPick(i);
+    card.addEventListener('click', fn);
+    return [card, fn];
+  });
+
+  return () => {
+    handlers.forEach(([card, fn]) => card.removeEventListener('click', fn));
+  };
 });
 
 /* ------------------------------------------------------------------ */

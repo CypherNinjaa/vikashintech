@@ -131,15 +131,14 @@ const renderers = {
   process: () =>
     process
       .map(
-        (s, i) => `<li class="stack-card" style="--i:${i}">
-          <div class="stack-card__rail">
-            <span class="stack-card__num" aria-hidden="true">${i + 1}</span>
-            <span class="stack-card__tag">0${i + 1} · ${esc(s.title)}</span>
-          </div>
-          <div class="stack-card__body">
-            <h3><span class="sr-only">Step ${i + 1}: </span>${esc(s.title)}</h3>
-            <p class="stack-card__text">${esc(s.text)}</p>
-            <p class="stack-card__detail">${esc(s.detail)}</p>
+        (s, i) => `<li class="curtain" style="--i:${i}" data-step="${i}">
+          <div class="curtain__row">
+            <span class="curtain__num" aria-hidden="true">${i + 1}</span>
+            <div class="curtain__copy">
+              <h3><span class="sr-only">Step ${i + 1}: </span>${esc(s.title)}</h3>
+              <p class="curtain__text">${esc(s.text)}</p>
+              <p class="curtain__detail">${esc(s.detail)}</p>
+            </div>
           </div>
         </li>`,
       )
