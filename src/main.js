@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { renderAll, fillCaption, fillCase, bindBatterySim, person } from './render.js';
+import { renderAll, fillCaption, caseHref, person } from './render.js';
 import { initRibbons } from './gl/ribbons.js';
 import { initNight } from './gl/night.js';
 import { createSound } from './audio.js';
@@ -19,7 +19,7 @@ renderAll();
 const sound = createSound();
 
 /* ------------------------------------------------------------------ */
-/* Live presence (IST clock + subtle visitor greeting) + Toast        */
+/* Live presence (IST clock in footer + hero greeting) + Toast        */
 /* ------------------------------------------------------------------ */
 const istFmt = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata',
@@ -34,7 +34,7 @@ function updatePresence() {
   if (greetEl) {
     const h = new Date().getHours();
     greetEl.textContent =
-      h >= 5 && h < 12 ? 'Good morning — ' : h >= 12 && h < 17 ? 'Good afternoon — ' : h >= 17 && h < 22 ? 'Good evening — ' : 'Burning the midnight oil? ';
+      h >= 5 && h < 12 ? 'Good morning — ' : h >= 12 && h < 17 ? 'Good afternoon — ' : h >= 17 && h < 22 ? 'Good evening — ' : 'Working late? ';
   }
 }
 updatePresence();
@@ -50,14 +50,19 @@ function showToast(text) {
   toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
 }
 
-/* Sound toggle */
+/* Sound toggle (lives cleanly in footer + ⌘K) */
+function syncSoundUI(on) {
+  $$('[data-sound-toggle]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('is-on', on);
+    const lbl = b.querySelector('.footer__sound-label');
+    if (lbl) lbl.textContent = on ? 'Sound on' : 'Sound off';
+  });
+}
 $$('[data-sound-toggle]').forEach((btn) =>
   btn.addEventListener('click', () => {
     const on = sound.toggle();
-    $$('[data-sound-toggle]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(on));
-      b.classList.toggle('is-on', on);
-    });
+    syncSoundUI(on);
     showToast(on ? 'Subtle chimes & haptics on' : 'Sound muted');
   }),
 );
@@ -93,7 +98,6 @@ $$('a[href^="#"]').forEach((a) =>
 /* ------------------------------------------------------------------ */
 /* Chapter sky — the whole page is one day (with manual ⌘K override)  */
 /* ------------------------------------------------------------------ */
-const CHAPTERS = ['dawn', 'day', 'dusk', 'night'];
 const SKY_PRESETS = {
   dawn: ['#9CC7EA', '#F8D7BE', 0.6],
   day: ['#6FB2E8', '#E3F1FC', 0.6],
@@ -104,9 +108,6 @@ const SKY_PRESETS = {
 const sections = $$('[data-sky]');
 const skyStops = sections.map((s) => s.dataset.sky.split(','));
 const root = document.documentElement;
-const meterFill = $('.meter__fill');
-const meterNum = $('.meter__num');
-const meterLabel = $('.meter__label');
 const themeMeta = $('meta[name="theme-color"]');
 let currentChapter = '';
 let skyOverride = 'auto';
@@ -121,11 +122,6 @@ function applyChapterUI(chapter, topColor, playChime = false) {
     currentChapter = chapter;
     document.body.dataset.chapter = chapter;
     document.body.dataset.theme = chapter === 'night' ? 'dark' : 'light';
-    const n = CHAPTERS.indexOf(chapter);
-    meterNum.textContent = String(n + 1).padStart(2, '0');
-    meterLabel.textContent = chapter[0].toUpperCase() + chapter.slice(1);
-    gsap.to(meterFill, { scaleX: (n + 1) / 4, duration: 0.8, ease: 'expo.out' });
-    if (!reduce) gsap.fromTo(meterLabel, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
     if (playChime) sound.play(chapter);
   }
   themeMeta.setAttribute('content', topColor);
@@ -267,13 +263,12 @@ function intro() {
   )
     .to(root, { '--sky-top': skyStops[0][0], '--sky-bot': skyStops[0][1], duration: 2.0, ease: 'power2.out' }, 0)
     .from('.hero__scrim', { opacity: 0, duration: 1.5 }, 0.35)
-    .from('.line__in', { yPercent: 110, duration: 1.25, stagger: 0.11 }, 0.5)
-    .from('.hero__badge', { y: 14, opacity: 0, duration: 0.95 }, 0.45)
-    .from(['.hero__lede', '.hero__actions'], { y: 18, opacity: 0, duration: 1.05, stagger: 0.08 }, 0.85)
-    .from('.nav', { y: -20, opacity: 0, duration: 0.95, clearProps: 'transform,opacity' }, 0.75)
-    .from('.hero__now', { x: 24, opacity: 0, duration: 1.05 }, 1.1)
-    .from('.chip', { y: 24, opacity: 0, duration: 0.95, stagger: 0.06 }, 1.05)
-    .from('.meter', { opacity: 0, duration: 0.9, clearProps: 'opacity' }, 1.3);
+    .from('.line__in', { yPercent: 110, duration: 1.25, stagger: 0.11 }, 0.45)
+    .from(['.hero__lede', '.hero__actions'], { y: 18, opacity: 0, duration: 1.05, stagger: 0.08 }, 0.8)
+    .from('.nav', { y: -20, opacity: 0, duration: 0.95, clearProps: 'transform,opacity' }, 0.7)
+    .from('.brand__mark svg path, .brand__mark svg circle', { scale: 0.6, opacity: 0, transformOrigin: 'center', stagger: 0.06, duration: 0.7, clearProps: 'transform,opacity' }, 0.85)
+    .from('.hero__now', { x: 24, opacity: 0, duration: 1.05 }, 1.05)
+    .from('.chip', { y: 24, opacity: 0, duration: 0.95, stagger: 0.06 }, 1.0);
 }
 
 if (!reduce) {
@@ -350,7 +345,7 @@ $$('.work__item').forEach((item, i) => {
 });
 
 /* ------------------------------------------------------------------ */
-/* Numbers: ticket counters + inline BatteryPulse micro-artifact      */
+/* Numbers: ticket counters                                           */
 /* ------------------------------------------------------------------ */
 $$('.ticket__value').forEach((el) => {
   const target = parseFloat(el.dataset.count);
@@ -371,60 +366,47 @@ if (!reduce) {
   gsap.from('.ticket', { y: 40, rotate: (i) => [-3, 2, -2, 3][i], opacity: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.tickets', start: 'top 85%', once: true } });
 }
 
-const inlineSim = $('.numbers [data-bp-sim]');
-if (inlineSim) bindBatterySim(inlineSim, () => sound.play('tick'));
-
 /* ------------------------------------------------------------------ */
-/* Process: pinned horizontal track of giant numerals                 */
+/* Process: liquid-glass stacking cards (each leaves previous # open) */
 /* ------------------------------------------------------------------ */
 const mm = gsap.matchMedia();
 mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-  const track = $('.process__track');
-  const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-  const tween = gsap.to(track, {
-    x: () => -dist(),
-    ease: 'none',
+  const stage = $('.stack-stage');
+  const cards = $$('.stack-card', stage);
+  const stepX = (i) => stage.clientWidth * 0.14 * i; // 14% of stage = ~24% peek on a 58%-wide card
+  const offRight = () => stage.clientWidth + 90;
+
+  // Initial state: Card 1 docked at 0, Cards 2-4 waiting off-right
+  gsap.set(cards[0], { x: 0, scale: 1, opacity: 1 });
+  cards.slice(1).forEach((card) => gsap.set(card, { x: offRight, scale: 1, opacity: 0.95 }));
+
+  const tl = gsap.timeline({
     scrollTrigger: {
       trigger: '.process',
       pin: '.process__pin',
       start: 'top top',
-      end: () => '+=' + dist(),
-      scrub: 1,
+      end: () => `+=${Math.max(1900, window.innerHeight * 2.6)}`,
+      scrub: 0.85,
       invalidateOnRefresh: true,
       onUpdate: (self) => gsap.set('.process__bar span', { scaleX: self.progress }),
     },
   });
-  $$('.step').forEach((step) => {
-    gsap.fromTo(
-      $('.step__num', step),
-      { xPercent: 18 },
-      { xPercent: -8, ease: 'none', scrollTrigger: { trigger: step, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } },
-    );
-    gsap.from($('.step__copy', step), {
-      opacity: 0,
-      y: 30,
-      duration: 0.9,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: step, containerAnimation: tween, start: 'left 72%', toggleActions: 'play none none reverse' },
-    });
-  });
-  gsap.to('.process__cloud-a', {
-    xPercent: -28,
-    ease: 'none',
-    scrollTrigger: { trigger: '.process', start: 'top top', end: () => '+=' + dist(), scrub: 1 },
-  });
-  gsap.to('.process__cloud-b', {
-    xPercent: -55,
-    yPercent: 18,
-    ease: 'none',
-    scrollTrigger: { trigger: '.process', start: 'top top', end: () => '+=' + dist(), scrub: 1 },
-  });
-});
 
-ScrollTrigger.create({
-  trigger: '.footer',
-  start: 'top 92%',
-  onToggle: (self) => gsap.to('.meter', { autoAlpha: self.isActive ? 0 : 1, duration: 0.35, overwrite: 'auto' }),
+  // Card 2 stacks onto Card 1 (leaving Card 1's "1" visible on the left), then 3, then 4
+  cards.slice(1).forEach((card, k) => {
+    const idx = k + 1;
+    const at = k;
+    tl.to(card, { x: () => stepX(idx), opacity: 1, duration: 1, ease: 'power2.inOut' }, at);
+    // Gently tuck earlier cards slightly in scale so depth reads like physical liquid glass
+    for (let prev = 0; prev < idx; prev++) {
+      const depth = idx - prev;
+      tl.to(cards[prev], { scale: 1 - depth * 0.018, duration: 1, ease: 'power2.inOut' }, at);
+    }
+  });
+
+  // Drift sunset clouds subtly behind the liquid-glass cards
+  tl.to('.process__cloud-a', { xPercent: -26, duration: 3, ease: 'none' }, 0);
+  tl.to('.process__cloud-b', { xPercent: -48, yPercent: 16, duration: 3, ease: 'none' }, 0);
 });
 
 /* ------------------------------------------------------------------ */
@@ -484,42 +466,13 @@ form?.addEventListener('submit', async (e) => {
 });
 
 /* ------------------------------------------------------------------ */
-/* Engineering case study dialog                                      */
-/* ------------------------------------------------------------------ */
-const dialog = $('.case');
-function openCase(id) {
-  if (!fillCase(dialog, id, { reduce })) return;
-  dialog.showModal();
-  lenis?.stop();
-  dock?.classList.add('is-hidden');
-  sound.play('open');
-  if (!reduce) {
-    gsap.fromTo(dialog, { y: 36, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'expo.out' });
-  }
-}
-
-document.addEventListener('click', (e) => {
-  const opener = e.target.closest('[data-open]');
-  if (!opener) return;
-  openCase(opener.dataset.open);
-});
-$('.case__close')?.addEventListener('click', () => dialog.close());
-dialog?.addEventListener('click', (e) => {
-  if (e.target === dialog) dialog.close();
-});
-dialog?.addEventListener('close', () => {
-  dialog.querySelector('video')?.pause();
-  lenis?.start();
-  dock?.classList.remove('is-hidden');
-  sound.play('close');
-});
-
-/* ------------------------------------------------------------------ */
-/* ⌘K Command Palette                                                 */
+/* ⌘K Command Palette (projects open their dedicated case study page) */
 /* ------------------------------------------------------------------ */
 initPalette({
   scrollTo,
-  openCase,
+  openCase: (id) => {
+    window.location.href = caseHref(id);
+  },
   setSkyOverride,
   getSkyOverride: () => skyOverride,
   sound,

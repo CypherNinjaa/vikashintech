@@ -38,6 +38,7 @@ export const projects = [
     url: 'https://ambry.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa/free-storage',
     cta: 'Visit live',
+    secondaryCta: 'Source on GitHub',
     image: './images/work-ambry.webp',
     demo: './demos/demo-ambry.webm',
     tint: '#D98A4E',
@@ -74,6 +75,7 @@ export const projects = [
     url: 'https://study.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa/study_schedule',
     cta: 'Visit live',
+    secondaryCta: 'Source on GitHub',
     image: './images/work-study.webp',
     demo: './demos/demo-study.webm',
     tint: '#D48753',
@@ -100,6 +102,43 @@ export const projects = [
     ],
   },
   {
+    id: 'mys-connect',
+    title: 'MYS Connect',
+    kind: 'Community Android app & admin portal for MYS Ranchi',
+    platform: 'Android (Live on Google Play) + Web Admin',
+    year: '2026',
+    stack: ['Android', 'Next.js', 'TypeScript', 'PostgreSQL', 'QR Passes', 'Push Notifications'],
+    result: 'Live on Google Play · 500+ verified members · 10K+ blood units network',
+    url: 'https://admin.mysranchi.in/',
+    repo: 'https://play.google.com/store/apps/details?id=com.mysranchi.connect',
+    cta: 'Open portal',
+    secondaryCta: 'Google Play',
+    image: './images/work-mys.webp',
+    demo: './demos/demo-mys.webm',
+    tint: '#9E1B32',
+    artBg: '#240710',
+    summary:
+      'Published Android community application and web administration platform for Maheshwari Yuva Sangathan, Ranchi. Unites 500+ verified community members across 12 city chapters with a searchable directory, 24×7 emergency blood donor network, event QR entry passes, and broadcast push announcements.',
+    problem:
+      'Coordinating 500+ members, urgent blood donation requests, and large cultural events across WhatsApp groups caused lost announcements, unverified contacts, and slow manual event check-ins.',
+    arch: {
+      caption: 'Unified mobile app + role-protected web admin workspace',
+      nodes: [
+        { label: 'Android App', sub: 'Directory · Blood · QR' },
+        { label: 'Web Admin Portal', sub: 'admin.mysranchi.in' },
+        { label: 'Verified API', sub: 'RBAC · Member Approval' },
+        { label: 'Push & Events', sub: 'Broadcasts · Gate Scan' },
+      ],
+    },
+    tradeoff:
+      'Serving non-technical chapter admins alongside hundreds of mobile members required strict member verification without adding signup friction—separating public chapter discovery from verified directory & blood-donor lookup while letting admins publish push alerts and scan QR passes straight from the browser.',
+    did: [
+      'Published the production MYS Connect Android app on Google Play for Maheshwari Yuva Sangathan, Ranchi',
+      'Built the web portal and admin dashboard at admin.mysranchi.in for member verification, drives, and chapters',
+      'Implemented the 24×7 emergency blood donor directory, event listings with digital QR passes, and push broadcasts',
+    ],
+  },
+  {
     id: 'essencea',
     title: 'Essencea',
     kind: 'Luxury unisex salon brand & booking web app',
@@ -110,6 +149,7 @@ export const projects = [
     url: 'https://essencea.in/',
     repo: 'https://github.com/CypherNinjaa/essencea-salon',
     cta: 'Visit live',
+    secondaryCta: 'Source on GitHub',
     image: './images/work-essencea.webp',
     demo: './demos/demo-essencea.webm',
     tint: '#C9A45A',
@@ -146,6 +186,7 @@ export const projects = [
     url: 'https://github.com/CypherNinjaa/BatteryPulse/releases/latest',
     repo: 'https://github.com/CypherNinjaa/BatteryPulse',
     cta: 'Download release',
+    secondaryCta: 'Source on GitHub',
     image: './images/work-batterypulse.webp',
     demo: './demos/demo-batterypulse.webm',
     tint: '#22C55E',
@@ -175,8 +216,8 @@ export const projects = [
 ];
 
 export const numbers = [
-  { label: 'AIIMS routes shipped', value: 46, suffix: '', decimals: 0 },
-  { label: 'Fest QR capacity', value: 10, suffix: 'K+', decimals: 0 },
+  { label: 'Flagship live builds', value: 5, suffix: '', decimals: 0 },
+  { label: 'Fest & community reach', value: 10, suffix: 'K+', decimals: 0 },
   { label: 'Public GitHub repos', value: 61, suffix: '', decimals: 0 },
   { label: 'BatteryPulse idle RAM', value: 0.35, suffix: 'MB', decimals: 2 },
 ];
@@ -201,50 +242,56 @@ export const stack = [
 export const process = [
   {
     title: 'Listen',
-    text: 'Start with the real bottleneck—whether that is clinical logbooks at AIIMS, 10K fest gates, or encrypted backups—and cut everything unnecessary.',
-    detail: 'User interviews, constraints, written spec',
+    text: 'Start with the real bottleneck—whether that is encrypted backups, 10K event check-ins, or mobile booking flows—and strip away everything unnecessary.',
+    detail: 'Discovery, constraints, clear technical brief',
   },
   {
     title: 'Shape',
-    text: 'Design data models, RBAC roles, and responsive prototypes together so interface craft and system reliability reinforce each other.',
-    detail: 'Architecture, prototypes, design tokens',
+    text: 'Design data models, RBAC flows, and tactile prototypes together so interface craft and system reliability reinforce each other from day one.',
+    detail: 'System architecture, prototypes, design tokens',
   },
   {
     title: 'Build',
-    text: 'Ship production web, Android, and native tools with zero build errors—local-first and edge-fast where it counts.',
-    detail: 'Next.js, Flutter, Node, Rust, Postgres',
+    text: 'Ship production mobile, web, and native systems cleanly—local-first and edge-fast where it matters, verified on real hardware.',
+    detail: 'Flutter, Next.js, Node, Rust, Postgres',
   },
   {
     title: 'Tend',
-    text: 'Watch real-world usage, tune performance on modest hardware, harden security, and iterate smoothly after launch.',
-    detail: 'Observability, releases, long-term polish',
+    text: 'Watch real usage after launch, tighten performance on modest devices, harden security, and refine every rough edge.',
+    detail: 'Observability, releases, ongoing craft',
   },
 ];
 
 export const experience = [
   {
+    years: 'Jun 2026 — Present',
+    role: 'Independent Freelance Full-Stack Developer',
+    place: 'Vikashintech (Remote)',
+    detail: 'Partnering directly with founders, local brands, and organizations to design, build, and launch production web and Android apps end-to-end—including MYS Connect (Google Play), Essencea, and custom full-stack platforms.',
+  },
+  {
     years: 'Feb — May 2026',
     role: 'Software Development Intern',
     place: 'AIIMS Patna · Dept. of Emergency Medicine (Remote)',
-    detail: 'Engineered a 46-route RBAC PG Residency Digital Logbook (Next.js, PostgreSQL, Prisma, Clerk) with unified review inbox, web push & PDF/Excel exports.',
+    detail: 'Engineered a 46-route RBAC digital residency logbook (Next.js, PostgreSQL, Prisma, Clerk) with real-time review workflows, web push, and PDF/Excel exports.',
   },
   {
-    years: 'Sep 2025 — Now',
-    role: 'Freelance Full Stack Developer',
+    years: 'Sep 2025 — Jan 2026',
+    role: 'Freelance Full-Stack Web Developer',
     place: 'Independent (Remote)',
-    detail: 'Launched essencea.in, built a custom WordPress legal news platform with Meta Graph auto-sharing, and shipped the BCECE College Predictor (Groq LLM + Upstash Redis).',
+    detail: 'Shipped essencea.in on Cloudflare Workers, built a custom WordPress news theme with Meta Graph auto-sharing, and launched the BCECE College Predictor (Groq LLM + Upstash Redis).',
   },
   {
     years: '2025',
     role: 'MERN Stack Summer Training & Intern',
     place: 'C-DAC Patna',
-    detail: 'Production MERN engineering, REST APIs, and full-stack certification.',
+    detail: 'Full-stack MERN engineering, REST API architecture, and production web deployment.',
   },
   {
     years: '2024 — 2027',
     role: 'BCA (CGPA 7.65) · Tech Head',
     place: 'Amity University Patna · Technocrats Club',
-    detail: 'Leading campus engineering initiatives · 1st Prize, Techphilia 8.0 (Social Media Design).',
+    detail: 'Leading campus engineering builds · 1st Prize, Techphilia 8.0 (Social Media Design).',
   },
 ];
 
@@ -252,16 +299,16 @@ export const builds = [
   {
     name: 'Amiphoria',
     tag: 'Next.js · Cloud Vision OCR · 10K+ Fest',
-    text: 'Registration, Aadhaar OCR + face-api.js liveness checks (salted hashes), emailed QR passes, volunteer gate scanning, and audit logs for Amity Patna’s 10K+ fest.',
+    text: 'Registration, Aadhaar OCR + face-api.js liveness checks (salted hashes), emailed QR passes, volunteer gate scanning, and audit logs for a 10K+ audience fest.',
     href: 'https://github.com/cypherninjaa',
     cta: 'View on GitHub',
   },
   {
-    name: 'MYS Connect',
-    tag: 'Android (Google Play) · Web Admin',
-    text: 'Published Android app and web admin portal for Maheshwari Yuva Sangathan, Ranchi—verified member directory, emergency blood donor network, and QR event passes.',
-    href: 'https://admin.mysranchi.in',
-    cta: 'Open admin portal',
+    name: 'GramSchool Flow',
+    tag: 'TypeScript · Offline-first · n8n',
+    text: 'Offline-first bilingual (Hindi/English) classroom register, weekly lesson planner, school admin dashboard, and n8n automation platform for rural educators.',
+    href: 'https://github.com/cypherninjaa/gramschool-flow',
+    cta: 'View on GitHub',
   },
   {
     name: 'Seminar Hall Booking',

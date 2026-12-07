@@ -7,41 +7,42 @@ const icons = {
   spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
 };
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const pad = (n) => String(n).padStart(2, '0');
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const pad = (n) => String(n).padStart(2, '0');
+export const caseHref = (id) => `./case.html?project=${encodeURIComponent(id)}`;
 
-function renderArchSvg(arch, tint) {
+export function renderArchSvg(arch, tint) {
   if (!arch?.nodes?.length) return '';
   const nodes = arch.nodes;
-  const w = 132;
-  const gap = 22;
+  const w = 148;
+  const gap = 24;
   const totalW = nodes.length * w + (nodes.length - 1) * gap;
   const boxes = nodes
     .map((n, i) => {
       const x = i * (w + gap);
       const arrow =
         i < nodes.length - 1
-          ? `<path class="arch-svg__line" d="M${x + w + 4} 38h${gap - 8}m-5-4 4 4-4 4" />`
+          ? `<path class="arch-svg__line" d="M${x + w + 4} 40h${gap - 8}m-5-4 4 4-4 4" />`
           : '';
       return `<g transform="translate(${x}, 6)">
-        <rect class="arch-svg__box" width="${w}" height="64" rx="12" />
-        <text class="arch-svg__title" x="${w / 2}" y="28" text-anchor="middle">${esc(n.label)}</text>
-        <text class="arch-svg__sub" x="${w / 2}" y="47" text-anchor="middle">${esc(n.sub)}</text>
+        <rect class="arch-svg__box" width="${w}" height="68" rx="14" />
+        <text class="arch-svg__title" x="${w / 2}" y="30" text-anchor="middle">${esc(n.label)}</text>
+        <text class="arch-svg__sub" x="${w / 2}" y="49" text-anchor="middle">${esc(n.sub)}</text>
       </g>${arrow}`;
     })
     .join('');
   return `<div class="arch-diagram" style="--tint:${tint}">
-    <svg viewBox="0 0 ${totalW} 76" role="img" aria-label="${esc(arch.caption)}">${boxes}</svg>
+    <svg viewBox="0 0 ${totalW} 80" role="img" aria-label="${esc(arch.caption)}">${boxes}</svg>
     <p class="arch-diagram__cap">${esc(arch.caption)}</p>
   </div>`;
 }
 
-function renderBatterySim() {
+export function renderBatterySim() {
   return `<div class="bp-sim" data-bp-sim>
     <div class="bp-sim__head">
       <span class="bp-sim__dot"></span>
-      <span>Live BatteryPulse taskbar pill</span>
-      <span class="bp-sim__ram">0.35 MB RAM</span>
+      <span>Interactive BatteryPulse taskbar pill</span>
+      <span class="bp-sim__ram">296 KB Rust · 0.35 MB RAM</span>
     </div>
     <div class="bp-sim__bar">
       <button type="button" class="bp-pill" data-bp-mode="separate" aria-pressed="true" title="Toggle separate or combined pill">
@@ -53,6 +54,36 @@ function renderBatterySim() {
     </div>
     <p class="bp-sim__hint">Click the pill to switch Separate / Single mode, or tap Charge to test BLE GATT telemetry.</p>
   </div>`;
+}
+
+export function bindBatterySim(sim, onClick) {
+  let single = false;
+  let charging = false;
+  let pct = 82;
+  const pill = sim.querySelector('[data-bp-mode]');
+  const extra = sim.querySelector('[data-bp-extra]');
+  const sep = sim.querySelector('.bp-pill__sep');
+  const chargeBtn = sim.querySelector('[data-bp-charge]');
+  const valEl = sim.querySelector('[data-bp-val="mouse"]');
+  const barEl = sim.querySelector('.bp-bar i');
+
+  pill?.addEventListener('click', () => {
+    single = !single;
+    pill.setAttribute('aria-pressed', String(!single));
+    extra.hidden = single;
+    sep.hidden = single;
+    onClick?.();
+  });
+
+  chargeBtn?.addEventListener('click', () => {
+    charging = !charging;
+    pct = charging ? Math.min(100, pct + 14) : 82;
+    valEl.textContent = `${charging ? '⚡ ' : ''}${pct}%`;
+    barEl.style.setProperty('--pct', `${pct}%`);
+    chargeBtn.classList.toggle('is-on', charging);
+    chargeBtn.textContent = charging ? '⚡ Charging' : '⚡ Charge';
+    onClick?.();
+  });
 }
 
 const renderers = {
@@ -70,14 +101,14 @@ const renderers = {
     projects
       .map(
         (p, i) => `<li class="work__item" data-index="${i}" style="--tint:${p.tint}">
-          <button class="arch-btn" data-open="${p.id}" data-cursor="Inspect" aria-label="Open engineering case study: ${esc(p.title)}">
+          <a class="arch-btn" href="${caseHref(p.id)}" data-cursor="Case" aria-label="Open engineering case study: ${esc(p.title)}">
             <span class="arch"><img src="${p.image}" width="960" height="1200" alt="${esc(p.title)} — ${esc(p.kind)}" loading="lazy" decoding="async" /></span>
-          </button>
+          </a>
           <div class="work__mobile-cap">
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.kind)}</p>
             <div class="work__mobile-actions">
-              <button class="work__mobile-btn" data-open="${p.id}">Case study</button>
+              <a class="work__mobile-btn" href="${caseHref(p.id)}">Case study</a>
               <a class="work__mobile-link" href="${p.url}" target="_blank" rel="noopener">${esc(p.cta || 'Visit live')}</a>
             </div>
           </div>
@@ -100,12 +131,15 @@ const renderers = {
   process: () =>
     process
       .map(
-        (s, i) => `<li class="step">
-          <span class="step__num" aria-hidden="true">${i + 1}</span>
-          <div class="step__copy">
+        (s, i) => `<li class="stack-card" style="--i:${i}">
+          <div class="stack-card__rail">
+            <span class="stack-card__num" aria-hidden="true">${i + 1}</span>
+            <span class="stack-card__tag">0${i + 1} · ${esc(s.title)}</span>
+          </div>
+          <div class="stack-card__body">
             <h3><span class="sr-only">Step ${i + 1}: </span>${esc(s.title)}</h3>
-            <p>${esc(s.text)}</p>
-            <p class="step__detail">${esc(s.detail)}</p>
+            <p class="stack-card__text">${esc(s.text)}</p>
+            <p class="stack-card__detail">${esc(s.detail)}</p>
           </div>
         </li>`,
       )
@@ -169,93 +203,17 @@ export function fillCaption(root, i) {
   root.querySelector('[data-k="year"]').textContent = p.year;
   root.querySelector('[data-k="stack"]').textContent = p.stack.join(', ');
   root.querySelector('[data-k="result"]').textContent = p.result;
-  root.querySelector('.caption__open').dataset.open = p.id;
+  const openLink = root.querySelector('.caption__open');
+  if (openLink) {
+    openLink.href = caseHref(p.id);
+    openLink.setAttribute('aria-label', `Open ${p.title} engineering case study`);
+  }
   const visit = root.querySelector('.caption__visit');
   if (visit) {
     visit.href = p.url;
     visit.textContent = p.cta || 'Visit live';
     visit.setAttribute('aria-label', `${p.cta || 'Visit live'}: ${p.title}`);
   }
-}
-
-export function fillCase(dialog, id, { reduce = false } = {}) {
-  const p = projects.find((x) => x.id === id);
-  if (!p) return false;
-  dialog.style.setProperty('--tint', p.tint);
-  dialog.style.setProperty('--art-bg', p.artBg || '#14171a');
-
-  // Media pane: looping .webm product demo (falls back cleanly to static WebP under reduced motion)
-  const art = dialog.querySelector('.case__art');
-  if (p.demo && !reduce) {
-    art.innerHTML = `
-      <video class="case__video" autoplay loop muted playsinline poster="${p.image}" aria-label="${esc(p.title)} looping demo">
-        <source src="${p.demo}" type="video/webm" />
-      </video>
-      <span class="case__badge">Silent 6s demo</span>
-      ${p.interactive === 'batterypulse' ? renderBatterySim() : ''}
-    `;
-    const vid = art.querySelector('video');
-    vid?.play().catch(() => {});
-  } else {
-    art.innerHTML = `
-      <img src="${p.image}" width="960" height="1200" alt="${esc(p.title)} — ${esc(p.kind)}" />
-      ${p.interactive === 'batterypulse' ? renderBatterySim() : ''}
-    `;
-  }
-
-  dialog.querySelector('.case__kind').textContent = `${p.kind} · ${p.year}`;
-  dialog.querySelector('.case__title').textContent = p.title;
-  dialog.querySelector('.case__summary').textContent = p.summary;
-  dialog.querySelector('.case__problem').textContent = p.problem;
-  dialog.querySelector('.case__arch').innerHTML = renderArchSvg(p.arch, p.tint);
-  dialog.querySelector('.case__tradeoff').textContent = p.tradeoff;
-  dialog.querySelector('.case__did').innerHTML = p.did.map((d) => `<li>${esc(d)}</li>`).join('');
-  dialog.querySelector('.case__stack').innerHTML = p.stack.map((d) => `<li>${esc(d)}</li>`).join('');
-  dialog.querySelector('.case__result').textContent = p.result;
-
-  const live = dialog.querySelector('.case__live');
-  if (live) {
-    live.href = p.url;
-    live.textContent = p.cta === 'Download release' ? 'Download release' : 'Visit live site';
-  }
-  const repo = dialog.querySelector('.case__repo');
-  if (repo) repo.href = p.repo;
-
-  // Bind BatteryPulse live interactive pill inside the modal when present
-  const sim = art.querySelector('[data-bp-sim]');
-  if (sim) bindBatterySim(sim);
-
-  return true;
-}
-
-export function bindBatterySim(sim, onClick) {
-  let single = false;
-  let charging = false;
-  let pct = 82;
-  const pill = sim.querySelector('[data-bp-mode]');
-  const extra = sim.querySelector('[data-bp-extra]');
-  const sep = sim.querySelector('.bp-pill__sep');
-  const chargeBtn = sim.querySelector('[data-bp-charge]');
-  const valEl = sim.querySelector('[data-bp-val="mouse"]');
-  const barEl = sim.querySelector('.bp-bar i');
-
-  pill?.addEventListener('click', () => {
-    single = !single;
-    pill.setAttribute('aria-pressed', String(!single));
-    extra.hidden = single;
-    sep.hidden = single;
-    onClick?.();
-  });
-
-  chargeBtn?.addEventListener('click', () => {
-    charging = !charging;
-    pct = charging ? Math.min(100, pct + 14) : 82;
-    valEl.textContent = `${charging ? '⚡ ' : ''}${pct}%`;
-    barEl.style.setProperty('--pct', `${pct}%`);
-    chargeBtn.classList.toggle('is-on', charging);
-    chargeBtn.textContent = charging ? '⚡ Charging' : '⚡ Charge';
-    onClick?.();
-  });
 }
 
 export { projects, person };

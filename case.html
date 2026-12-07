@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Case Study — Vikashintech</title>
+    <meta name="description" content="Engineering case study by Bikash Kumar (Vikashintech)." />
+    <meta name="theme-color" content="#6FB2E8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318233A'/><path d='M9 11l-4 5 4 5M23 11l4 5-4 5M13 22l6-12' stroke='%23FFD27A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="case-page" data-chapter="day">
+    <div class="sky case-sky" aria-hidden="true"><div class="sky__sun"></div></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav is-scrolled">
+      <a class="nav__brand brand" href="./#work" aria-label="Vikashintech home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 32">
+            <path class="bm-l" d="M10.5 8.5 4 16l6.5 7.5" />
+            <path class="bm-v" d="M13.5 9.5 18 22.5 22.5 9.5" />
+            <path class="bm-r" d="M25.5 8.5 32 16l-6.5 7.5" />
+            <circle class="bm-dot" cx="18" cy="5.5" r="2.2" />
+          </svg>
+        </span>
+        <span class="brand__word"><em class="bw-name">vikash</em><span class="bw-mid">in</span><span class="bw-slash">/</span><span class="bw-tech">tech</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Case study sections">
+        <a href="./#work">← All work</a>
+        <a href="#problem">Problem</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#tradeoff">Tradeoff</a>
+      </nav>
+      <div class="nav__tools">
+        <a class="nav__resume" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn btn--light nav__cta" href="./#contact">Let’s talk</a>
+      </div>
+    </header>
+
+    <main class="cs shell" id="case-root">
+      <a class="cs__back" href="./#work">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+        Back to selected work
+      </a>
+
+      <header class="cs__hero">
+        <div class="cs__meta-top">
+          <span class="pill pill--soft" data-cs="index">01 / 05</span>
+          <span class="cs__platform" data-cs="platform"></span>
+          <span class="cs__year" data-cs="year"></span>
+        </div>
+        <h1 class="cs__title" data-cs="title"></h1>
+        <p class="cs__kind" data-cs="kind"></p>
+        <p class="cs__summary" data-cs="summary"></p>
+        <div class="cs__actions">
+          <a class="btn btn--ink" data-cs-href="live" href="#" target="_blank" rel="noopener">Visit live site</a>
+          <a class="btn btn--outline" data-cs-href="repo" href="#" target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
+      </header>
+
+      <section class="cs__stage" aria-label="Product showcase">
+        <div class="cs__media" data-cs="media"></div>
+        <div class="cs__outcome-bar" data-cs="result"></div>
+      </section>
+
+      <div class="cs__grid">
+        <article class="cs__card cs__card--wide" id="problem">
+          <p class="cs__eyebrow">01 · The Problem</p>
+          <h2>What needed fixing</h2>
+          <p data-cs="problem"></p>
+        </article>
+
+        <article class="cs__card cs__card--wide" id="architecture">
+          <p class="cs__eyebrow">02 · System Architecture</p>
+          <h2>How data & execution flow</h2>
+          <div data-cs="arch"></div>
+        </article>
+
+        <article class="cs__card cs__card--wide" id="tradeoff">
+          <p class="cs__eyebrow">03 · Hardest Engineering Tradeoff</p>
+          <h2>Where the real engineering lived</h2>
+          <p data-cs="tradeoff"></p>
+        </article>
+
+        <article class="cs__card">
+          <p class="cs__eyebrow">04 · Key Contributions</p>
+          <h2>What I built</h2>
+          <ul class="cs__list" data-cs="did"></ul>
+        </article>
+
+        <article class="cs__card">
+          <p class="cs__eyebrow">05 · Stack & Tooling</p>
+          <h2>Under the hood</h2>
+          <ul class="cs__stack" data-cs="stack"></ul>
+        </article>
+      </div>
+
+      <nav class="cs__pager" aria-label="More case studies" data-cs="pager"></nav>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner shell">
+        <a class="footer__top" href="./#work">
+          <span class="footer__sun" aria-hidden="true"></span>
+          Explore all work
+        </a>
+        <ul class="footer__links" data-render="socials"></ul>
+        <p class="footer__fine">
+          <span>© 2026 Bikash Kumar · Vikashintech</span>
+          <a href="mailto:vikashkelly@gmail.com">vikashkelly@gmail.com</a>
+          <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Mobile bottom dock for case study page -->
+    <nav class="dock is-scrolled" aria-label="Case study mobile navigation">
+      <a class="dock__link" href="./#work">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+        <span>Work</span>
+      </a>
+      <a class="dock__link" href="#problem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v4m0 4h.01" /></svg>
+        <span>Problem</span>
+      </a>
+      <a class="dock__link" href="#architecture">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5" /><rect x="14" y="4" width="7" height="6" rx="1.5" /><rect x="8.5" y="14" width="7" height="6" rx="1.5" /><path d="M10 7h4M12 10v4" /></svg>
+        <span>Arch</span>
+      </a>
+      <a class="dock__link" href="#tradeoff">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 4 14 2-7h3" /></svg>
+        <span>Tradeoff</span>
+      </a>
+      <a class="dock__link" data-cs-href="next" href="./case.html?project=study">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        <span>Next</span>
+      </a>
+    </nav>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

@@ -71,7 +71,7 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
           showToast(ch === 'auto' ? 'Sky synced to scroll' : `Sky locked to ${ch}`);
         },
       })),
-      // Projects
+      // Projects (dedicated case study pages)
       ...projects.map((p) => ({
         group: 'Engineering Case Studies',
         title: p.title,

@@ -1,0 +1,203 @@
+.case-page {
+  background: linear-gradient(180deg, #74b4e9 0%, #e7f3fc 42%, #f7f4ee 100%);
+  min-height: 100svh;
+}
+.cs {
+  padding: calc(var(--nav-h) + 3.5rem) 0 clamp(5rem, 10vh, 8rem);
+}
+.cs__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+  transition: color 0.2s, transform 0.25s var(--ease-out);
+}
+.cs__back svg {
+  width: 17px;
+}
+.cs__back:hover {
+  color: var(--ink);
+  transform: translateX(-3px);
+}
+.cs__hero {
+  max-width: 820px;
+}
+.cs__meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+  font-size: var(--fs-14);
+  color: var(--ink-soft);
+}
+.cs__title {
+  margin-top: 1.1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8vw, 6.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+.cs__kind {
+  margin-top: 0.6rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  color: var(--ink-soft);
+}
+.cs__summary {
+  margin-top: 1.5rem;
+  max-width: 62ch;
+  color: rgba(24, 35, 58, 0.84);
+  font-size: var(--fs-16);
+}
+.cs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cs__stage {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 36px 80px -46px rgba(24, 35, 58, 0.45);
+}
+.cs__frame {
+  position: relative;
+  background: var(--art-bg, #14171a);
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.cs__video,
+.cs__img {
+  width: min(100%, 540px);
+  max-height: 640px;
+  border-radius: 18px;
+  object-fit: contain;
+  display: block;
+}
+.cs__media .bp-sim {
+  border-radius: 0;
+  border-inline: 0;
+}
+.cs__outcome-bar {
+  padding: 1.1rem 1.75rem;
+  background: var(--pollen);
+  color: var(--meadow-deep);
+  font-weight: 500;
+  font-size: var(--fs-14);
+}
+
+.cs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.cs__card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 54px -40px rgba(24, 35, 58, 0.35);
+}
+.cs__card--wide {
+  grid-column: 1 / -1;
+}
+.cs__eyebrow {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cs__card h2 {
+  margin: 0.45rem 0 1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.05;
+}
+.cs__card p:not(.cs__eyebrow):not(.arch-diagram__cap) {
+  color: rgba(24, 35, 58, 0.82);
+  max-width: 68ch;
+}
+.cs__list li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(24, 35, 58, 0.1);
+  color: rgba(24, 35, 58, 0.84);
+}
+.cs__list li:last-child {
+  border-bottom: 0;
+}
+.cs__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cs__stack li {
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--tint) 16%, white);
+  font-size: var(--fs-14);
+  font-weight: 500;
+}
+
+.cs__pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.cs__pager-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.6rem 1.85rem;
+  border-radius: 22px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.3s var(--ease-out), background-color 0.25s;
+}
+.cs__pager-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.78);
+}
+.cs__pager-card--next {
+  text-align: right;
+}
+.cs__pager-dir {
+  font-size: var(--fs-12);
+  color: var(--ink-soft);
+}
+.cs__pager-card strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+.cs__pager-card span:last-child {
+  font-size: var(--fs-14);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .cs__grid,
+  .cs__pager {
+    grid-template-columns: 1fr;
+  }
+  .cs__pager-card--next {
+    text-align: left;
+  }
+}
