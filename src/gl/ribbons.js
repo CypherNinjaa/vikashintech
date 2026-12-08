@@ -1,7 +1,7 @@
 /**
- * Lightweight zero-dependency Canvas 2D iridescent silk ribbons.
- * Preserves the diagonal dawn shimmer without importing Three.js (740 KB)
- * or locking up mobile CPUs with continuous software WebGL shaders.
+ * Iridescent dawn silk ribbons on native Canvas 2D — reproduces the exact
+ * cosine-spectrum + 34% warm sunrise-cream color math from the original GLSL
+ * shader, without loading Three.js (740 KB) or hurting Lighthouse scores.
  */
 export async function initRibbons(canvas, { reduce = false } = {}) {
   if (!canvas) return null;
@@ -21,49 +21,80 @@ export async function initRibbons(canvas, { reduce = false } = {}) {
     uReveal: { value: 1 },
   };
 
-  const count = isTouchOrSmall ? 16 : 26;
+  const count = isTouchOrSmall ? 38 : 68;
   const strands = Array.from({ length: count }, (_, i) => {
-    const t = i / (count - 1);
+    const aIdx = i / (count - 1);
+    const aRnd = Math.sin(i * 12.9898 + 1.37) * 0.5 + 0.5;
     return {
-      t,
-      rnd: Math.sin(i * 12.9898) * 0.5 + 0.5,
-      hue: 215 + t * 145,
-      width: (isTouchOrSmall ? 1.1 : 1.5) + (i % 4) * 0.45,
+      aIdx,
+      aRnd,
+      width: (isTouchOrSmall ? 0.9 : 1.05) + aRnd * 1.25,
     };
   });
+
+  // Exact original GLSL color formula: mix(spectrum(h), vec3(1.0, 0.93, 0.86), 0.34)
+  const dawnColor = (h, a) => {
+    const tau = Math.PI * 2;
+    const sr = 0.5 + 0.5 * Math.cos(tau * (h + 0.0));
+    const sg = 0.5 + 0.5 * Math.cos(tau * (h + 0.33));
+    const sb = 0.5 + 0.5 * Math.cos(tau * (h + 0.67));
+    const r = Math.round((sr * 0.66 + 1.0 * 0.34) * 255);
+    const g = Math.round((sg * 0.66 + 0.93 * 0.34) * 255);
+    const b = Math.round((sb * 0.66 + 0.86 * 0.34) * 255);
+    return `rgba(${r},${g},${b},${a.toFixed(3)})`;
+  };
 
   let w = 0;
   let h = 0;
   let dpr = 1;
   let visible = true;
-  let time = 6;
+  let time = 8;
   const mouse = { x: 0.5, amp: 0, tx: 0.5, tamp: 0, timer: 0 };
 
   const draw = (t) => {
     if (!w || !h) return;
     ctx.clearRect(0, 0, w, h);
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
     const liftPx = uniforms.uLift.value * h * 0.35;
-    const steps = isTouchOrSmall ? 26 : 42;
+    const steps = isTouchOrSmall ? 28 : 44;
 
     for (let i = 0; i < strands.length; i++) {
       const s = strands[i];
-      const offset = (s.t - 0.5) * (h * 0.22);
-      const shimmer = 0.58 + 0.42 * Math.sin(s.t * 28 + t * 0.55);
-      const alpha = (isTouchOrSmall ? 0.14 : 0.17) * shimmer;
-      const hue = (s.hue - t * 6) % 360;
+      const offset = (s.aIdx - 0.5) * (h * 0.24);
+      const shimmer = 0.55 + 0.45 * Math.sin(s.aIdx * 47.0 + t * 0.6);
+      const alpha = (0.14 + 0.16 * shimmer) * (isTouchOrSmall ? 0.9 : 1);
+
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      const stops = [
+        [0.0, 0],
+        [0.14, alpha * 0.85],
+        [0.35, alpha],
+        [0.55, alpha],
+        [0.76, alpha],
+        [0.88, alpha * 0.8],
+        [1.0, 0],
+      ];
+      for (let j = 0; j < stops.length; j++) {
+        const [u, a] = stops[j];
+        const vX = u - 0.5;
+        const hue = s.aIdx * 0.88 + vX * 0.42 - t * 0.025;
+        grad.addColorStop(u, dawnColor(hue, a));
+      }
 
       ctx.beginPath();
       for (let k = 0; k <= steps; k++) {
         const u = k / steps;
-        const x = -w * 0.08 + u * w * 1.16;
-        const diag = h * (0.64 - u * 0.34);
+        const x = -w * 0.04 + u * w * 1.08;
+        const vX = u - 0.5;
+        const diag = h * (0.58 - u * 0.34);
         const wave =
-          Math.sin(u * 4.2 + t * 0.28 + s.t * 1.4) * (h * 0.045) +
-          Math.cos(u * 7.5 - t * 0.36 + s.rnd * 4.0) * (h * 0.015);
-        const pinch = 0.62 + 0.38 * Math.cos(u * 3.1 - t * 0.18 + 0.5);
+          Math.sin(vX * 4.2 + t * 0.21) * (h * 0.045) +
+          Math.sin(vX * 8.6 - t * 0.33 + 1.3) * (h * 0.016) +
+          Math.sin(vX * 14.0 + s.aRnd * 6.2831 + t * 0.7) * (h * 0.004) * (0.4 + s.aRnd);
+        const pinch = 0.62 + 0.38 * Math.cos(vX * 3.0 - t * 0.14 + 0.5);
         const dx = u - mouse.x;
         const pull = mouse.amp * h * 0.045 * Math.exp(-dx * dx * 18);
         const y = diag + offset * pinch + wave - pull - liftPx;
@@ -71,10 +102,11 @@ export async function initRibbons(canvas, { reduce = false } = {}) {
         else ctx.lineTo(x, y);
       }
 
-      ctx.strokeStyle = `hsla(${hue.toFixed(0)}, 74%, 82%, ${alpha.toFixed(3)})`;
+      ctx.strokeStyle = grad;
       ctx.lineWidth = s.width;
       ctx.stroke();
     }
+
     ctx.restore();
   };
 
@@ -116,13 +148,12 @@ export async function initRibbons(canvas, { reduce = false } = {}) {
       last = now;
       return;
     }
-    // Cap gently around ~30fps so main thread stays silky and idle
     const dt = (now - last) / 1000;
     if (dt < 0.032) return;
     last = now;
     time += Math.min(dt, 0.06);
-    mouse.x += (mouse.tx - mouse.x) * 0.05;
-    mouse.amp += (mouse.tamp - mouse.amp) * 0.04;
+    mouse.x += (mouse.tx - mouse.x) * 0.04;
+    mouse.amp += (mouse.tamp - mouse.amp) * 0.03;
     draw(time);
   };
   requestAnimationFrame(loop);
