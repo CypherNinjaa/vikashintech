@@ -698,7 +698,12 @@ section[id] {
   height: 100%;
   z-index: -2;
   mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
   pointer-events: none;
+}
+.hero__ribbons.is-ready {
+  opacity: 1;
 }
 .hero__scrim {
   position: absolute;

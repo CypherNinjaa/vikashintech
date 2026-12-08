@@ -1,6 +1,5 @@
 import './styles/main.css';
 import { renderAll, fillCaption, caseHref, person } from './render.js';
-import { initRibbons } from './gl/ribbons.js';
 import { initNight } from './gl/night.js';
 import { createSound } from './audio.js';
 import { initPalette } from './palette.js';
@@ -257,16 +256,31 @@ if (!reduce) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Initial Work caption + lightweight Canvas 2D ribbons & night sky   */
+/* Initial Work caption + post-load deferred ribbons & night sky      */
 /* ------------------------------------------------------------------ */
 const caption = $('.caption');
 if (caption) fillCaption(caption, 0);
 
 let ribbons = null;
-const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 220));
-scheduleIdle(async () => {
-  ribbons = await initRibbons($('.hero__ribbons'), { reduce });
-});
+let attachRibbonLift = null;
+const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 180));
+const mountRibbonsAfterLoad = () => {
+  scheduleIdle(async () => {
+    const canvas = $('.hero__ribbons');
+    if (!canvas) return;
+    const { initRibbons } = await import('./gl/ribbons.js');
+    ribbons = await initRibbons(canvas, { reduce });
+    if (ribbons) {
+      canvas.classList.add('is-ready');
+      attachRibbonLift?.(ribbons);
+    }
+  });
+};
+if (document.readyState === 'complete') {
+  mountRibbonsAfterLoad();
+} else {
+  window.addEventListener('load', mountRibbonsAfterLoad, { once: true });
+}
 initNight($('.contact__sky'), { reduce });
 
 /* ------------------------------------------------------------------ */
@@ -377,13 +391,14 @@ async function bootDesktopMotion() {
       ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     });
-    if (ribbons) {
-      gsap.to(ribbons.uniforms.uLift, {
+    attachRibbonLift = (r) => {
+      gsap.to(r.uniforms.uLift, {
         value: 0.35,
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
       });
-    }
+    };
+    if (ribbons) attachRibbonLift(ribbons);
 
     // Parallax props
     $$('[data-speed]').forEach((el) => {
