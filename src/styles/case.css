@@ -77,17 +77,14 @@
   place-items: center;
   padding: clamp(1.25rem, 3vw, 2.5rem);
 }
-.cs__video,
 .cs__img {
-  width: min(100%, 540px);
-  max-height: 640px;
-  border-radius: 18px;
+  width: min(100%, 600px);
+  height: auto;
+  max-height: 760px;
+  border-radius: 16px;
   object-fit: contain;
   display: block;
-}
-.cs__media .bp-sim {
-  border-radius: 0;
-  border-inline: 0;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45);
 }
 .cs__outcome-bar {
   padding: 1.1rem 1.75rem;

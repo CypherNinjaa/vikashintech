@@ -316,9 +316,6 @@ if (!reduce) {
     0,
   );
 
-  $$('.work__item .arch img').forEach((img) => {
-    gsap.fromTo(img, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: img.closest('.work__item'), start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
   gsap.fromTo('.about .arch img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 
@@ -473,12 +470,11 @@ const note = $('.form-note');
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const emailInput = form.email;
-  const msgInput = form.message;
   const btn = form.querySelector('button[type="submit"]');
   const email = emailInput.value.trim();
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    note.textContent = 'Enter a valid email like you@company.com so I can reply.';
+    note.textContent = 'Please enter a valid email address so I can reply.';
     emailInput.focus();
     if (!reduce) gsap.fromTo(form, { x: -6 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
     return;
@@ -495,16 +491,15 @@ form?.addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email,
-        message: msgInput?.value.trim() || '',
         company: form.company?.value || '',
       }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      throw new Error(data.error || 'Could not deliver right now.');
+      throw new Error(data.error || 'Something went wrong.');
     }
-    note.textContent = data.message || 'Delivered straight to Vikash’s inbox. Expect a reply within 24–48 hours.';
-    showToast('Message delivered via Cloudflare Email');
+    note.textContent = data.message || 'Thanks! Got your email — I’ll get back to you soon.';
+    showToast('Thanks — your email was sent!');
     sound.play('ok');
     form.reset();
   } catch (err) {

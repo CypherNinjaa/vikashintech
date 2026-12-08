@@ -2,7 +2,7 @@ import './styles/main.css';
 import './styles/case.css';
 import gsap from 'gsap';
 import { projects, person } from './data.js';
-import { esc, pad, caseHref, renderArchSvg, renderBatterySim, bindBatterySim } from './render.js';
+import { esc, pad, caseHref, renderArchSvg } from './render.js';
 import { initResponsiveLayout } from './responsive.js';
 
 initResponsiveLayout();
@@ -88,30 +88,13 @@ repoBtn.textContent = p.secondaryCta || 'Source on GitHub';
 const nextDock = $('[data-cs-href="next"]');
 if (nextDock) nextDock.href = caseHref(next.id);
 
-// Media showcase
+// Clean static project screenshot (no shaking/revolving video or interactive widget clutter)
 const media = $('[data-cs="media"]');
-if (p.demo && !reduce) {
-  media.innerHTML = `
-    <div class="cs__frame">
-      <video class="cs__video" autoplay loop muted playsinline poster="${p.image}" aria-label="${esc(p.title)} looping demo">
-        <source src="${p.demo}" type="video/webm" />
-      </video>
-      <span class="case__badge">Silent 6s demo</span>
-    </div>
-    ${p.interactive === 'batterypulse' ? renderBatterySim() : ''}
-  `;
-  media.querySelector('video')?.play().catch(() => {});
-} else {
-  media.innerHTML = `
-    <div class="cs__frame">
-      <img class="cs__img" src="${p.image}" width="960" height="1200" alt="${esc(p.title)} — ${esc(p.kind)}" />
-    </div>
-    ${p.interactive === 'batterypulse' ? renderBatterySim() : ''}
-  `;
-}
-
-const sim = media.querySelector('[data-bp-sim]');
-if (sim) bindBatterySim(sim);
+media.innerHTML = `
+  <div class="cs__frame">
+    <img class="cs__img" src="${p.image}" alt="${esc(p.title)} — ${esc(p.kind)}" decoding="async" />
+  </div>
+`;
 
 // Prev / Next project navigation
 $('[data-cs="pager"]').innerHTML = `
