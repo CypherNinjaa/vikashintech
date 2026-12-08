@@ -18,10 +18,10 @@ const vertex = /* glsl */ `
   varying float vX;
 
   float centerY(float x, float t) {
-    float rise = 0.30 * x / uAspect;
-    return -0.06 + rise
-      + 0.15 * sin(x * 1.25 + t * 0.21)
-      + 0.06 * sin(x * 2.9 - t * 0.33 + 1.3);
+    float rise = 0.34 * x / uAspect;
+    return 0.08 + rise
+      + 0.14 * sin(x * 1.25 + t * 0.21)
+      + 0.05 * sin(x * 2.9 - t * 0.33 + 1.3);
   }
 
   void main() {

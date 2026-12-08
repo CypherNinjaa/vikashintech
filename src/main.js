@@ -149,13 +149,14 @@ function updateSky() {
   const sec = sections[i];
   const next = sections[Math.min(i + 1, sections.length - 1)];
   const local = (mid - sec.offsetTop) / sec.offsetHeight;
-  const k = next === sec ? 0 : smooth(0.6, 1, local);
+  const goingDark = sec.dataset.chapter !== 'night' && next.dataset.chapter === 'night';
+  const k = next === sec ? 0 : goingDark ? smooth(0.86, 1, local) : smooth(0.62, 1, local);
   const top = gsap.utils.interpolate(skyStops[i][0], skyStops[sections.indexOf(next)][0], k);
   const bot = gsap.utils.interpolate(skyStops[i][1], skyStops[sections.indexOf(next)][1], k);
   root.style.setProperty('--sky-top', top);
   root.style.setProperty('--sky-bot', bot);
 
-  const chapter = (k > 0.5 ? next : sec).dataset.chapter;
+  const chapter = (k > (goingDark ? 0.32 : 0.5) ? next : sec).dataset.chapter;
   root.style.setProperty('--sun', chapter === 'night' ? 0 : chapter === 'dusk' ? 1 : 0.6);
   applyChapterUI(chapter, top, true);
 }
@@ -377,14 +378,27 @@ mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
   const dockX = (i) => stage.clientWidth * 0.12 * i;
   const peekX = (i) => stage.clientWidth - (cards.length - i) * (stage.clientWidth * 0.068);
 
+  const syncClips = () => {
+    const w = stage.clientWidth;
+    for (let i = 0; i < cards.length - 1; i++) {
+      const curX = Number(gsap.getProperty(cards[i], 'x')) || 0;
+      const nextX = Number(gsap.getProperty(cards[i + 1], 'x')) || w;
+      const rightClip = Math.max(0, w - Math.max(0, nextX - curX));
+      cards[i].style.clipPath = `inset(0 ${rightClip.toFixed(1)}px 0 0)`;
+    }
+    cards[cards.length - 1].style.clipPath = 'none';
+  };
+
   // Initial state: Card 1 open on left, Cards 2-4 peeking cleanly along the right edge
   gsap.set(cards[0], { x: 0 });
   cards.slice(1).forEach((card, k) => {
     gsap.set(card, { x: peekX(k + 1) });
-    gsap.set(copies[k + 1], { opacity: 0.15, y: 14 });
+    gsap.set(copies[k + 1], { opacity: 0.4, y: 12 });
   });
+  syncClips();
 
   const tl = gsap.timeline({
+    onUpdate: syncClips,
     scrollTrigger: {
       trigger: '.process',
       pin: '.process__pin',
@@ -392,11 +406,15 @@ mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
       end: () => `+=${Math.max(2200, window.innerHeight * 2.8)}`,
       scrub: 0.75,
       invalidateOnRefresh: true,
-      onUpdate: (self) => gsap.set('.process__bar span', { scaleX: self.progress }),
+      onRefresh: syncClips,
+      onUpdate: (self) => {
+        gsap.set('.process__bar span', { scaleX: self.progress });
+        syncClips();
+      },
     },
   });
 
-  // Each panel glides from its right peek strip over the previous panel, leaving only the previous numeral uncovered on the left
+  // Each panel glides from its right peek strip over the previous panel, cleanly clipping the previous panel at its hairline edge
   cards.slice(1).forEach((card, k) => {
     const idx = k + 1;
     const at = k;
@@ -406,13 +424,11 @@ mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
       { x: () => dockX(idx), duration: 1, ease: 'power2.inOut' },
       at,
     );
-    // Fade the covered panel's body copy cleanly as the frosted glass pane sweeps across it (keeping its giant numeral crisp)
-    tl.to(copies[idx - 1], { opacity: 0, x: -20, duration: 0.52, ease: 'power2.in' }, at + 0.18);
-    // Reveal the newly opened panel's copy
-    tl.fromTo(copies[idx], { opacity: 0.15, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, at + 0.35);
+    // Gently reveal the incoming step's copy as it opens wide
+    tl.fromTo(copies[idx], { opacity: 0.4, y: 12 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, at + 0.35);
   });
 
-  // Drift sunset clouds & glass tiles gently behind the full-height liquid-glass sheets
+  // Drift sunset clouds & glass tiles gently
   tl.to('.process__cloud-a', { xPercent: -12, duration: 3, ease: 'none' }, 0);
   tl.to('.process__cloud-b', { xPercent: 18, yPercent: -6, duration: 3, ease: 'none' }, 0);
   tl.to('.process__tiles i', { y: -18, duration: 3, stagger: 0.08, ease: 'none' }, 0);
@@ -433,6 +449,9 @@ mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
 
   return () => {
     handlers.forEach(([card, fn]) => card.removeEventListener('click', fn));
+    cards.forEach((c) => {
+      c.style.clipPath = '';
+    });
   };
 });
 
