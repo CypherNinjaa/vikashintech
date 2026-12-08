@@ -12,7 +12,6 @@ export async function initRibbons(canvas, { reduce = false } = {}) {
   }
 
   const isTouchOrSmall =
-    reduce ||
     window.innerWidth < 900 ||
     window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
@@ -21,7 +20,7 @@ export async function initRibbons(canvas, { reduce = false } = {}) {
     uReveal: { value: 1 },
   };
 
-  const count = isTouchOrSmall ? 38 : 68;
+  const count = isTouchOrSmall ? 28 : 68;
   const strands = Array.from({ length: count }, (_, i) => {
     const aIdx = i / (count - 1);
     const aRnd = Math.sin(i * 12.9898 + 1.37) * 0.5 + 0.5;
@@ -124,39 +123,61 @@ export async function initRibbons(canvas, { reduce = false } = {}) {
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  if (isTouchOrSmall) {
+  if (reduce) {
     return { uniforms };
   }
 
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      mouse.tx = e.clientX / Math.max(window.innerWidth, 1);
-      mouse.tamp = 1;
-      clearTimeout(mouse.timer);
-      mouse.timer = setTimeout(() => (mouse.tamp = 0), 900);
-    },
-    { passive: true },
-  );
+  if (!isTouchOrSmall) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mouse.tx = e.clientX / Math.max(window.innerWidth, 1);
+        mouse.tamp = 1;
+        clearTimeout(mouse.timer);
+        mouse.timer = setTimeout(() => (mouse.tamp = 0), 900);
+      },
+      { passive: true },
+    );
+  }
 
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
-
+  // Only schedule rAF while hero is visible in viewport & tab is active
+  let rafId = 0;
   let last = performance.now();
+  const minFrameDt = isTouchOrSmall ? 0.041 : 0.032; // ~24fps mobile, ~30fps desktop
+
   const loop = (now) => {
-    requestAnimationFrame(loop);
-    if (!visible || document.hidden) {
-      last = now;
-      return;
-    }
+    rafId = 0;
+    if (!visible || document.hidden) return;
+    rafId = requestAnimationFrame(loop);
     const dt = (now - last) / 1000;
-    if (dt < 0.032) return;
+    if (dt < minFrameDt) return;
     last = now;
     time += Math.min(dt, 0.06);
-    mouse.x += (mouse.tx - mouse.x) * 0.04;
-    mouse.amp += (mouse.tamp - mouse.amp) * 0.03;
+    if (!isTouchOrSmall) {
+      mouse.x += (mouse.tx - mouse.x) * 0.04;
+      mouse.amp += (mouse.tamp - mouse.amp) * 0.03;
+    }
     draw(time);
   };
-  requestAnimationFrame(loop);
+
+  const syncLoop = () => {
+    if (visible && !document.hidden) {
+      if (!rafId) {
+        last = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    syncLoop();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', syncLoop);
+  syncLoop();
 
   return { uniforms };
 }

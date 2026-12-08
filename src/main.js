@@ -265,16 +265,18 @@ let ribbons = null;
 let attachRibbonLift = null;
 const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 180));
 const mountRibbonsAfterLoad = () => {
-  scheduleIdle(async () => {
-    const canvas = $('.hero__ribbons');
-    if (!canvas) return;
-    const { initRibbons } = await import('./gl/ribbons.js');
-    ribbons = await initRibbons(canvas, { reduce });
-    if (ribbons) {
-      canvas.classList.add('is-ready');
-      attachRibbonLift?.(ribbons);
-    }
-  });
+  setTimeout(() => {
+    scheduleIdle(async () => {
+      const canvas = $('.hero__ribbons');
+      if (!canvas) return;
+      const { initRibbons } = await import('./gl/ribbons.js');
+      ribbons = await initRibbons(canvas, { reduce });
+      if (ribbons) {
+        canvas.classList.add('is-ready');
+        attachRibbonLift?.(ribbons);
+      }
+    });
+  }, 220);
 };
 if (document.readyState === 'complete') {
   mountRibbonsAfterLoad();

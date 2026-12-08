@@ -11,7 +11,6 @@ function mountNight(canvas, reduce) {
   }
 
   const isTouchOrSmall =
-    reduce ||
     window.innerWidth < 900 ||
     window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
@@ -88,24 +87,44 @@ function mountNight(canvas, reduce) {
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  if (isTouchOrSmall) return;
+  if (reduce) return;
 
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '120px' }).observe(canvas);
-
+  let rafId = 0;
   let last = performance.now();
+  const minFrameDt = isTouchOrSmall ? 0.045 : 0.033;
+
   const loop = (now) => {
-    requestAnimationFrame(loop);
-    if (!visible || document.hidden) {
-      last = now;
-      return;
-    }
+    rafId = 0;
+    if (!visible || document.hidden) return;
+    rafId = requestAnimationFrame(loop);
     const dt = (now - last) / 1000;
-    if (dt < 0.033) return;
+    if (dt < minFrameDt) return;
     last = now;
     time += Math.min(dt, 0.06);
     draw(time);
   };
-  requestAnimationFrame(loop);
+
+  const syncLoop = () => {
+    if (visible && !document.hidden) {
+      if (!rafId) {
+        last = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  new IntersectionObserver(
+    ([e]) => {
+      visible = e.isIntersecting;
+      syncLoop();
+    },
+    { rootMargin: '120px' },
+  ).observe(canvas);
+  document.addEventListener('visibilitychange', syncLoop);
+  syncLoop();
 }
 
 export function initNight(canvas, { reduce = false } = {}) {
