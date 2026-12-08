@@ -3,6 +3,9 @@ import './styles/case.css';
 import gsap from 'gsap';
 import { projects, person } from './data.js';
 import { esc, pad, caseHref, renderArchSvg, renderBatterySim, bindBatterySim } from './render.js';
+import { initResponsiveLayout } from './responsive.js';
+
+initResponsiveLayout();
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);

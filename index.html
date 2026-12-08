@@ -473,7 +473,7 @@
               <button class="btn btn--dusk" type="submit">Get in touch</button>
             </div>
             <label class="sr-only" for="message">Role or technical brief (optional)</label>
-            <input id="message" name="message" class="contact-note-input" type="text" placeholder="Role, engineering team, or technical brief (optional)" maxlength="600" />
+            <input id="message" name="message" class="contact-note-input" type="text" placeholder="Role, team, or brief (optional)" maxlength="600" />
           </form>
           <p class="form-note" role="status" aria-live="polite"></p>
           <p class="contact__alt">Direct email: <a href="#" data-bind-href="mailto" data-bind="email"></a></p>
@@ -535,14 +535,15 @@
     <dialog class="palette" aria-label="Command palette" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div class="palette__head">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input id="palette-search" name="palette-search" class="palette__input" type="search" placeholder="Search architecture case studies, resume, stack, or sky mode…" autocomplete="off" />
+        <input id="palette-search" name="palette-search" class="palette__input" type="search" placeholder="Search projects, stack…" autocomplete="off" />
         <button class="palette__close" type="button" aria-label="Close command palette">Esc</button>
       </div>
       <ul class="palette__list" role="listbox" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch></ul>
       <div class="palette__foot">
-        <span>↑↓ navigate</span>
-        <span>↵ select</span>
-        <span>⌘K toggle</span>
+        <span class="palette__foot-kbd">↑↓ navigate</span>
+        <span class="palette__foot-kbd">↵ select</span>
+        <span class="palette__foot-kbd">⌘K toggle</span>
+        <span class="palette__foot-touch">Tap an option or outside to close</span>
       </div>
     </dialog>
 

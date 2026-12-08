@@ -8,8 +8,10 @@ import { initRibbons } from './gl/ribbons.js';
 import { initNight } from './gl/night.js';
 import { createSound } from './audio.js';
 import { initPalette } from './palette.js';
+import { initResponsiveLayout } from './responsive.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+initResponsiveLayout(() => ScrollTrigger.refresh());
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -371,7 +373,9 @@ if (!reduce) {
 /* Process: full-height liquid-glass stacking curtains                */
 /* ------------------------------------------------------------------ */
 const mm = gsap.matchMedia();
-mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+mm.add(
+  '(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference), (min-width: 1051px) and (prefers-reduced-motion: no-preference)',
+  () => {
   const stage = $('.curtain-stage');
   const cards = $$('.curtain', stage);
   const copies = cards.map((c) => $('.curtain__copy', c));
