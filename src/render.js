@@ -7,6 +7,37 @@ const icons = {
   spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
 };
 
+const techIcons = {
+  react:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1" fill="#087EA4" stroke="none"/><g fill="none" stroke="#087EA4" stroke-width="1.35"><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></g></svg>',
+  nextjs:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M8.6 16.4V8.2l8.5 10.6M15.4 8.2v5.4" fill="none" stroke="var(--cloud)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  typescript:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#3178C6" stroke="none"/><path d="M6.5 11.2h5.2M9.1 11.2v6.6M17.6 12.1c-.5-.6-1.3-.9-2.2-.9-1.2 0-2 .6-2 1.6 0 1 .7 1.4 2 1.8 1.5.4 2.4.9 2.4 2.1 0 1.2-1 2-2.6 2-1.1 0-2-.4-2.6-1.1" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  flutter:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.8 2.5 4.2 12l3 3 12.6-12.5h-6z" fill="#47C5FB" stroke="none"/><path d="M13.8 11.4 8.7 16.5l3 3 8.1-8.1h-6z" fill="#00B5F8" stroke="none"/><path d="m8.7 16.5 3-3 3 3-3 3z" fill="#00569E" stroke="none"/><path d="m11.7 19.5 2.1 2h6l-5.1-5z" fill="#00569E" stroke="none"/></svg>',
+  kotlin:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h17L12 12l8.5 8.5h-17z" fill="#7F52FF" stroke="none"/><path d="M3.5 3.5h9L3.5 12.5z" fill="#C711E1" stroke="none"/><path d="M3.5 12.5 12.5 3.5h8L3.5 20.5z" fill="#E44857" stroke="none" opacity=".75"/></svg>',
+  reactnative:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="#0284C7" stroke="none"/><g fill="none" stroke="#0284C7" stroke-width="1.35"><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(150 12 12)"/></g></svg>',
+  nodejs:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 20.2 7.2v9.6L12 21.6 3.8 16.8V7.2z" fill="#539E43" stroke="none"/><path d="M9.4 14.9V9.1l5.2 5.8V9.1" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  postgresql:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7.6 4 4.5 6.4 4.5 10.6c0 3.2 1.8 5.2 4 6.1l.4 3.4 2.7-1.6c.4.1.9.1 1.4.1 3.7 0 6.5-2.6 6.5-6.9C19.5 6.8 16.6 4 12 4z" fill="none" stroke="#336791" stroke-width="1.75"/><circle cx="9.6" cy="9.7" r="1" fill="#336791" stroke="none"/><path d="M13.5 12.2c1.2.4 2 1.6 1.8 3.2-.2 1.4.6 2.6 2 2.4" fill="none" stroke="#336791" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  prisma:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2.8a1.1 1.1 0 0 0-1.9.1L4.6 15.8a1.1 1.1 0 0 0 .3 1.4l4.1 3.3a1.2 1.2 0 0 0 1.2.2l9-2.7a1.1 1.1 0 0 0 .7-1.5z" fill="none" stroke="#2D3748" stroke-width="1.7" stroke-linejoin="round"/><path d="M11.6 4.4 9.7 19.6" fill="none" stroke="#2D3748" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  supabase:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21.1c-.5.6-1.6.3-1.6-.5v-7.1h7.6c1 0 1.6 1.1 1 1.9l-7 5.7z" fill="#3ECF8E" stroke="none"/><path d="M10.6 2.9c.5-.6 1.6-.3 1.6.5v7.1H4.6c-1 0-1.6-1.1-1-1.9l7-5.7z" fill="#249361" stroke="none"/></svg>',
+  rust:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.4" fill="none" stroke="#C65122" stroke-width="1.7" stroke-dasharray="2.4 1.5"/><path d="M9.2 15.5v-7h3.8a2.1 2.1 0 0 1 0 4.2H9.2m3.4 0 2.4 2.8" fill="none" stroke="#C65122" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  threejs:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 5.2 20 9.6 8.4 20.2z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="M12.1 7.4 6.3 12.7l7.9 2.2z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>',
+  gsap:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="#0AE448" stroke="none"/><path d="M15.2 9.4A4.3 4.3 0 1 0 16 13.5h-3.6" fill="none" stroke="#0B1910" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cloudflare:
+    '<svg class="tech-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.2 17.6H6.6a3.4 3.4 0 0 1-.4-6.8A5.2 5.2 0 0 1 16 9.5a3.7 3.7 0 0 1 1.2 8.1z" fill="#F38020" stroke="none"/><path d="M17.6 17.6h2.2a2.1 2.1 0 0 0 .2-4.2 3 3 0 0 0-2.8-1.4" fill="none" stroke="#FAAD3F" stroke-width="1.7" stroke-linecap="round"/></svg>',
+};
+
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const pad = (n) => String(n).padStart(2, '0');
 export const caseHref = (id) => `./case.html?project=${encodeURIComponent(id)}`;
@@ -126,7 +157,13 @@ const renderers = {
       )
       .join(''),
 
-  stack: () => stack.map((s) => `<li>${esc(s)}</li>`).join(''),
+  stack: () =>
+    stack
+      .map(
+        (s) =>
+          `<li class="stack__pill">${techIcons[s.id] || ''}<span>${esc(s.name)}</span></li>`,
+      )
+      .join(''),
 
   process: () =>
     process

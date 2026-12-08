@@ -523,6 +523,7 @@ initPalette({
   getSkyOverride: () => skyOverride,
   sound,
   showToast,
+  lenis,
 });
 
 /* ------------------------------------------------------------------ */

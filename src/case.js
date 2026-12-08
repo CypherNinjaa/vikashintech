@@ -14,8 +14,48 @@ const p = projects[idx];
 const prev = projects[(idx - 1 + projects.length) % projects.length];
 const next = projects[(idx + 1) % projects.length];
 
-document.title = `${p.title} — Engineering Case Study · Vikashintech`;
-document.querySelector('meta[name="description"]')?.setAttribute('content', `${p.title}: ${p.kind}. ${p.summary}`);
+const canonicalUrl = `https://vikashin.tech/case.html?project=${encodeURIComponent(p.id)}`;
+const pageTitle = `${p.title} — Architecture Case Study · Bikash Kumar (Vikashintech)`;
+const pageDesc = `${p.title}: ${p.kind}. ${p.summary}`;
+
+document.title = pageTitle;
+document.querySelector('meta[name="description"]')?.setAttribute('content', pageDesc);
+document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
+document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDesc);
+document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
+document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', pageDesc);
+
+// Inject per-project TechArticle + BreadcrumbList structured data for search indexing
+const ld = document.createElement('script');
+ld.type = 'application/ld+json';
+ld.textContent = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      headline: `${p.title} — ${p.kind}`,
+      description: p.summary,
+      url: canonicalUrl,
+      image: `https://vikashin.tech/${p.image.replace(/^\.\//, '')}`,
+      datePublished: `${p.year}-01-01`,
+      dateModified: '2026-12-08',
+      author: { '@type': 'Person', name: 'Bikash Kumar', alternateName: 'Vikashintech', url: 'https://vikashin.tech/' },
+      keywords: p.stack.join(', '),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Vikashintech', item: 'https://vikashin.tech/' },
+        { '@type': 'ListItem', position: 2, name: 'Production Engineering', item: 'https://vikashin.tech/#work' },
+        { '@type': 'ListItem', position: 3, name: p.title, item: canonicalUrl },
+      ],
+    },
+  ],
+});
+document.head.appendChild(ld);
+
 document.documentElement.style.setProperty('--tint', p.tint);
 document.documentElement.style.setProperty('--art-bg', p.artBg || '#14171a');
 document.documentElement.style.setProperty('--sky-top', '#6FB2E8');

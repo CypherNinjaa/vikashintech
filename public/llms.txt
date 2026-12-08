@@ -1,0 +1,29 @@
+# Bikash Kumar (Vikashintech)
+
+> Full-Stack, Android & Systems Software Engineer based in Patna, Bihar, India. Open to Software Engineer / Full-Stack roles & product engineering teams.
+
+## Links
+- Portfolio: https://vikashin.tech/
+- Resume (PDF): https://vikashin.tech/Bikash-Kumar-Resume.pdf
+- GitHub: https://github.com/cypherninjaa
+- LinkedIn: https://www.linkedin.com/in/vikashintech/
+- X: https://x.com/vikasintech
+- Hashnode: https://hashnode.com/@vikashintech
+- Email: vikashkelly@gmail.com
+
+## Core Engineering Stack
+React.js, Next.js 16, TypeScript, Flutter, Dart, Kotlin / JNI, React Native, Node.js, Express.js, PostgreSQL, Prisma ORM, Supabase (RLS), Upstash Redis, SQLite, Rust (Win32 / BLE GATT), Three.js, GSAP, Cloudflare Workers.
+
+## Flagship Architecture Case Studies
+- [Ambry](https://vikashin.tech/case.html?project=ambry): Open-source zero-server encrypted Android photo vault (Flutter, Kotlin/JNI, Rust, Argon2id, AES-256-GCM, TDLib).
+- [Study Schedule](https://vikashin.tech/case.html?project=study): Local-first offline PWA academic workspace with Three.js 3D PDF/EPUB flipbook and Dexie IndexedDB storage.
+- [MYS Connect](https://vikashin.tech/case.html?project=mys-connect): Production Google Play Android community app & Next.js RBAC portal serving 500+ verified members across 12 chapters.
+- [Essencea](https://vikashin.tech/case.html?project=essencea): Edge-deployed Next.js 16 platform on Cloudflare Workers with LocalBusiness Schema.org SEO.
+- [BatteryPulse](https://vikashin.tech/case.html?project=batterypulse): Pure-Rust native Windows 11 taskbar telemetry monitor (~296 KB binary, ~0.35 MB idle RAM, zero Electron).
+
+## Experience
+- Independent Full-Stack & Mobile Software Engineer — Vikashintech (Jun 2026 – Present)
+- Software Development Intern — AIIMS Patna, Dept. of Emergency Medicine (Feb – May 2026): 46-route RBAC Next.js/PostgreSQL/Prisma PG Residency Digital Logbook with 0 build errors.
+- Freelance Full-Stack Web Developer (Sep 2025 – Jan 2026)
+- MERN Stack Summer Training & Intern — C-DAC Patna (2025)
+- BCA (CGPA 7.65), Tech Head at Technocrats Club — Amity University Patna (2024 – 2027)

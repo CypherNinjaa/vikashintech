@@ -3,42 +3,88 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Vikashintech — Bikash Kumar · Full-stack mobile, web & systems developer</title>
-    <meta name="description" content="Bikash Kumar (Vikashintech) — Independent full-stack mobile, web, and systems developer building Ambry, Study Schedule, MYS Connect, Essencea, and BatteryPulse." />
+    <title>Bikash Kumar (Vikashintech) — Full-Stack, Android &amp; Systems Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Bikash Kumar (Vikashintech), a Full-Stack, Android &amp; Systems Software Engineer shipping React, Next.js, TypeScript, Flutter, Kotlin, PostgreSQL, Cloudflare Workers, and Rust systems. Open to Software Engineer roles."
+    />
+    <meta
+      name="keywords"
+      content="Bikash Kumar, Vikashintech, Vikash Kumar developer, Full Stack Software Engineer, Next.js Developer, React Developer, Flutter Android Developer, Rust Systems Developer, TypeScript, PostgreSQL, Cloudflare Workers, Software Engineer Portfolio India"
+    />
+    <meta name="author" content="Bikash Kumar (Vikashintech)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://vikashin.tech/" />
-    <meta property="og:type" content="website" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://vikashin.tech/" />
     <meta property="og:site_name" content="Vikashintech" />
-    <meta property="og:title" content="Vikashintech — Full-stack mobile, web & systems developer" />
-    <meta property="og:description" content="Bikash Kumar builds private, fast Android, web, and Rust products—including Ambry, Study Schedule, MYS Connect, Essencea, and BatteryPulse." />
+    <meta property="og:title" content="Bikash Kumar (Vikashintech) — Full-Stack, Android &amp; Systems Engineer" />
+    <meta
+      property="og:description"
+      content="Full-Stack, Android &amp; Systems Engineer building zero-server encrypted Android apps (Ambry), offline-first PWAs (Study Schedule), Google Play platforms (MYS Connect), edge Next.js apps, and pure-Rust utilities."
+    />
     <meta property="og:image" content="https://vikashin.tech/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bikash Kumar (Vikashintech) — Full-Stack, Android and Systems Engineer portfolio" />
+    <meta property="profile:first_name" content="Bikash" />
+    <meta property="profile:last_name" content="Kumar" />
+    <meta property="profile:username" content="vikashintech" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@vikasintech" />
     <meta name="twitter:creator" content="@vikasintech" />
-    <meta name="twitter:title" content="Vikashintech — Full-stack mobile, web & systems developer" />
-    <meta name="twitter:description" content="Bikash Kumar builds Ambry, Study Schedule, MYS Connect, Essencea, and BatteryPulse." />
+    <meta name="twitter:title" content="Bikash Kumar (Vikashintech) — Full-Stack, Android &amp; Systems Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack, Android &amp; Systems Engineer shipping Ambry, Study Schedule, MYS Connect, Essencea, and BatteryPulse. Open to SWE roles."
+    />
     <meta name="twitter:image" content="https://vikashin.tech/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Bikash Kumar (Vikashintech) software engineering portfolio" />
+
     <meta name="theme-color" content="#9CC7EA" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318233A'/><path d='M9 11l-4 5 4 5M23 11l4 5-4 5M13 22l6-12' stroke='%23FFD27A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318233A'/><path d='M9 11l-4 5 4 5M23 11l4 5-4 5M13 22l6-12' stroke='%23FFD27A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="preload" as="image" href="./images/hero-dawn.webp" type="image/webp" />
 
-    <!-- Structured Data (Person + WebSite) -->
+    <!-- Structured Data: ProfilePage + Person + WebSite + Flagship Software Projects -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ProfilePage",
+            "@id": "https://vikashin.tech/#profilepage",
+            "url": "https://vikashin.tech/",
+            "name": "Bikash Kumar (Vikashintech) — Full-Stack, Android & Systems Engineer",
+            "dateCreated": "2026-06-01",
+            "dateModified": "2026-12-08",
+            "mainEntity": { "@id": "https://vikashin.tech/#person" }
+          },
+          {
             "@type": "Person",
             "@id": "https://vikashin.tech/#person",
             "name": "Bikash Kumar",
-            "alternateName": ["Vikashintech", "Vikash Kumar"],
+            "alternateName": ["Vikashintech", "Vikash Kumar", "CypherNinjaa"],
             "url": "https://vikashin.tech/",
             "image": "https://vikashin.tech/images/vikash-portrait.webp",
-            "jobTitle": "Independent Full-Stack Mobile, Web & Systems Developer",
+            "jobTitle": "Full-Stack, Android & Systems Software Engineer",
+            "description": "Full-Stack Mobile, Web & Systems Engineer specializing in React, Next.js, TypeScript, Flutter, Kotlin, Node.js, PostgreSQL, Prisma, Cloudflare Workers, and Rust.",
             "email": "mailto:vikashkelly@gmail.com",
             "address": {
               "@type": "PostalAddress",
@@ -50,6 +96,11 @@
               "@type": "CollegeOrUniversity",
               "name": "Amity University Patna"
             },
+            "hasOccupation": {
+              "@type": "Occupation",
+              "name": "Full-Stack Software Engineer",
+              "skills": "React, Next.js, TypeScript, Flutter, Kotlin, React Native, Node.js, PostgreSQL, Prisma, Supabase, Rust, Cloudflare Workers"
+            },
             "sameAs": [
               "https://github.com/cypherninjaa",
               "https://www.linkedin.com/in/vikashintech/",
@@ -57,14 +108,109 @@
               "https://www.instagram.com/vikashintech/",
               "https://hashnode.com/@vikashintech"
             ],
-            "knowsAbout": ["React", "Next.js", "TypeScript", "Flutter", "Android", "Kotlin", "Node.js", "PostgreSQL", "Rust", "Three.js", "Cloudflare Workers"]
+            "knowsAbout": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "Flutter",
+              "Android Development",
+              "Kotlin",
+              "React Native",
+              "Node.js",
+              "PostgreSQL",
+              "Prisma ORM",
+              "Supabase RLS",
+              "Rust",
+              "Three.js",
+              "Cloudflare Workers",
+              "AES-256-GCM Cryptography",
+              "System Architecture"
+            ]
           },
           {
             "@type": "WebSite",
             "@id": "https://vikashin.tech/#website",
             "url": "https://vikashin.tech/",
             "name": "Vikashintech",
+            "description": "Engineering portfolio and architecture case studies of Bikash Kumar (Vikashintech).",
             "publisher": { "@id": "https://vikashin.tech/#person" }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://vikashin.tech/#projects",
+            "name": "Flagship Software Engineering Projects",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Ambry",
+                  "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "Android 8.0+",
+                  "url": "https://vikashin.tech/case.html?project=ambry",
+                  "sameAs": "https://ambry.vikashin.tech/",
+                  "author": { "@id": "https://vikashin.tech/#person" },
+                  "description": "Open-source zero-server encrypted Android photo and video backup client using Argon2id, AES-256-GCM, Flutter, Kotlin/JNI, and TDLib."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "Study Schedule",
+                  "applicationCategory": "ProductivityApplication",
+                  "operatingSystem": "Web, PWA",
+                  "url": "https://vikashin.tech/case.html?project=study",
+                  "sameAs": "https://study.vikashin.tech/",
+                  "author": { "@id": "https://vikashin.tech/#person" },
+                  "description": "Local-first offline PWA academic workspace built with React 19, TypeScript, Dexie IndexedDB, and a Three.js 3D PDF/EPUB flipbook."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "MYS Connect",
+                  "applicationCategory": "SocialNetworkingApplication",
+                  "operatingSystem": "Android, Web",
+                  "url": "https://vikashin.tech/case.html?project=mys-connect",
+                  "sameAs": "https://admin.mysranchi.in/",
+                  "author": { "@id": "https://vikashin.tech/#person" },
+                  "description": "Published Google Play Android community app and Next.js RBAC web portal for Maheshwari Yuva Sangathan, Ranchi serving 500+ verified members."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "Essencea",
+                  "applicationCategory": "BusinessApplication",
+                  "operatingSystem": "Web",
+                  "url": "https://vikashin.tech/case.html?project=essencea",
+                  "sameAs": "https://essencea.in/",
+                  "author": { "@id": "https://vikashin.tech/#person" },
+                  "description": "Edge-deployed Next.js 16 and Cloudflare Workers brand and booking web platform with LocalBusiness Schema.org SEO."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "BatteryPulse",
+                  "applicationCategory": "SystemApplication",
+                  "operatingSystem": "Windows 11",
+                  "url": "https://vikashin.tech/case.html?project=batterypulse",
+                  "sameAs": "https://github.com/CypherNinjaa/BatteryPulse",
+                  "author": { "@id": "https://vikashin.tech/#person" },
+                  "description": "Pure-Rust native Windows 11 taskbar battery monitor (~296 KB binary, ~0.35 MB idle RAM) using Win32 GDI, DWM, and BLE GATT."
+                }
+              }
+            ]
           }
         ]
       }
@@ -98,14 +244,15 @@
         <a href="#process">Process</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume</a>
       </nav>
       <div class="nav__tools">
+        <a class="nav__resume nav__resume--mobile" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume</a>
         <button class="nav__search" type="button" data-open-palette aria-label="Search site or open command palette (Ctrl+K)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></svg>
           <span>Search…</span>
           <kbd>⌘K</kbd>
         </button>
-        <a class="nav__resume" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume</a>
         <a class="btn btn--light nav__cta" href="#contact">Let’s talk</a>
       </div>
     </header>
@@ -138,28 +285,35 @@
       <!-- 01 DAWN ─────────────────────────────────────────── -->
       <section class="hero" data-chapter="dawn" data-sky="#9CC7EA,#F8D7BE" aria-labelledby="hero-title">
         <div class="hero__art">
-          <img src="./images/hero-dawn.webp" width="2400" height="1340" alt="A developer on a folding chair works on a laptop on a grassy hill as the sun rises over misty valleys." fetchpriority="high" />
+          <img
+            src="./images/hero-dawn.webp"
+            width="2400"
+            height="1340"
+            alt="Full-stack software engineer working on a laptop overlooking misty valleys at sunrise."
+            fetchpriority="high"
+          />
         </div>
         <canvas class="hero__ribbons" aria-hidden="true"></canvas>
         <div class="hero__scrim" aria-hidden="true"></div>
 
         <div class="hero__inner shell">
           <h1 class="hero__title" id="hero-title">
-            <span class="line"><span class="line__in">Calm software</span></span>
-            <span class="line line--iris"><span class="line__in">for busy days.</span></span>
+            <span class="line"><span class="line__in">Software built</span></span>
+            <span class="line line--iris"><span class="line__in">to ship &amp; scale.</span></span>
           </h1>
           <p class="hero__lede">
-            <span data-greeting></span>I’m Bikash Kumar (Vikashintech)—an independent full-stack mobile, web, and
-            systems developer crafting private Android apps, fast Next.js products, and lightweight Rust tools.
+            <span data-greeting></span>I’m Bikash Kumar (Vikashintech)—a Full-Stack, Android &amp; Systems Engineer
+            architecting encrypted mobile apps, edge-deployed Next.js platforms, and native Rust utilities. Open to
+            Software Engineer roles &amp; product teams.
           </p>
           <div class="hero__actions">
             <a class="btn btn--light" href="#work" data-cursor="Go">
-              See selected work
+              Explore engineering work
               <span class="btn__icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
             </a>
             <a class="link-play" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">
               <span class="link-play__ring"><svg viewBox="0 0 24 24"><path d="M12 4v12m-5-4 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" /></svg></span>
-              Resume PDF
+              Download Resume
             </a>
           </div>
         </div>
@@ -167,8 +321,8 @@
         <a class="glass-card hero__now" href="./case.html?project=ambry" data-cursor="Case">
           <span class="glass-card__icon"><svg viewBox="0 0 24 24"><path d="M3 14c3 0 3-4 6-4s3 4 6 4 3-4 6-4" /><path d="M3 19c3 0 3-4 6-4s3 4 6 4 3-4 6-4" opacity=".5" /></svg></span>
           <span class="glass-card__text">
-            <strong>Now shipping</strong>
-            <span>Ambry v1.0 — Encrypted Android vault</span>
+            <strong>Production Release</strong>
+            <span>Ambry v1.0 — Zero-server Android vault</span>
           </span>
           <span class="glass-card__go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
         </a>
@@ -192,8 +346,8 @@
         </div>
 
         <header class="work__intro shell">
-          <p class="pill pill--soft">Selected work</p>
-          <h2 class="display" id="work-title" data-split>Products built to stay private and fast.</h2>
+          <p class="pill pill--soft">Production Engineering</p>
+          <h2 class="display" id="work-title" data-split>Systems engineered for real-world load.</h2>
         </header>
 
         <div class="work__grid shell">
@@ -203,14 +357,14 @@
               <h3 class="caption__title"></h3>
               <p class="caption__kind"></p>
               <dl class="caption__meta">
-                <div><dt>Platform</dt><dd data-k="platform"></dd></div>
+                <div><dt>Runtime</dt><dd data-k="platform"></dd></div>
                 <div><dt>Year</dt><dd data-k="year"></dd></div>
-                <div><dt>Built with</dt><dd data-k="stack"></dd></div>
-                <div><dt>Highlights</dt><dd data-k="result"></dd></div>
+                <div><dt>Architecture</dt><dd data-k="stack"></dd></div>
+                <div><dt>Key Metrics</dt><dd data-k="result"></dd></div>
               </dl>
               <div class="caption__actions">
-                <a class="btn btn--ink caption__open" href="./case.html?project=ambry">Engineering case study</a>
-                <a class="btn btn--outline caption__visit" href="#" target="_blank" rel="noopener">Visit live</a>
+                <a class="btn btn--ink caption__open" href="./case.html?project=ambry">Architecture case study</a>
+                <a class="btn btn--outline caption__visit" href="#" target="_blank" rel="noopener">Live site</a>
               </div>
             </div>
           </aside>
@@ -222,11 +376,11 @@
         <div class="day-arc" aria-hidden="true"></div>
         <img class="cloud cloud--float" src="./images/cloud-c.webp" width="900" height="900" alt="" aria-hidden="true" data-speed="1.3" decoding="async" />
         <div class="shell numbers__inner">
-          <p class="pill pill--soft">Production impact</p>
-          <h2 class="display display--md" id="numbers-title" data-split>Built in the open, shipped to real users.</h2>
+          <p class="pill pill--soft">Engineering Impact</p>
+          <h2 class="display display--md" id="numbers-title" data-split>Shipped to production, measured by scale.</h2>
           <ul class="tickets" data-render="numbers"></ul>
           <div class="stack">
-            <p class="stack__label">Tools I reach for</p>
+            <p class="stack__label">Core Engineering Stack</p>
             <ul class="stack__row" data-render="stack"></ul>
           </div>
         </div>
@@ -243,8 +397,8 @@
           </div>
           <img class="cloud process__cloud-b" src="./images/cloud-c.webp" width="900" height="900" alt="" aria-hidden="true" decoding="async" />
           <header class="process__head shell">
-            <p class="pill pill--soft">How a project runs</p>
-            <h2 class="display display--md" id="process-title">Four steps, no surprises.</h2>
+            <p class="pill pill--soft">Engineering Workflow</p>
+            <h2 class="display display--md" id="process-title">How I architect and ship systems.</h2>
           </header>
           <div class="curtain-stage">
             <ol class="curtain-deck" data-render="process"></ol>
@@ -256,26 +410,36 @@
       <section class="about" id="about" data-chapter="dusk" data-sky="#E7895F,#F6C27F" aria-labelledby="about-title">
         <div class="shell about__grid">
           <figure class="about__art">
-            <div class="arch arch--tall"><img src="./images/vikash-portrait.webp" width="900" height="1200" alt="Bikash Kumar (Vikashintech), independent full-stack mobile, web, and systems developer." loading="lazy" decoding="async" /></div>
+            <div class="arch arch--tall">
+              <img
+                src="./images/vikash-portrait.webp"
+                width="900"
+                height="1200"
+                alt="Bikash Kumar (Vikashintech), Full-Stack, Android, and Systems Software Engineer."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <div class="orb orb--lg" aria-hidden="true" data-speed="1.2"></div>
             <div class="orb orb--sm" aria-hidden="true" data-speed="1.8"></div>
           </figure>
           <div class="about__copy">
-            <p class="pill pill--glass-dark">About & journey</p>
-            <h2 class="display display--md" id="about-title" data-split>Independent craft across mobile, web & systems.</h2>
+            <p class="pill pill--glass-dark">About &amp; Experience</p>
+            <h2 class="display display--md" id="about-title" data-split>Full-stack ownership from schema to UI.</h2>
             <p>
-              I’m Bikash Kumar—building independently as Vikashintech. I partner with founders, local businesses, and
-              communities to design and ship complete digital products from architecture and databases to fluid mobile
-              and web interfaces.
+              I’m Bikash Kumar (Vikashintech)—a Full-Stack, Mobile, and Systems Software Engineer with hands-on
+              experience shipping production Next.js platforms, Google Play Android apps, and low-level Rust tools from
+              initial architecture through cloud deployment.
             </p>
             <p>
-              From a zero-server encrypted Android vault and Google Play community apps to edge-deployed Next.js brands
-              and sub-megabyte Rust desktop utilities, I obsess over software that feels effortless and respects the
-              people who open it every day.
+              Whether designing normalized PostgreSQL schemas with strict RBAC, bridging Kotlin/JNI to native C++
+              libraries, or tuning edge-cached web frontends for 4G performance, I take full end-to-end ownership of
+              reliability and craft. Currently open to Software Engineer / Full-Stack opportunities with ambitious
+              engineering teams.
             </p>
             <div class="about__cta">
-              <a class="btn btn--ink" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Download Resume PDF</a>
-              <button class="btn btn--outline" type="button" data-open-palette>Search / ⌘K</button>
+              <a class="btn btn--ink" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Download Resume (PDF)</a>
+              <button class="btn btn--outline" type="button" data-open-palette>Quick Search · ⌘K</button>
             </div>
             <ol class="timeline" data-render="experience"></ol>
           </div>
@@ -285,7 +449,7 @@
       <!-- 04 NIGHT ────────────────────────────────────────── -->
       <section class="words" id="builds" data-chapter="night" data-sky="#1B2457,#7A5C8E" aria-labelledby="words-title">
         <div class="shell">
-          <h2 class="display display--md words__title" id="words-title" data-split>More production & open-source builds.</h2>
+          <h2 class="display display--md words__title" id="words-title" data-split>Additional production &amp; open-source systems.</h2>
           <ul class="words__list" data-render="builds"></ul>
         </div>
       </section>
@@ -296,22 +460,41 @@
         </div>
         <canvas class="contact__sky" aria-hidden="true"></canvas>
         <div class="contact__inner shell">
-          <h2 class="contact__title" id="contact-title" data-split>Tell me what you’re building.</h2>
-          <p class="contact__lede">Drop your email and a short note—delivered directly to my inbox via Cloudflare Email Routing. I reply within 24–48 hours.</p>
+          <h2 class="contact__title" id="contact-title" data-split>Hiring or building something ambitious?</h2>
+          <p class="contact__lede">
+            Recruiting for a Software Engineer / Full-Stack role—or scoping a production build? Drop your work email and
+            a brief note; delivered directly via Cloudflare Email Routing with a 24-hour response.
+          </p>
           <form class="contact-form" novalidate>
             <input type="text" name="company" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="mailpill">
-              <label class="sr-only" for="email">Your email</label>
-              <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required />
-              <button class="btn btn--dusk" type="submit">Send hello</button>
+              <label class="sr-only" for="email">Work email</label>
+              <input id="email" name="email" type="email" placeholder="Work email (recruiter@company.com)" autocomplete="email" required />
+              <button class="btn btn--dusk" type="submit">Get in touch</button>
             </div>
-            <label class="sr-only" for="message">Project note (optional)</label>
-            <input id="message" name="message" class="contact-note-input" type="text" placeholder="Optional: what are we building together?" maxlength="600" />
+            <label class="sr-only" for="message">Role or technical brief (optional)</label>
+            <input id="message" name="message" class="contact-note-input" type="text" placeholder="Role, engineering team, or technical brief (optional)" maxlength="600" />
           </form>
           <p class="form-note" role="status" aria-live="polite"></p>
-          <p class="contact__alt">Or write directly to <a href="#" data-bind-href="mailto" data-bind="email"></a></p>
+          <p class="contact__alt">Direct email: <a href="#" data-bind-href="mailto" data-bind="email"></a></p>
         </div>
       </section>
+
+      <!-- Static semantic fallback for instant first-wave search engine indexing -->
+      <noscript>
+        <section class="shell" aria-label="Portfolio summary">
+          <h2>Bikash Kumar (Vikashintech) — Full-Stack, Android &amp; Systems Engineer</h2>
+          <p>Full-Stack Software Engineer building React, Next.js, TypeScript, Flutter, Kotlin, Node.js, PostgreSQL, Prisma, Supabase, Cloudflare Workers, and Rust systems. Open to Software Engineer roles.</p>
+          <ul>
+            <li><a href="./case.html?project=ambry">Ambry — Zero-server encrypted Android photo vault (Flutter, Kotlin/JNI, Rust, AES-256-GCM, TDLib)</a></li>
+            <li><a href="./case.html?project=study">Study Schedule — Local-first offline PWA &amp; Three.js 3D textbook reader (React 19, TypeScript, Dexie)</a></li>
+            <li><a href="./case.html?project=mys-connect">MYS Connect — Google Play Android app &amp; Next.js RBAC portal for 500+ members</a></li>
+            <li><a href="./case.html?project=essencea">Essencea — Edge-deployed Next.js 16 platform on Cloudflare Workers</a></li>
+            <li><a href="./case.html?project=batterypulse">BatteryPulse — Pure-Rust Windows 11 native taskbar monitor (~296 KB, ~0.35 MB RAM)</a></li>
+          </ul>
+          <p>Contact: <a href="mailto:vikashkelly@gmail.com">vikashkelly@gmail.com</a> · <a href="./Bikash-Kumar-Resume.pdf">Download Resume (PDF)</a></p>
+        </section>
+      </noscript>
     </main>
 
     <footer class="footer" data-chapter="night" data-sky="#060D26,#16224F">
@@ -321,7 +504,7 @@
       <div class="footer__inner shell">
         <a class="footer__top" href="#top" data-cursor="Up">
           <span class="footer__sun" aria-hidden="true"></span>
-          Back to first light
+          Back to top
         </a>
         <div class="footer__right">
           <div class="footer__status">
@@ -331,7 +514,7 @@
               <span class="badge-sep" aria-hidden="true">·</span>
               <span data-bind="availability"></span>
             </span>
-            <button class="footer__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle subtle sound and haptics" title="Sound & haptics">
+            <button class="footer__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle subtle sound and haptics" title="Sound &amp; haptics">
               <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="m22 9-6 6m0-6 6 6" /></svg>
               <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
               <span class="footer__sound-label">Sound off</span>
@@ -343,19 +526,19 @@
           <span>© 2026 Bikash Kumar · Vikashintech</span>
           <span data-bind="location"></span>
           <a href="#" data-bind-href="mailto" data-bind="email"></a>
-          <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume PDF</a>
+          <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener" data-bind-href="resume">Resume (PDF)</a>
         </p>
       </div>
     </footer>
 
-    <!-- ⌘K Command Palette Dialog -->
-    <dialog class="palette" aria-label="Command palette">
+    <!-- ⌘K Command Palette Dialog (data-lenis-prevent isolates scroll from Lenis smooth scroll) -->
+    <dialog class="palette" aria-label="Command palette" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div class="palette__head">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input id="palette-search" name="palette-search" class="palette__input" type="search" placeholder="Search projects, switch sky mood, copy email…" autocomplete="off" />
+        <input id="palette-search" name="palette-search" class="palette__input" type="search" placeholder="Search architecture case studies, resume, stack, or sky mode…" autocomplete="off" />
         <button class="palette__close" type="button" aria-label="Close command palette">Esc</button>
       </div>
-      <ul class="palette__list" role="listbox"></ul>
+      <ul class="palette__list" role="listbox" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch></ul>
       <div class="palette__foot">
         <span>↑↓ navigate</span>
         <span>↵ select</span>

@@ -4,7 +4,7 @@ import { person, projects } from './data.js';
  * ⌘K Command Palette — keyboard-driven navigation, case study launcher,
  * copy-email, resume download, sound toggle, and manual sky time switcher.
  */
-export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride, sound, showToast }) {
+export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride, sound, showToast, lenis }) {
   const dialog = document.querySelector('.palette');
   if (!dialog) return { open: () => {} };
 
@@ -81,11 +81,11 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
       })),
       // Sections
       ...[
-        { id: '#work', label: 'Selected work', hint: 'Day' },
-        { id: '#process', label: 'How I work', hint: 'Dusk' },
-        { id: '#about', label: 'About & experience', hint: 'Dusk' },
-        { id: '#builds', label: 'More shipped builds', hint: 'Night' },
-        { id: '#contact', label: 'Contact & message form', hint: 'Night' },
+        { id: '#work', label: 'Production Engineering', hint: 'Selected Work' },
+        { id: '#process', label: 'Engineering Workflow', hint: 'How I Architect' },
+        { id: '#about', label: 'About & Experience', hint: 'Timeline & Resume' },
+        { id: '#builds', label: 'Additional Systems', hint: 'Open Source' },
+        { id: '#contact', label: 'Hire / Contact', hint: 'Direct Email' },
       ].map((s) => ({
         group: 'Jump to Section',
         title: s.label,
@@ -134,7 +134,10 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
     input.value = '';
     active = 0;
     render('');
+    lenis?.stop();
+    document.documentElement.style.overflow = 'hidden';
     dialog.showModal();
+    list.scrollTop = 0;
     input.focus();
     sound.play('open');
   };
@@ -143,6 +146,16 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
     if (!dialog.open) return;
     dialog.close();
   };
+
+  dialog.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    lenis?.start();
+  });
+
+  // Prevent wheel / touch scrolling inside the dialog from leaking to Lenis or background page
+  const stopLeak = (e) => e.stopPropagation();
+  dialog.addEventListener('wheel', stopLeak, { passive: true });
+  dialog.addEventListener('touchmove', stopLeak, { passive: true });
 
   const pick = (idx) => {
     const item = visibleItems[idx];
