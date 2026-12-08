@@ -2481,24 +2481,34 @@ html.is-phone-desktop-mode {
   .footer__inner {
     padding-bottom: 5.5rem;
   }
+  .hero {
+    padding-top: calc(var(--nav-h) + 0.5rem);
+  }
+  .hero__art {
+    background: #98c0c7;
+  }
   .hero__art img,
   .hero__art video {
-    object-position: 84% 72%;
+    top: 8%;
+    height: 92%;
+    object-position: 82% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%);
   }
   .hero__scrim {
-    background: linear-gradient(180deg, rgba(206, 229, 244, 0.55) 0%, rgba(226, 240, 249, 0.62) 42%, transparent 68%);
+    background: linear-gradient(180deg, rgba(206, 229, 244, 0.45) 0%, rgba(226, 240, 249, 0.5) 36%, transparent 62%);
   }
   .hero__inner {
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    padding-top: 0.1rem;
+    padding-top: 0;
     padding-bottom: 5.5rem;
   }
   .hero__lede {
-    max-width: 32ch;
-    margin-top: 0.75rem;
-    font-size: 0.96rem;
+    max-width: 31ch;
+    margin-top: 0.55rem;
+    font-size: 0.94rem;
   }
   .hero__lede-full {
     display: none;
