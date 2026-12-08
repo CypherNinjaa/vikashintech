@@ -133,14 +133,14 @@ const renderers = {
       .map(
         (p, i) => `<li class="work__item" data-index="${i}" style="--tint:${p.tint}">
           <a class="arch-btn" href="${caseHref(p.id)}" data-cursor="Case" aria-label="Open engineering case study: ${esc(p.title)}">
-            <span class="arch" style="aspect-ratio:${p.width}/${p.height}"><img src="${p.image}" width="${p.width}" height="${p.height}" alt="${esc(p.title)} — ${esc(p.kind)}" loading="lazy" decoding="async" /></span>
+            <span class="arch" style="aspect-ratio:${p.width}/${p.height}"><img src="${p.image}"${p.imageSm ? ` srcset="${p.imageSm} ${p.widthSm}w, ${p.image} ${p.width}w" sizes="(max-width: 900px) 92vw, 520px"` : ''} width="${p.width}" height="${p.height}" alt="${esc(p.title)} — ${esc(p.kind)}" loading="lazy" decoding="async" /></span>
           </a>
           <div class="work__mobile-cap">
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.kind)}</p>
             <div class="work__mobile-actions">
-              <a class="work__mobile-btn" href="${caseHref(p.id)}">Case study</a>
-              <a class="work__mobile-link" href="${p.url}" target="_blank" rel="noopener">${esc(p.cta || 'Visit live')}</a>
+              <a class="work__mobile-btn" href="${caseHref(p.id)}" aria-label="Read ${esc(p.title)} case study">Case study</a>
+              <a class="work__mobile-link" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(p.cta || 'Visit live')}: ${esc(p.title)}">${esc(p.cta || 'Visit live')}</a>
             </div>
           </div>
         </li>`,
@@ -204,7 +204,7 @@ const renderers = {
             <h3 class="quote__name">${esc(b.name)}</h3>
             <p class="quote__text">${esc(b.text)}</p>
           </div>
-          <a class="quote__link" href="${b.href}" target="_blank" rel="noopener" data-cursor="Open">
+          <a class="quote__link" href="${b.href}" target="_blank" rel="noopener" data-cursor="Open" aria-label="${esc(b.cta || 'View on GitHub')}: ${esc(b.name)}">
             ${esc(b.cta || 'View on GitHub')}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
           </a>

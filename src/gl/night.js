@@ -1,149 +1,111 @@
 /**
- * Night sky: twinkling stars + drifting fireflies.
- * Defers Three.js dynamic import until the visitor scrolls near the night section.
+ * Night sky: twinkling stars + warm drifting fireflies on native Canvas 2D.
+ * Lazy-mounts only when the visitor scrolls near the Night section, with zero
+ * Three.js bundle overhead.
  */
-const starVert = /* glsl */ `
-  attribute float aSize;
-  attribute float aPhase;
-  attribute float aSpeed;
-  uniform float uTime;
-  uniform float uDpr;
-  varying float vTw;
-  void main() {
-    vTw = 0.45 + 0.55 * sin(uTime * aSpeed + aPhase);
-    gl_PointSize = aSize * uDpr * (0.7 + 0.3 * vTw);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-const starFrag = /* glsl */ `
-  varying float vTw;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    float core = smoothstep(0.5, 0.0, d);
-    float a = pow(core, 2.2) * vTw;
-    gl_FragColor = vec4(vec3(0.92, 0.95, 1.0), a);
-  }
-`;
-
-const flyVert = /* glsl */ `
-  attribute float aPhase;
-  attribute float aSize;
-  uniform float uTime;
-  uniform float uDpr;
-  uniform float uAspect;
-  varying float vBlink;
-  void main() {
-    vec3 p = position;
-    float t = uTime * 0.25 + aPhase;
-    p.x += sin(t * 1.3) * 0.12 + sin(t * 0.7 + aPhase * 2.0) * 0.06;
-    p.y += cos(t * 1.1) * 0.06 + sin(t * 2.3) * 0.015;
-    vBlink = smoothstep(0.2, 1.0, 0.5 + 0.5 * sin(uTime * 1.4 + aPhase * 5.0));
-    gl_PointSize = aSize * uDpr * (0.6 + 0.4 * vBlink);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-  }
-`;
-const flyFrag = /* glsl */ `
-  varying float vBlink;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    float glow = smoothstep(0.5, 0.0, d);
-    float core = smoothstep(0.12, 0.0, d);
-    vec3 c = mix(vec3(1.0, 0.72, 0.32), vec3(1.0, 0.96, 0.75), core);
-    gl_FragColor = vec4(c, (glow * glow * 0.8 + core) * vBlink);
-  }
-`;
-
-async function mountNight(canvas, reduce) {
-  const THREE = await import('three');
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
-  } catch {
+function mountNight(canvas, reduce) {
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) {
     canvas.remove();
     return;
   }
-  const dpr = Math.min(window.devicePixelRatio, 1.75);
-  renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0x000000, 0);
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 10);
-  camera.position.z = 1;
 
-  const small = window.innerWidth < 768;
+  const isTouchOrSmall =
+    reduce ||
+    window.innerWidth < 900 ||
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-  const S = small ? 500 : 1100;
-  const sp = new Float32Array(S * 3);
-  const ss = new Float32Array(S);
-  const sph = new Float32Array(S);
-  const sspd = new Float32Array(S);
-  for (let i = 0; i < S; i++) {
-    sp[i * 3] = Math.random() * 2 - 1;
-    sp[i * 3 + 1] = Math.pow(Math.random(), 0.8) * 1.1 - 0.05;
-    ss[i] = Math.random() < 0.06 ? 3 + Math.random() * 3 : 1 + Math.random() * 1.8;
-    sph[i] = Math.random() * 6.28;
-    sspd[i] = 0.6 + Math.random() * 2.4;
-  }
-  const sg = new THREE.BufferGeometry();
-  sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  sg.setAttribute('aSize', new THREE.BufferAttribute(ss, 1));
-  sg.setAttribute('aPhase', new THREE.BufferAttribute(sph, 1));
-  sg.setAttribute('aSpeed', new THREE.BufferAttribute(sspd, 1));
-  const uniforms = { uTime: { value: 0 }, uDpr: { value: dpr }, uAspect: { value: 1 } };
-  const stars = new THREE.Points(
-    sg,
-    new THREE.ShaderMaterial({ vertexShader: starVert, fragmentShader: starFrag, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
-  );
-  scene.add(stars);
+  const starCount = isTouchOrSmall ? 140 : 280;
+  const flyCount = isTouchOrSmall ? 14 : 26;
 
-  const F = small ? 22 : 46;
-  const fp = new Float32Array(F * 3);
-  const fph = new Float32Array(F);
-  const fs = new Float32Array(F);
-  for (let i = 0; i < F; i++) {
-    fp[i * 3] = Math.random() * 2 - 1;
-    fp[i * 3 + 1] = -0.45 - Math.random() * 0.5;
-    fph[i] = Math.random() * 20;
-    fs[i] = 10 + Math.random() * 16;
-  }
-  const fg = new THREE.BufferGeometry();
-  fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
-  fg.setAttribute('aPhase', new THREE.BufferAttribute(fph, 1));
-  fg.setAttribute('aSize', new THREE.BufferAttribute(fs, 1));
-  const flies = new THREE.Points(
-    fg,
-    new THREE.ShaderMaterial({ vertexShader: flyVert, fragmentShader: flyFrag, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
-  );
-  scene.add(flies);
+  const stars = Array.from({ length: starCount }, () => ({
+    x: Math.random(),
+    y: Math.pow(Math.random(), 0.82) * 0.56,
+    r: Math.random() < 0.08 ? 1.5 + Math.random() * 1.1 : 0.6 + Math.random() * 0.85,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.7 + Math.random() * 2.1,
+  }));
+
+  const flies = Array.from({ length: flyCount }, () => ({
+    x: Math.random(),
+    y: 0.62 + Math.random() * 0.34,
+    r: 2.2 + Math.random() * 2.6,
+    phase: Math.random() * 20,
+  }));
+
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  let visible = true;
+  let time = 0;
+
+  const draw = (t) => {
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+
+    // Stars
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const tw = 0.42 + 0.58 * Math.sin(t * s.speed + s.phase);
+      ctx.fillStyle = `rgba(235, 243, 255, ${(0.78 * tw).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Fireflies
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < flies.length; i++) {
+      const f = flies[i];
+      const ft = t * 0.25 + f.phase;
+      const fx = (f.x + Math.sin(ft * 1.3) * 0.045) * w;
+      const fy = (f.y + Math.cos(ft * 1.1) * 0.025) * h;
+      const blink = 0.25 + 0.75 * Math.max(0, Math.sin(t * 1.35 + f.phase * 4.2));
+      const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, f.r * 3.2);
+      g.addColorStop(0, `rgba(255, 245, 196, ${(0.9 * blink).toFixed(3)})`);
+      g.addColorStop(0.35, `rgba(255, 190, 92, ${(0.45 * blink).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255, 180, 80, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(fx, fy, f.r * 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  };
 
   const resize = () => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    const aspect = w / h;
-    camera.left = -aspect;
-    camera.right = aspect;
-    camera.updateProjectionMatrix();
-    stars.scale.x = aspect;
-    flies.scale.x = aspect;
-    uniforms.uAspect.value = aspect;
-    renderer.render(scene, camera);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(time);
   };
+
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  if (reduce) return;
+  if (isTouchOrSmall) return;
 
-  let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '120px' }).observe(canvas);
-  const timer = new THREE.Timer();
-  timer.connect(document);
-  renderer.setAnimationLoop(() => {
-    timer.update();
-    if (!visible || document.hidden) return;
-    uniforms.uTime.value += Math.min(timer.getDelta(), 0.05);
-    renderer.render(scene, camera);
-  });
+
+  let last = performance.now();
+  const loop = (now) => {
+    requestAnimationFrame(loop);
+    if (!visible || document.hidden) {
+      last = now;
+      return;
+    }
+    const dt = (now - last) / 1000;
+    if (dt < 0.033) return;
+    last = now;
+    time += Math.min(dt, 0.06);
+    draw(time);
+  };
+  requestAnimationFrame(loop);
 }
 
 export function initNight(canvas, { reduce = false } = {}) {

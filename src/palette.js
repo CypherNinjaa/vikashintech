@@ -4,7 +4,8 @@ import { person, projects } from './data.js';
  * ⌘K Command Palette — keyboard-driven navigation, case study launcher,
  * copy-email, resume download, sound toggle, and manual sky time switcher.
  */
-export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride, sound, showToast, lenis }) {
+export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride, sound, showToast, lenis, getLenis }) {
+  const resolveLenis = () => (typeof getLenis === 'function' ? getLenis() : lenis);
   const dialog = document.querySelector('.palette');
   if (!dialog) return { open: () => {} };
 
@@ -134,7 +135,7 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
     input.value = '';
     active = 0;
     render('');
-    lenis?.stop();
+    resolveLenis()?.stop();
     document.documentElement.style.overflow = 'hidden';
     dialog.showModal();
     list.scrollTop = 0;
@@ -149,7 +150,7 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
 
   dialog.addEventListener('close', () => {
     document.documentElement.style.overflow = '';
-    lenis?.start();
+    resolveLenis()?.start();
   });
 
   // Prevent wheel / touch scrolling inside the dialog from leaking to Lenis or background page

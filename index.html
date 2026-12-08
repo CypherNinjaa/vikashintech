@@ -57,10 +57,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600&family=Syne:wght@600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&family=Syne:wght@600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <link rel="preload" as="image" href="./images/hero-dawn.webp" type="image/webp" />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&family=Syne:wght@600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link
+      rel="preload"
+      as="image"
+      href="./images/hero-dawn.webp"
+      imagesrcset="./images/hero-dawn-sm.webp 960w, ./images/hero-dawn.webp 2400w"
+      imagesizes="100vw"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <!-- Structured Data: ProfilePage + Person + WebSite + Flagship Software Projects -->
     <script type="application/ld+json">
@@ -228,7 +244,7 @@
 
     <!-- Top liquid glass header -->
     <header class="nav">
-      <a class="nav__brand brand" href="#top" aria-label="Vikashintech, back to top">
+      <a class="nav__brand brand" href="#top" title="Vikashintech — back to top">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 36 32">
             <path class="bm-l" d="M10.5 8.5 4 16l6.5 7.5" />
@@ -287,10 +303,13 @@
         <div class="hero__art">
           <img
             src="./images/hero-dawn.webp"
+            srcset="./images/hero-dawn-sm.webp 960w, ./images/hero-dawn.webp 2400w"
+            sizes="100vw"
             width="2400"
             height="1340"
             alt="Full-stack software engineer working on a laptop overlooking misty valleys at sunrise."
             fetchpriority="high"
+            decoding="sync"
           />
         </div>
         <canvas class="hero__ribbons" aria-hidden="true"></canvas>
@@ -302,9 +321,9 @@
             <span class="line line--iris"><span class="line__in">to ship &amp; scale.</span></span>
           </h1>
           <p class="hero__lede">
-            <span data-greeting></span>I’m Bikash Kumar (Vikashintech)—a Full-Stack, Android &amp; Systems Engineer
-            architecting encrypted mobile apps, edge-deployed Next.js platforms, and native Rust utilities. Open to
-            Software Engineer roles &amp; product teams.
+            I’m Bikash Kumar (Vikashintech)—a Full-Stack, Android &amp; Systems Engineer architecting encrypted mobile
+            apps, edge-deployed Next.js platforms, and native Rust utilities. Open to Software Engineer roles &amp;
+            product teams.
           </p>
           <div class="hero__actions">
             <a class="btn btn--light" href="#work" data-cursor="Go">
@@ -333,8 +352,8 @@
       <!-- 02 DAY ──────────────────────────────────────────── -->
       <section class="work" id="work" data-chapter="day" data-sky="#6FB2E8,#E3F1FC" aria-labelledby="work-title">
         <div class="work__clouds" aria-hidden="true">
-          <img class="cloud cloud--l" src="./images/cloud-a.webp" width="900" height="600" alt="" decoding="async" />
-          <img class="cloud cloud--r" src="./images/cloud-b.webp" width="900" height="502" alt="" decoding="async" />
+          <img class="cloud cloud--l" src="./images/cloud-a.webp" width="560" height="376" alt="" loading="lazy" decoding="async" />
+          <img class="cloud cloud--r" src="./images/cloud-b.webp" width="560" height="312" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="tiles" aria-hidden="true">
           <i style="--x: 8%; --y: 18%; --s: 54px" data-speed="0.6"></i>
@@ -374,7 +393,7 @@
 
       <section class="numbers" data-chapter="day" data-sky="#8CC4EE,#F4F9FD" aria-labelledby="numbers-title">
         <div class="day-arc" aria-hidden="true"></div>
-        <img class="cloud cloud--float" src="./images/cloud-c.webp" width="900" height="900" alt="" aria-hidden="true" data-speed="1.3" decoding="async" />
+        <img class="cloud cloud--float" src="./images/cloud-c.webp" width="480" height="480" alt="" aria-hidden="true" data-speed="1.3" loading="lazy" decoding="async" />
         <div class="shell numbers__inner">
           <p class="pill pill--soft">Engineering Impact</p>
           <h2 class="display display--md" id="numbers-title" data-split>Shipped to production, measured by scale.</h2>
@@ -389,13 +408,13 @@
       <!-- 03 DUSK ─────────────────────────────────────────── -->
       <section class="process" id="process" data-chapter="dusk" data-sky="#F5CEA9,#FBF1E6" aria-labelledby="process-title">
         <div class="process__pin">
-          <img class="cloud process__cloud-a" src="./images/cloud-a.webp" width="900" height="600" alt="" aria-hidden="true" decoding="async" />
+          <img class="cloud process__cloud-a" src="./images/cloud-a.webp" width="560" height="376" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <div class="tiles process__tiles" aria-hidden="true">
             <i style="--x: 2%; --y: 12%; --s: 76px"></i>
             <i style="--x: 9%; --y: 11%; --s: 76px"></i>
             <i style="--x: 5.5%; --y: 22%; --s: 76px"></i>
           </div>
-          <img class="cloud process__cloud-b" src="./images/cloud-c.webp" width="900" height="900" alt="" aria-hidden="true" decoding="async" />
+          <img class="cloud process__cloud-b" src="./images/cloud-c.webp" width="480" height="480" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <header class="process__head shell">
             <p class="pill pill--soft">Engineering Workflow</p>
             <h2 class="display display--md" id="process-title">How I architect and ship systems.</h2>
@@ -413,6 +432,8 @@
             <div class="arch arch--tall">
               <img
                 src="./images/vikash-portrait.webp"
+                srcset="./images/vikash-portrait-sm.webp 480w, ./images/vikash-portrait.webp 900w"
+                sizes="(max-width: 900px) 92vw, 460px"
                 width="900"
                 height="1200"
                 alt="Bikash Kumar (Vikashintech), Full-Stack, Android, and Systems Software Engineer."
@@ -456,7 +477,16 @@
 
       <section class="contact" id="contact" data-chapter="night" data-sky="#060D26,#16224F" aria-labelledby="contact-title">
         <div class="contact__art" aria-hidden="true">
-          <img src="./images/night-meadow.webp" width="1376" height="768" alt="" loading="lazy" decoding="async" />
+          <img
+            src="./images/night-meadow.webp"
+            srcset="./images/night-meadow-sm.webp 800w, ./images/night-meadow.webp 1376w"
+            sizes="100vw"
+            width="1376"
+            height="768"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <canvas class="contact__sky" aria-hidden="true"></canvas>
         <div class="contact__inner shell">
@@ -511,7 +541,7 @@
               <span class="badge-sep" aria-hidden="true">·</span>
               <span data-bind="availability"></span>
             </span>
-            <button class="footer__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle subtle sound and haptics" title="Sound &amp; haptics">
+            <button class="footer__sound" type="button" data-sound-toggle aria-pressed="false" title="Toggle subtle sound and haptics">
               <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="m22 9-6 6m0-6 6 6" /></svg>
               <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
               <span class="footer__sound-label">Sound off</span>

@@ -1,191 +1,131 @@
 /**
- * Iridescent silk ribbons — dynamically imports Three.js after first paint so
- * the initial bundle stays lightweight and FCP is instant.
+ * Lightweight zero-dependency Canvas 2D iridescent silk ribbons.
+ * Preserves the diagonal dawn shimmer without importing Three.js (740 KB)
+ * or locking up mobile CPUs with continuous software WebGL shaders.
  */
-const vertex = /* glsl */ `
-  attribute float aIdx;
-  attribute float aRnd;
-  uniform float uTime;
-  uniform float uAspect;
-  uniform float uMouseX;
-  uniform float uMouseAmp;
-  uniform float uLift;
-  uniform float uThick;
-  uniform float uReveal;
-  varying float vIdx;
-  varying vec2 vUv;
-  varying float vY;
-  varying float vX;
-
-  float centerY(float x, float t) {
-    float rise = 0.34 * x / uAspect;
-    return 0.08 + rise
-      + 0.14 * sin(x * 1.25 + t * 0.21)
-      + 0.05 * sin(x * 2.9 - t * 0.33 + 1.3);
-  }
-
-  void main() {
-    float t = uTime;
-    float span = uAspect * 2.0 + 0.8;
-    float x = position.x * span;
-    float s = aIdx - 0.5;
-
-    float width = 0.24 + 0.08 * sin(x * 1.05 + t * 0.17 + 2.0);
-    float twist = cos(x * 0.85 - t * 0.14 + 0.5);
-    float spread = 0.62 + 0.38 * twist;
-    float y = centerY(x, t) + s * width * spread;
-
-    y += 0.010 * sin(x * 5.0 + aRnd * 6.2831 + t * 0.7) * (0.4 + aRnd);
-    y += uMouseAmp * 0.07 * exp(-pow((x - uMouseX) * 1.5, 2.0));
-    y += uLift;
-
-    y += position.y * uThick * (0.55 + aRnd * 1.0);
-
-    vUv = uv;
-    vIdx = aIdx;
-    vX = position.x;
-    vY = y;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(x, y, 0.0, 1.0);
-  }
-`;
-
-const fragment = /* glsl */ `
-  uniform float uTime;
-  uniform float uAlpha;
-  uniform float uHorizon;
-  uniform float uReveal;
-  varying float vIdx;
-  varying vec2 vUv;
-  varying float vY;
-  varying float vX;
-
-  vec3 spectrum(float t) {
-    return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
-  }
-
-  void main() {
-    float edge = 1.0 - abs(vUv.y - 0.5) * 2.0;
-    edge = smoothstep(0.0, 0.9, edge);
-    float ends = smoothstep(0.0, 0.16, vX + 0.5) * smoothstep(0.0, 0.16, 0.5 - vX);
-    float reveal = smoothstep(0.0, 0.2, uReveal * 1.25 - (vX + 0.5));
-
-    float hue = vIdx * 0.88 + vX * 0.42 - uTime * 0.025;
-    vec3 c = spectrum(hue);
-    c = mix(c, vec3(1.0, 0.93, 0.86), 0.34);
-
-    float horizon = smoothstep(uHorizon - 0.18, uHorizon + 0.14, vY);
-    float shimmer = 0.55 + 0.45 * sin(vIdx * 47.0 + uTime * 0.6 + vX * 6.0);
-    float a = edge * ends * horizon * reveal * uAlpha * (0.20 + 0.25 * shimmer);
-    gl_FragColor = vec4(c, a);
-  }
-`;
-
 export async function initRibbons(canvas, { reduce = false } = {}) {
   if (!canvas) return null;
-  const THREE = await import('three');
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  } catch {
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) {
     canvas.remove();
     return null;
   }
-  renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 10);
-  camera.position.z = 1;
-
-  const small = window.innerWidth < 768;
-  const N = small ? 46 : 90;
-  const base = new THREE.PlaneGeometry(1, 1, small ? 180 : 320, 1);
-  const geo = new THREE.InstancedBufferGeometry();
-  geo.index = base.index;
-  geo.setAttribute('position', base.attributes.position);
-  geo.setAttribute('uv', base.attributes.uv);
-  const idx = new Float32Array(N);
-  const rnd = new Float32Array(N);
-  for (let i = 0; i < N; i++) {
-    idx[i] = i / (N - 1);
-    rnd[i] = Math.random();
-  }
-  geo.setAttribute('aIdx', new THREE.InstancedBufferAttribute(idx, 1));
-  geo.setAttribute('aRnd', new THREE.InstancedBufferAttribute(rnd, 1));
-  geo.instanceCount = N;
+  const isTouchOrSmall =
+    reduce ||
+    window.innerWidth < 900 ||
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
   const uniforms = {
-    uTime: { value: 8 },
-    uAspect: { value: 1 },
-    uMouseX: { value: 0 },
-    uMouseAmp: { value: 0 },
     uLift: { value: 0 },
-    uThick: { value: 0.009 },
-    uAlpha: { value: 1 },
-    uHorizon: { value: -0.12 },
-    uReveal: { value: reduce ? 1 : 0 },
+    uReveal: { value: 1 },
   };
-  const material = new THREE.ShaderMaterial({
-    vertexShader: vertex,
-    fragmentShader: fragment,
-    uniforms,
-    transparent: true,
-    depthWrite: false,
-    depthTest: false,
-    blending: THREE.AdditiveBlending,
+
+  const count = isTouchOrSmall ? 16 : 26;
+  const strands = Array.from({ length: count }, (_, i) => {
+    const t = i / (count - 1);
+    return {
+      t,
+      rnd: Math.sin(i * 12.9898) * 0.5 + 0.5,
+      hue: 215 + t * 145,
+      width: (isTouchOrSmall ? 1.1 : 1.5) + (i % 4) * 0.45,
+    };
   });
-  const mesh = new THREE.Mesh(geo, material);
-  mesh.frustumCulled = false;
-  scene.add(mesh);
+
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  let visible = true;
+  let time = 6;
+  const mouse = { x: 0.5, amp: 0, tx: 0.5, tamp: 0, timer: 0 };
+
+  const draw = (t) => {
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    const liftPx = uniforms.uLift.value * h * 0.35;
+    const steps = isTouchOrSmall ? 26 : 42;
+
+    for (let i = 0; i < strands.length; i++) {
+      const s = strands[i];
+      const offset = (s.t - 0.5) * (h * 0.22);
+      const shimmer = 0.58 + 0.42 * Math.sin(s.t * 28 + t * 0.55);
+      const alpha = (isTouchOrSmall ? 0.14 : 0.17) * shimmer;
+      const hue = (s.hue - t * 6) % 360;
+
+      ctx.beginPath();
+      for (let k = 0; k <= steps; k++) {
+        const u = k / steps;
+        const x = -w * 0.08 + u * w * 1.16;
+        const diag = h * (0.64 - u * 0.34);
+        const wave =
+          Math.sin(u * 4.2 + t * 0.28 + s.t * 1.4) * (h * 0.045) +
+          Math.cos(u * 7.5 - t * 0.36 + s.rnd * 4.0) * (h * 0.015);
+        const pinch = 0.62 + 0.38 * Math.cos(u * 3.1 - t * 0.18 + 0.5);
+        const dx = u - mouse.x;
+        const pull = mouse.amp * h * 0.045 * Math.exp(-dx * dx * 18);
+        const y = diag + offset * pinch + wave - pull - liftPx;
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.strokeStyle = `hsla(${hue.toFixed(0)}, 74%, 82%, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = s.width;
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
 
   const resize = () => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    const aspect = w / h;
-    camera.left = -aspect;
-    camera.right = aspect;
-    camera.updateProjectionMatrix();
-    uniforms.uAspect.value = aspect;
-    uniforms.uThick.value = aspect < 1 ? 0.007 : 0.009;
-    if (reduce) renderer.render(scene, camera);
+    dpr = Math.min(window.devicePixelRatio || 1, isTouchOrSmall ? 1.25 : 1.5);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(time);
   };
+
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  const mouse = { x: 0, amp: 0, tx: 0, tamp: 0 };
+  if (isTouchOrSmall) {
+    return { uniforms };
+  }
+
   window.addEventListener(
     'pointermove',
     (e) => {
-      mouse.tx = (e.clientX / window.innerWidth) * 2 * uniforms.uAspect.value - uniforms.uAspect.value;
+      mouse.tx = e.clientX / Math.max(window.innerWidth, 1);
       mouse.tamp = 1;
-      clearTimeout(mouse.t);
-      mouse.t = setTimeout(() => (mouse.tamp = 0), 900);
+      clearTimeout(mouse.timer);
+      mouse.timer = setTimeout(() => (mouse.tamp = 0), 900);
     },
     { passive: true },
   );
 
-  let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
 
-  const timer = new THREE.Timer();
-  timer.connect(document);
-  if (reduce) {
-    renderer.render(scene, camera);
-  } else {
-    renderer.setAnimationLoop(() => {
-      timer.update();
-      if (!visible || document.hidden) return;
-      const dt = Math.min(timer.getDelta(), 0.05);
-      uniforms.uTime.value += dt;
-      mouse.x += (mouse.tx - mouse.x) * 0.04;
-      mouse.amp += (mouse.tamp - mouse.amp) * 0.03;
-      uniforms.uMouseX.value = mouse.x;
-      uniforms.uMouseAmp.value = mouse.amp;
-      renderer.render(scene, camera);
-    });
-  }
+  let last = performance.now();
+  const loop = (now) => {
+    requestAnimationFrame(loop);
+    if (!visible || document.hidden) {
+      last = now;
+      return;
+    }
+    // Cap gently around ~30fps so main thread stays silky and idle
+    const dt = (now - last) / 1000;
+    if (dt < 0.032) return;
+    last = now;
+    time += Math.min(dt, 0.06);
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.amp += (mouse.tamp - mouse.amp) * 0.04;
+    draw(time);
+  };
+  requestAnimationFrame(loop);
 
-  return { uniforms, renderer };
+  return { uniforms };
 }

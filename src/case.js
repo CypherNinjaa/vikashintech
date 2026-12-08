@@ -1,13 +1,11 @@
 import './styles/main.css';
 import './styles/case.css';
-import gsap from 'gsap';
 import { projects, person } from './data.js';
 import { esc, pad, caseHref, renderArchSvg } from './render.js';
 import { initResponsiveLayout } from './responsive.js';
 
 initResponsiveLayout();
 
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 
 const params = new URLSearchParams(window.location.search);
@@ -132,14 +130,3 @@ window.addEventListener(
   },
   { passive: true },
 );
-
-if (!reduce) {
-  gsap.from(['.cs__back', '.cs__meta-top', '.cs__title', '.cs__kind', '.cs__summary', '.cs__actions'], {
-    y: 22,
-    opacity: 0,
-    duration: 0.9,
-    stagger: 0.06,
-    ease: 'expo.out',
-  });
-  gsap.from('.cs__stage', { y: 30, opacity: 0, duration: 1, delay: 0.25, ease: 'expo.out' });
-}
