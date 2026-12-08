@@ -405,7 +405,6 @@ async function bootDesktopMotion() {
       { xPercent: 50, yPercent: -6, ease: 'none' },
       0,
     );
-    gsap.fromTo('.about .arch img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     gsap.from('.ticket', { y: 36, rotate: (i) => [-3, 2, -2, 3][i], opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.tickets', start: 'top 85%', once: true } });
     gsap.from('.quote', { y: 42, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.words__list', start: 'top 85%', once: true } });
