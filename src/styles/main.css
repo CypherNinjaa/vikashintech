@@ -2473,14 +2473,16 @@ html.is-phone-desktop-mode {
     background: linear-gradient(180deg, rgba(206, 229, 244, 0.55) 0%, rgba(226, 240, 249, 0.62) 48%, transparent 75%);
   }
   .hero__inner {
-    align-self: start;
-    padding-top: 0.85rem;
-    padding-bottom: 1.5rem;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.35rem;
+    padding-bottom: 5.5rem;
   }
   .hero__lede {
     max-width: 32ch;
-    margin-top: 0.9rem;
-    font-size: 0.98rem;
+    margin-top: 0.75rem;
+    font-size: 0.96rem;
   }
   .hero__lede-full {
     display: none;
@@ -2490,7 +2492,13 @@ html.is-phone-desktop-mode {
   }
   .hero__actions {
     gap: 0.8rem;
-    margin-top: 1.2rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+  .hero__actions .btn {
+    --h: 48px;
+    padding: 0 0.45rem 0 1.25rem;
+    box-shadow: 0 14px 32px -12px rgba(13, 24, 56, 0.48);
   }
   .hero__actions .link-play {
     display: none;
