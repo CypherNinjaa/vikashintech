@@ -92,7 +92,7 @@ if (nextDock) nextDock.href = caseHref(next.id);
 const media = $('[data-cs="media"]');
 media.innerHTML = `
   <div class="cs__frame">
-    <img class="cs__img" src="${p.image}" alt="${esc(p.title)} — ${esc(p.kind)}" decoding="async" />
+    <img class="cs__img" src="${p.image}" width="${p.width}" height="${p.height}" alt="${esc(p.title)} — ${esc(p.kind)}" decoding="async" />
   </div>
 `;
 

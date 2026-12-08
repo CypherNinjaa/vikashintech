@@ -549,6 +549,30 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) 
 /* ------------------------------------------------------------------ */
 /* Boot                                                                */
 /* ------------------------------------------------------------------ */
+let refreshTimer = null;
+const scheduleRefresh = () => {
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => {
+    ScrollTrigger.refresh();
+    updateSky();
+  }, 120);
+};
+$$('img[loading="lazy"]').forEach((img) => {
+  if (!img.complete) img.addEventListener('load', scheduleRefresh, { once: true });
+});
+if (typeof ResizeObserver !== 'undefined') {
+  const mainEl = $('main');
+  let lastH = mainEl?.offsetHeight || 0;
+  if (mainEl) {
+    new ResizeObserver(() => {
+      const h = mainEl.offsetHeight;
+      if (Math.abs(h - lastH) > 4) {
+        lastH = h;
+        scheduleRefresh();
+      }
+    }).observe(mainEl);
+  }
+}
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh());
 intro();

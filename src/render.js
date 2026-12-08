@@ -133,7 +133,7 @@ const renderers = {
       .map(
         (p, i) => `<li class="work__item" data-index="${i}" style="--tint:${p.tint}">
           <a class="arch-btn" href="${caseHref(p.id)}" data-cursor="Case" aria-label="Open engineering case study: ${esc(p.title)}">
-            <span class="arch"><img src="${p.image}" alt="${esc(p.title)} — ${esc(p.kind)}" loading="lazy" decoding="async" /></span>
+            <span class="arch" style="aspect-ratio:${p.width}/${p.height}"><img src="${p.image}" width="${p.width}" height="${p.height}" alt="${esc(p.title)} — ${esc(p.kind)}" loading="lazy" decoding="async" /></span>
           </a>
           <div class="work__mobile-cap">
             <h3>${esc(p.title)}</h3>
