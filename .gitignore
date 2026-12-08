@@ -4,3 +4,4 @@ dist
 .wrangler
 portfolio references/
 *.mp4
+!public/demos/hero-coding*.mp4

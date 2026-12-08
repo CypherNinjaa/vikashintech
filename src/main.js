@@ -264,9 +264,70 @@ if (caption) fillCaption(caption, 0);
 let ribbons = null;
 let attachRibbonLift = null;
 const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 180));
-const mountRibbonsAfterLoad = () => {
+
+const mountHeroVideo = () => {
+  if (reduce || navigator.connection?.saveData) return;
+  const art = $('.hero__art');
+  if (!art || art.querySelector('.hero__video')) return;
+
+  const video = document.createElement('video');
+  video.className = 'hero__video';
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.autoplay = true;
+  video.preload = 'auto';
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('aria-hidden', 'true');
+  video.disablePictureInPicture = true;
+
+  const isSmall = window.innerWidth < 900;
+  if (isSmall) {
+    const mp4 = document.createElement('source');
+    mp4.src = './demos/hero-coding-sm.mp4';
+    mp4.type = 'video/mp4';
+    video.appendChild(mp4);
+  } else {
+    const webm = document.createElement('source');
+    webm.src = './demos/hero-coding.webm';
+    webm.type = 'video/webm';
+    const mp4 = document.createElement('source');
+    mp4.src = './demos/hero-coding.mp4';
+    mp4.type = 'video/mp4';
+    video.append(webm, mp4);
+  }
+
+  let heroVisible = true;
+  const reveal = () => video.classList.add('is-ready');
+  video.addEventListener('playing', reveal, { once: true });
+  video.addEventListener('canplay', () => {
+    if (heroVisible && !document.hidden) video.play().catch(() => {});
+  }, { once: true });
+
+  const syncPlay = () => {
+    if (heroVisible && !document.hidden) {
+      video.play().catch(() => {});
+    } else if (!video.paused) {
+      video.pause();
+    }
+  };
+
+  new IntersectionObserver(([e]) => {
+    heroVisible = e.isIntersecting;
+    syncPlay();
+  }).observe(art);
+  document.addEventListener('visibilitychange', syncPlay);
+
+  art.appendChild(video);
+  video.play().catch(() => {});
+};
+
+const mountHeroMotionAfterLoad = () => {
   setTimeout(() => {
     scheduleIdle(async () => {
+      mountHeroVideo();
       const canvas = $('.hero__ribbons');
       if (!canvas) return;
       const { initRibbons } = await import('./gl/ribbons.js');
@@ -276,12 +337,12 @@ const mountRibbonsAfterLoad = () => {
         attachRibbonLift?.(ribbons);
       }
     });
-  }, 220);
+  }, 240);
 };
 if (document.readyState === 'complete') {
-  mountRibbonsAfterLoad();
+  mountHeroMotionAfterLoad();
 } else {
-  window.addEventListener('load', mountRibbonsAfterLoad, { once: true });
+  window.addEventListener('load', mountHeroMotionAfterLoad, { once: true });
 }
 initNight($('.contact__sky'), { reduce });
 
@@ -388,7 +449,7 @@ async function bootDesktopMotion() {
       ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     });
-    gsap.to('.hero__art img', {
+    gsap.to('.hero__art', {
       yPercent: 8,
       ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
