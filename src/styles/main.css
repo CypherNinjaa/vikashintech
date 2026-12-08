@@ -755,6 +755,9 @@ section[id] {
   font-size: var(--fs-16);
   color: var(--ink-soft);
 }
+.hero__lede-short {
+  display: none;
+}
 .hero__actions {
   display: flex;
   align-items: center;
@@ -2475,23 +2478,25 @@ html.is-phone-desktop-mode {
     padding-bottom: 1.5rem;
   }
   .hero__lede {
-    max-width: 34ch;
-    margin-top: 1rem;
+    max-width: 32ch;
+    margin-top: 0.9rem;
     font-size: 0.98rem;
+  }
+  .hero__lede-full {
+    display: none;
+  }
+  .hero__lede-short {
+    display: inline;
   }
   .hero__actions {
     gap: 0.8rem;
     margin-top: 1.2rem;
   }
+  .hero__actions .link-play {
+    display: none;
+  }
   .hero__chips {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 5.5rem;
-    padding-right: 1.5rem;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    display: none;
   }
   .cloud--float {
     width: 7rem;
