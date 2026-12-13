@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { seoPrerenderPlugin } from './scripts/seo-prerender.js';
 
 export default defineConfig({
-  base: './',
+  base: '/',
+  plugins: [seoPrerenderPlugin()],
   build: {
     rolldownOptions: {
       input: {

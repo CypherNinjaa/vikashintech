@@ -286,15 +286,15 @@ const mountHeroVideo = () => {
   const isSmall = window.innerWidth < 900;
   if (isSmall) {
     const mp4 = document.createElement('source');
-    mp4.src = './demos/hero-coding-sm.mp4?v=2';
+    mp4.src = '/demos/hero-coding-sm.mp4?v=2';
     mp4.type = 'video/mp4';
     video.appendChild(mp4);
   } else {
     const webm = document.createElement('source');
-    webm.src = './demos/hero-coding.webm?v=2';
+    webm.src = '/demos/hero-coding.webm?v=2';
     webm.type = 'video/webm';
     const mp4 = document.createElement('source');
-    mp4.src = './demos/hero-coding.mp4?v=2';
+    mp4.src = '/demos/hero-coding.mp4?v=2';
     mp4.type = 'video/mp4';
     video.append(webm, mp4);
   }

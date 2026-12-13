@@ -26,7 +26,11 @@ function corsHeaders(request) {
 function json(data, status, request) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json', ...corsHeaders(request) },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Robots-Tag': 'noindex, nofollow',
+      ...corsHeaders(request),
+    },
   });
 }
 

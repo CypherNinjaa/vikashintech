@@ -6,23 +6,32 @@
     <title>Architecture Case Study — Bikash Kumar (Vikashintech)</title>
     <meta name="description" content="System architecture, tradeoffs, and engineering breakdown by Bikash Kumar (Vikashintech), Full-Stack, Android &amp; Systems Engineer." />
     <meta name="author" content="Bikash Kumar (Vikashintech)" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <link rel="canonical" href="https://vikashin.tech/case.html" />
-    <link rel="manifest" href="./site.webmanifest" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://vikashin.tech/case/ambry/" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Vikashintech" />
-    <meta property="og:url" content="https://vikashin.tech/case.html" />
+    <meta property="og:url" content="https://vikashin.tech/case/ambry/" />
     <meta property="og:title" content="Architecture Case Study — Vikashintech" />
     <meta property="og:description" content="Engineering problem statement, system architecture, and implementation tradeoffs by Bikash Kumar (Vikashintech)." />
     <meta property="og:image" content="https://vikashin.tech/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Architecture Case Study — Bikash Kumar (Vikashintech)" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@vikasintech" />
     <meta name="twitter:creator" content="@vikasintech" />
     <meta name="twitter:title" content="Architecture Case Study — Vikashintech" />
     <meta name="twitter:description" content="System architecture and engineering breakdown by Bikash Kumar (Vikashintech)." />
     <meta name="twitter:image" content="https://vikashin.tech/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Architecture Case Study — Bikash Kumar (Vikashintech)" />
     <meta name="theme-color" content="#6FB2E8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318233A'/><path d='M9 11l-4 5 4 5M23 11l4 5-4 5M13 22l6-12' stroke='%23FFD27A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,7 +52,7 @@
     <div class="grain" aria-hidden="true"></div>
 
     <header class="nav is-scrolled">
-      <a class="nav__brand brand" href="./#work" aria-label="Vikashintech home">
+      <a class="nav__brand brand" href="/#work" aria-label="Vikashintech home">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 36 32">
             <path class="bm-l" d="M10.5 8.5 4 16l6.5 7.5" />
@@ -55,20 +64,20 @@
         <span class="brand__word"><em class="bw-name">vikash</em><span class="bw-mid">in</span><span class="bw-slash">/</span><span class="bw-tech">tech</span></span>
       </a>
       <nav class="nav__links" aria-label="Case study sections">
-        <a href="./#work">← All work</a>
+        <a href="/#work">← All work</a>
         <a href="#problem">Problem</a>
         <a href="#architecture">Architecture</a>
         <a href="#tradeoff">Tradeoff</a>
-        <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
       <div class="nav__tools">
-        <a class="nav__resume nav__resume--mobile" href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn btn--light nav__cta" href="./#contact">Let’s talk</a>
+        <a class="nav__resume nav__resume--mobile" href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn btn--light nav__cta" href="/#contact">Let’s talk</a>
       </div>
     </header>
 
     <main class="cs shell" id="case-root">
-      <a class="cs__back" href="./#work">
+      <a class="cs__back" href="/#work">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
         Back to production engineering
       </a>
@@ -130,7 +139,7 @@
 
     <footer class="footer">
       <div class="footer__inner shell">
-        <a class="footer__top" href="./#work">
+        <a class="footer__top" href="/#work">
           <span class="footer__sun" aria-hidden="true"></span>
           Explore all systems
         </a>
@@ -138,14 +147,14 @@
         <p class="footer__fine">
           <span>© 2026 Bikash Kumar · Vikashintech</span>
           <a href="mailto:vikashkelly@gmail.com">vikashkelly@gmail.com</a>
-          <a href="./Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </p>
       </div>
     </footer>
 
     <!-- Mobile bottom dock for case study page -->
     <nav class="dock is-scrolled" aria-label="Case study mobile navigation">
-      <a class="dock__link" href="./#work">
+      <a class="dock__link" href="/#work">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
         <span>Work</span>
       </a>
@@ -161,7 +170,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 4 14 2-7h3" /></svg>
         <span>Tradeoff</span>
       </a>
-      <a class="dock__link" data-cs-href="next" href="./case.html?project=study">
+      <a class="dock__link" data-cs-href="next" href="/case/study/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         <span>Next</span>
       </a>

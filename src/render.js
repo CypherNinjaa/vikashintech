@@ -40,7 +40,7 @@ const techIcons = {
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const pad = (n) => String(n).padStart(2, '0');
-export const caseHref = (id) => `./case.html?project=${encodeURIComponent(id)}`;
+export const caseHref = (id) => `/case/${encodeURIComponent(id)}/`;
 
 export function renderArchSvg(arch, tint) {
   if (!arch?.nodes?.length) return '';
@@ -117,7 +117,7 @@ export function bindBatterySim(sim, onClick) {
   });
 }
 
-const renderers = {
+export const renderers = {
   capabilities: () =>
     capabilities
       .map(
@@ -217,12 +217,13 @@ const renderers = {
 
 export function renderAll() {
   document.querySelectorAll('[data-render]').forEach((el) => {
+    if (el.children.length > 0) return;
     const fn = renderers[el.dataset.render];
     if (fn) el.innerHTML = fn();
   });
   document.querySelectorAll('[data-bind]').forEach((el) => {
     const v = person[el.dataset.bind];
-    if (v) el.textContent = v;
+    if (v && !el.textContent.trim()) el.textContent = v;
   });
   document.querySelectorAll('[data-bind-href="mailto"]').forEach((el) => (el.href = `mailto:${person.email}`));
   document.querySelectorAll('[data-bind-href="resume"]').forEach((el) => (el.href = person.resume));
