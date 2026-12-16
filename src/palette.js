@@ -174,8 +174,9 @@ export function initPalette({ scrollTo, openCase, sound, showToast, lenis, getLe
     sound?.play('open');
   };
 
-  const close = () => {
+  const close = (silent = false) => {
     if (!dialog.open) return;
+    if (!silent) sound?.play('close');
     dialog.close();
   };
 
@@ -192,7 +193,7 @@ export function initPalette({ scrollTo, openCase, sound, showToast, lenis, getLe
   const pick = (idx) => {
     const item = visibleItems[idx];
     if (!item) return;
-    close();
+    close(true);
     item.run();
   };
 
@@ -206,11 +207,13 @@ export function initPalette({ scrollTo, openCase, sound, showToast, lenis, getLe
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       active = (active + 1) % visibleItems.length;
+      sound?.play('tick');
       render(input.value);
       list.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       active = (active - 1 + visibleItems.length) % visibleItems.length;
+      sound?.play('tick');
       render(input.value);
       list.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter') {
@@ -228,7 +231,7 @@ export function initPalette({ scrollTo, openCase, sound, showToast, lenis, getLe
     if (e.target === dialog) close();
   });
 
-  dialog.querySelector('.palette__close')?.addEventListener('click', close);
+  dialog.querySelector('.palette__close')?.addEventListener('click', () => close());
 
   window.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

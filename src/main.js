@@ -59,13 +59,55 @@ function syncSoundUI(on) {
     if (lbl) lbl.textContent = on ? 'Sound on' : 'Sound off';
   });
 }
+syncSoundUI(sound.isOn());
+
 $$('[data-sound-toggle]').forEach((btn) =>
   btn.addEventListener('click', () => {
     const on = sound.toggle();
     syncSoundUI(on);
-    showToast(on ? 'Subtle studio chimes on' : 'Sound muted');
+    showToast(on ? 'Studio sound effects on' : 'Sound muted');
   }),
 );
+
+// Delegated crisp tactile click across buttons, nav links, pills, and cards
+const TAP_SELECTOR =
+  '.studio-nav__tab, .studio-nav__cta, .studio-nav__resume, .social-dot, .btn-ink, .btn-paper, .folder-card__cta, .folder-card__ext, .ticket-stamp, .stack-tile, .mobile-dock__link, .mobile-dock__btn, .build-card__link';
+document.addEventListener('click', (e) => {
+  const el = e.target.closest(TAP_SELECTOR);
+  if (!el) return;
+  if (el.closest('[data-sound-toggle], [data-open-palette], a[href^="#"]')) return;
+  sound.play('tap');
+});
+
+// Subtle paper-stack flip sound as each project folder stacks into view while scrolling
+let userHasScrolled = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!userHasScrolled && window.scrollY > 40) userHasScrolled = true;
+  },
+  { passive: true },
+);
+
+const folderAnchors = $$('.folder-anchor');
+if (folderAnchors.length) {
+  let lastFolderId = '';
+  const folderSoundObs = new IntersectionObserver(
+    (entries) => {
+      if (!userHasScrolled) return;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        if (id && id !== lastFolderId) {
+          lastFolderId = id;
+          sound.play('paper');
+        }
+      });
+    },
+    { rootMargin: '-18% 0px -65% 0px' },
+  );
+  folderAnchors.forEach((a) => folderSoundObs.observe(a));
+}
 
 /* ------------------------------------------------------------------ */
 /* Smooth Hash Anchor & 01-08 Work Jump Bar Navigation                */

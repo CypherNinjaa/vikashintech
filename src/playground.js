@@ -247,7 +247,10 @@ function initAmbryCipherLab(root, { sound, showToast }) {
     }
   });
 
-  input?.addEventListener('input', encryptNow);
+  input?.addEventListener('input', () => {
+    sound?.play('tick');
+    encryptNow();
+  });
 
   generateSessionKey().then(encryptNow);
 }
