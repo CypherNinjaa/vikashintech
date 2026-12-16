@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Standalone & AdSense Verification Pages
+   (/about/, /contact/, /privacy-policy/, /terms/, /disclaimer/, /404.html)
+   ========================================================================== */
+
+.page-main {
+  padding: clamp(2.25rem, 5vh, 3.75rem) 0 clamp(4rem, 8vh, 6rem);
+}
+
+/* Page Hero Header (matches Ref Image 1 ABOUT & CONTACT headers) */
+.page-hero {
+  margin-bottom: clamp(2rem, 4.5vh, 3rem);
+}
+
+.page-hero__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.page-hero__crumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page-hero__crumb a:hover {
+  color: var(--cobalt);
+}
+
+.page-hero__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.page-hero__sub {
+  margin-top: 0.85rem;
+  max-width: 64ch;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.page-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+.page-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  background: var(--paper-card);
+  border: 1.5px solid var(--ink-border);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.page-meta-pill--gold {
+  background: var(--pastel-gold);
+}
+
+/* Table of Contents Jump Pills (for Legal Pages) */
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-bottom: 1.75rem;
+}
+.toc-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.75rem;
+  background: var(--paper-card);
+  border: 1.5px solid var(--ink-border);
+  border-radius: var(--r-xs);
+  box-shadow: 2px 2px 0 rgba(22, 22, 24, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease;
+}
+.toc-pill:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* Editorial Legal Document Card (74ch optimal reading width) */
+.legal-body {
+  max-width: 74ch;
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-ink-md);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.legal-body section + section,
+.legal-body h2 {
+  margin-top: 2.15rem;
+}
+.legal-body > :first-child {
+  margin-top: 0;
+}
+
+.legal-body h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px dashed var(--ink-line);
+  margin-bottom: 0.85rem;
+}
+
+.legal-body h3 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legal-body p {
+  color: var(--ink-soft);
+  line-height: 1.72;
+  margin-bottom: 0.95rem;
+}
+.legal-body p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-body ul,
+.legal-body ol {
+  margin: 0.65rem 0 1.1rem;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--ink-soft);
+}
+.legal-body ul {
+  list-style: disc;
+}
+.legal-body ol {
+  list-style: decimal;
+}
+.legal-body li {
+  line-height: 1.65;
+}
+
+.legal-body a {
+  color: var(--cobalt);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-body a:hover {
+  color: var(--coral-deep);
+}
+
+.legal-body strong {
+  color: var(--ink);
+}
+
+/* Pastel Callout Note Boxes */
+.callout-note {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--ink-border);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-ink-sm);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.callout-note--butter {
+  background: var(--pastel-butter);
+  color: var(--pastel-butter-ink);
+}
+.callout-note--mint {
+  background: var(--pastel-mint);
+  color: var(--pastel-mint-ink);
+}
+.callout-note--sky {
+  background: var(--pastel-sky);
+  color: var(--pastel-sky-ink);
+}
+.callout-note--pink {
+  background: var(--pastel-pink);
+  color: var(--pastel-pink-ink);
+}
+.callout-note strong {
+  color: inherit;
+}
+
+/* ==========================================================================
+   Dedicated /about/ Page Layout
+   ========================================================================== */
+.about-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) 260px;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.about-story-card {
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-ink-md);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+.about-story-card__lead {
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+.about-story-card p {
+  color: var(--ink-soft);
+  line-height: 1.72;
+  margin-bottom: 1rem;
+}
+.about-story-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-section-block {
+  margin-top: 2.5rem;
+}
+.about-section-block h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.15rem;
+}
+
+.about-exp-grid {
+  display: grid;
+  gap: 1rem;
+}
+.about-exp-card {
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink-border);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-ink-sm);
+  padding: 1.2rem 1.35rem;
+}
+.about-exp-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.35rem;
+}
+.about-exp-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.about-exp-card__years {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  background: var(--pastel-butter);
+  border: 1px solid var(--ink-border);
+  border-radius: 3px;
+}
+.about-exp-card__place {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cobalt);
+  margin-bottom: 0.5rem;
+}
+.about-exp-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.about-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.about-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink-border);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-ink-sm);
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease;
+}
+.about-project-card:hover {
+  transform: translateY(-3px);
+  background: var(--pastel-butter);
+}
+.about-project-card strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.about-project-card span {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.about-project-card small {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cobalt);
+}
+
+/* ==========================================================================
+   Dedicated /contact/ Page Layout
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.contact-info-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-info-card {
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-ink-sm);
+  padding: 1.25rem 1.35rem;
+}
+.contact-info-card h2 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.55rem;
+}
+.contact-info-card__val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  word-break: break-word;
+}
+.contact-info-card__val:hover {
+  color: var(--cobalt);
+}
+.contact-info-card p {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Studio 404 Page
+   ========================================================================== */
+.error-404 {
+  max-width: 680px;
+  margin: clamp(3rem, 8vh, 5rem) auto;
+  text-align: center;
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-ink-lg);
+  padding: clamp(2rem, 5vw, 3.5rem);
+}
+.error-404__code {
+  font-family: var(--font-pixel);
+  font-size: clamp(3.5rem, 11vw, 6.5rem);
+  line-height: 0.95;
+  color: var(--coral);
+  margin-bottom: 0.75rem;
+}
+.error-404 h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+.error-404 p {
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+}
+.error-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .about-page-grid,
+  .about-projects-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-page-grid > .polaroid {
+    max-width: 240px;
+    margin-inline: auto;
+  }
+}

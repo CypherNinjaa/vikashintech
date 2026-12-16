@@ -1,104 +1,134 @@
 import { person, projects } from './data.js';
 
 /**
- * ⌘K Command Palette — keyboard-driven navigation, case study launcher,
- * copy-email, resume download, sound toggle, and manual sky time switcher.
+ * ⌘K Command Palette — keyboard-driven navigation across case studies,
+ * standalone pages (/about/, /contact/, legal pages), homepage sections,
+ * clipboard email copy, resume download, and subtle sound toggle.
  */
-export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride, sound, showToast, lenis, getLenis }) {
+export function initPalette({ scrollTo, openCase, sound, showToast, lenis, getLenis } = {}) {
   const resolveLenis = () => (typeof getLenis === 'function' ? getLenis() : lenis);
   const dialog = document.querySelector('.palette');
-  if (!dialog) return { open: () => {} };
+  if (!dialog) return { open: () => {}, close: () => {} };
 
   const input = dialog.querySelector('.palette__input');
   const list = dialog.querySelector('.palette__list');
   let active = 0;
 
-  const buildItems = () => {
-    const mode = getSkyOverride();
-    return [
-      // Quick actions
-      {
-        group: 'Actions',
-        title: `Copy email (${person.email})`,
-        hint: 'Clipboard',
-        keywords: 'email mail contact copy gmail',
-        run: async () => {
-          try {
-            await navigator.clipboard.writeText(person.email);
-            showToast(`Copied ${person.email}`);
-          } catch {
-            showToast(person.email);
-          }
-          sound.play('ok');
-        },
-      },
-      {
-        group: 'Actions',
-        title: 'Download Resume (PDF)',
-        hint: 'Bikash Kumar',
-        keywords: 'cv resume pdf hire download',
-        run: () => {
-          const a = document.createElement('a');
-          a.href = person.resume;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.click();
-          sound.play('open');
-        },
-      },
-      {
-        group: 'Actions',
-        title: sound.isOn() ? 'Mute sound & haptics' : 'Enable subtle sound & haptics',
-        hint: sound.isOn() ? 'On' : 'Muted',
-        keywords: 'audio sound chimes haptic mute',
-        run: () => {
-          const on = sound.toggle();
-          document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
-            b.setAttribute('aria-pressed', String(on));
-            b.classList.toggle('is-on', on);
-          });
-          showToast(on ? 'Subtle chimes & haptics enabled' : 'Sound muted');
-        },
-      },
-      // Sky mood switcher
-      ...['auto', 'dawn', 'day', 'dusk', 'night'].map((ch) => ({
-        group: 'Sky & Atmosphere',
-        title: ch === 'auto' ? 'Sky: Follow scroll (Auto)' : `Sky: Switch to ${ch[0].toUpperCase() + ch.slice(1)}`,
-        hint: mode === ch ? 'Active' : ch === 'auto' ? 'Default' : 'Preview',
-        keywords: `sky theme time ${ch} dark light`,
-        run: () => {
-          setSkyOverride(ch);
-          sound.play(ch === 'auto' ? 'tick' : ch);
-          showToast(ch === 'auto' ? 'Sky synced to scroll' : `Sky locked to ${ch}`);
-        },
-      })),
-      // Projects (dedicated case study pages)
-      ...projects.map((p) => ({
-        group: 'Engineering Case Studies',
-        title: p.title,
-        hint: p.kind,
-        keywords: `${p.title} ${p.kind} ${p.stack.join(' ')}`,
-        run: () => openCase(p.id),
-      })),
-      // Sections
-      ...[
-        { id: '#work', label: 'Production Engineering', hint: 'Selected Work' },
-        { id: '#process', label: 'Engineering Workflow', hint: 'How I Architect' },
-        { id: '#about', label: 'About & Experience', hint: 'Timeline & Resume' },
-        { id: '#builds', label: 'Additional Systems', hint: 'Open Source' },
-        { id: '#contact', label: 'Hire / Contact', hint: 'Direct Email' },
-      ].map((s) => ({
-        group: 'Jump to Section',
-        title: s.label,
-        hint: s.hint,
-        keywords: `goto jump section ${s.label} ${s.hint}`,
-        run: () => {
-          scrollTo(s.id);
-          sound.play('tick');
-        },
-      })),
-    ];
+  const isHome = () => {
+    const p = window.location.pathname;
+    return p === '/' || p === '/index.html';
   };
+
+  const navigate = (href) => {
+    if (href.startsWith('#')) {
+      if (isHome() && typeof scrollTo === 'function') {
+        scrollTo(href);
+      } else {
+        window.location.href = `/${href}`;
+      }
+      return;
+    }
+    window.location.href = href;
+  };
+
+  const buildItems = () => [
+    // Quick actions
+    {
+      group: 'Quick Actions',
+      title: `Copy email (${person.email})`,
+      hint: 'Clipboard',
+      keywords: 'email mail contact copy gmail hire',
+      run: async () => {
+        try {
+          await navigator.clipboard.writeText(person.email);
+          showToast?.(`Copied ${person.email}`);
+        } catch {
+          showToast?.(person.email);
+        }
+        sound?.play('ok');
+      },
+    },
+    {
+      group: 'Quick Actions',
+      title: 'Download Resume (PDF)',
+      hint: person.fullName,
+      keywords: 'cv resume pdf hire download recruiter',
+      run: () => {
+        const a = document.createElement('a');
+        a.href = person.resume;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.click();
+        sound?.play('open');
+      },
+    },
+    {
+      group: 'Quick Actions',
+      title: sound?.isOn() ? 'Mute sound & haptics' : 'Enable subtle sound & haptics',
+      hint: sound?.isOn() ? 'On' : 'Muted',
+      keywords: 'audio sound chimes haptic mute',
+      run: () => {
+        if (!sound) return;
+        const on = sound.toggle();
+        document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(on));
+          b.classList.toggle('is-on', on);
+          const lbl = b.querySelector('[data-sound-label]');
+          if (lbl) lbl.textContent = on ? 'Sound on' : 'Sound off';
+        });
+        showToast?.(on ? 'Subtle studio chimes on' : 'Sound muted');
+      },
+    },
+
+    // Engineering Case Studies
+    ...projects.map((p, i) => ({
+      group: 'Engineering Case Studies',
+      title: `${String(i + 1).padStart(2, '0')} · ${p.title}`,
+      hint: p.kind,
+      keywords: `${p.title} ${p.kind} ${p.stack.join(' ')} ${p.platform} case study`,
+      run: () => {
+        if (typeof openCase === 'function') openCase(p.id);
+        else window.location.href = `/case/${encodeURIComponent(p.id)}/`;
+      },
+    })),
+
+    // Jump to Homepage Sections
+    ...[
+      { id: '#about', label: "About — What's Up", hint: 'Story & Skills' },
+      { id: '#dossier', label: 'Recruiter & Client Dossier', hint: 'Experience & Stack' },
+      { id: '#work', label: 'Featured Works', hint: '01–08 Folder Stack' },
+      { id: '#lab', label: 'Just For Fun — Interactive Lab', hint: 'BatteryPulse & Cipher' },
+      { id: '#contact', label: "Let's Talk — Contact", hint: 'Direct Form & Email' },
+    ].map((s) => ({
+      group: 'Jump to Section',
+      title: s.label,
+      hint: s.hint,
+      keywords: `section jump goto ${s.label} ${s.hint}`,
+      run: () => {
+        navigate(s.id);
+        sound?.play('tick');
+      },
+    })),
+
+    // Dedicated Site Pages
+    ...[
+      { href: '/', label: 'Home', hint: 'vikashin.tech' },
+      { href: '/about/', label: 'About Bikash Kumar', hint: '/about/' },
+      { href: '/contact/', label: 'Contact & Hire', hint: '/contact/' },
+      { href: '/privacy-policy/', label: 'Privacy Policy', hint: '/privacy-policy/' },
+      { href: '/terms/', label: 'Terms of Service', hint: '/terms/' },
+      { href: '/disclaimer/', label: 'Disclaimer', hint: '/disclaimer/' },
+    ].map((pg) => ({
+      group: 'Pages & Legal',
+      title: pg.label,
+      hint: pg.hint,
+      keywords: `page route ${pg.label} ${pg.hint} legal adsense`,
+      run: () => {
+        sound?.play('tick');
+        navigate(pg.href);
+      },
+    })),
+  ];
 
   let visibleItems = [];
 
@@ -113,7 +143,8 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
     active = Math.min(active, Math.max(0, items.length - 1));
 
     if (!items.length) {
-      list.innerHTML = '<li class="palette__empty">No matching command. Try “Ambry”, “Resume”, or “Night”.</li>';
+      list.innerHTML =
+        '<li class="palette__empty">No matching command. Try “Ambry”, “BCA Dojo”, “Resume”, or “Privacy”.</li>';
       return;
     }
 
@@ -140,7 +171,7 @@ export function initPalette({ scrollTo, openCase, setSkyOverride, getSkyOverride
     dialog.showModal();
     list.scrollTop = 0;
     input.focus();
-    sound.play('open');
+    sound?.play('open');
   };
 
   const close = () => {

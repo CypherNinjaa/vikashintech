@@ -1,7 +1,7 @@
 import './styles/main.css';
 import './styles/case.css';
 import { projects, person } from './data.js';
-import { esc, pad, caseHref, renderArchSvg } from './render.js';
+import { esc, pad, caseHref, renderArchSvg, renderers } from './render.js';
 import { initResponsiveLayout } from './responsive.js';
 
 initResponsiveLayout();
@@ -46,9 +46,20 @@ if (!isPrerendered) {
         url: canonicalUrl,
         image: `https://vikashin.tech${p.image}`,
         datePublished: `${p.year}-01-01T00:00:00+05:30`,
-        dateModified: '2026-12-13T00:00:00+05:30',
-        author: { '@type': 'Person', '@id': 'https://vikashin.tech/#person', name: person.fullName, alternateName: person.name, url: 'https://vikashin.tech/' },
-        publisher: { '@type': 'Person', '@id': 'https://vikashin.tech/#person', name: person.fullName, url: 'https://vikashin.tech/' },
+        dateModified: '2026-12-16T00:00:00+05:30',
+        author: {
+          '@type': 'Person',
+          '@id': 'https://vikashin.tech/#person',
+          name: person.fullName,
+          alternateName: person.name,
+          url: 'https://vikashin.tech/',
+        },
+        publisher: {
+          '@type': 'Person',
+          '@id': 'https://vikashin.tech/#person',
+          name: person.fullName,
+          url: 'https://vikashin.tech/',
+        },
         keywords: p.stack.join(', '),
       },
       {
@@ -64,61 +75,113 @@ if (!isPrerendered) {
 
   document.documentElement.style.setProperty('--tint', p.tint);
   document.documentElement.style.setProperty('--art-bg', p.artBg || '#14171a');
-  document.documentElement.style.setProperty('--sky-top', '#6FB2E8');
-  document.documentElement.style.setProperty('--sky-bot', '#EDF5FC');
+  if (p.theme) document.documentElement.dataset.theme = p.theme;
 
-  $('[data-cs="index"]').textContent = `${pad(idx + 1)} / ${pad(projects.length)}`;
-  $('[data-cs="platform"]').textContent = p.platform;
-  $('[data-cs="year"]').textContent = p.year;
-  $('[data-cs="title"]').textContent = p.title;
-  $('[data-cs="kind"]').textContent = p.kind;
-  $('[data-cs="summary"]').textContent = p.summary;
-  $('[data-cs="result"]').textContent = p.result;
-  $('[data-cs="problem"]').textContent = p.problem;
-  $('[data-cs="arch"]').innerHTML = renderArchSvg(p.arch, p.tint);
-  $('[data-cs="tradeoff"]').textContent = p.tradeoff;
-  $('[data-cs="did"]').innerHTML = p.did.map((d) => `<li>${esc(d)}</li>`).join('');
-  $('[data-cs="stack"]').innerHTML = p.stack.map((s) => `<li>${esc(s)}</li>`).join('');
+  const setText = (key, val) => {
+    const el = $(`[data-cs="${key}"]`);
+    if (el) el.textContent = val;
+  };
+  const setHtml = (key, val) => {
+    const el = $(`[data-cs="${key}"]`);
+    if (el) el.innerHTML = val;
+  };
+
+  setText('date', p.date || p.year);
+  setText('index', `${pad(idx + 1)} / ${pad(projects.length)}`);
+  setText('platform', p.platform);
+  setText('year', p.year);
+  setText('title', p.title.toUpperCase());
+  setText('kind', p.kind);
+  setText('summary', p.summary);
+  setText('role', p.role || person.role);
+  setText('timeline', p.timeline || p.year);
+  setText('stack-short', p.stack.slice(0, 4).join(' · '));
+  setText('impact', p.result);
+  setText('result', p.result);
+  setText('problem', p.problem);
+  setHtml('arch', renderArchSvg(p.arch, p.tint));
+  setText('tradeoff', p.tradeoff);
+  setHtml('did', p.did.map((d) => `<li>${esc(d)}</li>`).join(''));
+  setHtml('stack', p.stack.map((s) => `<li>${esc(s)}</li>`).join(''));
+
+  const metricsHtml = (p.metrics || [])
+    .map(
+      (m) => `<article class="kpi-card kpi-card--${esc(m.tone || 'butter')}">
+        <span class="kpi-card__val">${esc(m.value)}</span>
+        <p class="kpi-card__label">${esc(m.label)}</p>
+      </article>`,
+    )
+    .join('');
+  setHtml('metrics', metricsHtml);
 
   const liveBtn = $('[data-cs-href="live"]');
-  liveBtn.href = p.url;
-  liveBtn.textContent = p.cta || 'Visit live site';
+  if (liveBtn) {
+    liveBtn.href = p.url;
+    const label = $('[data-cs="cta-label"]', liveBtn);
+    if (label) label.textContent = p.cta || 'Visit live site';
+    else liveBtn.textContent = p.cta || 'Visit live site';
+  }
 
   const repoBtn = $('[data-cs-href="repo"]');
-  repoBtn.href = p.repo;
-  repoBtn.textContent = p.secondaryCta || 'Source on GitHub';
+  if (repoBtn) {
+    repoBtn.href = p.repo;
+    repoBtn.textContent = p.secondaryCta || 'Source on GitHub';
+  }
 
   const nextDock = $('[data-cs-href="next"]');
   if (nextDock) nextDock.href = caseHref(next.id);
 
-  const media = $('[data-cs="media"]');
-  media.innerHTML = `
-    <div class="cs__frame">
-      <img class="cs__img" src="${p.image}"${p.imageSm ? ` srcset="${p.imageSm} ${p.widthSm}w, ${p.image} ${p.width}w" sizes="(max-width: 900px) 94vw, 960px"` : ''} width="${p.width}" height="${p.height}" alt="${esc(p.title)} — ${esc(p.kind)}" decoding="async" />
-    </div>
-  `;
+  setHtml(
+    'media',
+    `<img class="cs-img" src="${esc(p.image)}"${p.imageSm ? ` srcset="${esc(p.imageSm)} ${p.widthSm}w, ${esc(p.image)} ${p.width}w" sizes="(max-width: 900px) 94vw, 960px"` : ''} width="${p.width}" height="${p.height}" alt="${esc(p.title)} — ${esc(p.kind)}" decoding="async" />`,
+  );
 
-  $('[data-cs="pager"]').innerHTML = `
-    <a class="cs__pager-card" href="${caseHref(prev.id)}">
-      <span class="cs__pager-dir">← Previous project</span>
+  setHtml(
+    'pager',
+    `<a class="cs-pager__card" data-theme="${esc(prev.theme || 'obsidian')}" href="${caseHref(prev.id)}">
+      <span class="cs-pager__dir">← Previous project</span>
       <strong>${esc(prev.title)}</strong>
       <span>${esc(prev.kind)}</span>
     </a>
-    <a class="cs__pager-card cs__pager-card--next" href="${caseHref(next.id)}">
-      <span class="cs__pager-dir">Next project →</span>
+    <a class="cs-pager__card cs-pager__card--next" data-theme="${esc(next.theme || 'gold')}" href="${caseHref(next.id)}">
+      <span class="cs-pager__dir">Next project →</span>
       <strong>${esc(next.title)}</strong>
       <span>${esc(next.kind)}</span>
-    </a>
-  `;
+    </a>`,
+  );
 
   const soc = $('[data-render="socials"]');
-  if (soc) {
-    soc.innerHTML = person.socials.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('');
+  if (soc && !soc.children.length) {
+    soc.innerHTML = renderers.socials();
+  }
+  const dots = $('[data-render="socialDots"]');
+  if (dots && !dots.children.length) {
+    dots.innerHTML = renderers.socialDots();
   }
 }
 
+// Live IST clock in footer
+const istEl = $('[data-live-ist]');
+if (istEl) {
+  const updateIst = () => {
+    try {
+      const now = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date());
+      istEl.textContent = `Patna, IN · ${now} IST`;
+    } catch {
+      istEl.textContent = 'Patna, IN · IST';
+    }
+  };
+  updateIst();
+  setInterval(updateIst, 30000);
+}
+
 // Auto-hide mobile dock on scroll down
-const dock = $('.dock');
+const dock = $('.mobile-dock');
 let lastY = 0;
 window.addEventListener(
   'scroll',

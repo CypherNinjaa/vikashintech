@@ -5,86 +5,362 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Page Not Found (404) — Bikash Kumar (Vikashintech)</title>
     <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#0d1838" />
+    <meta name="theme-color" content="#F8F7F2" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      :root { color-scheme: dark; }
-      * { box-sizing: border-box; }
+      :root {
+        --paper: #f8f7f2;
+        --paper-card: #ffffff;
+        --paper-rule: rgba(22, 22, 24, 0.055);
+        --ink: #161618;
+        --ink-soft: #4e4e56;
+        --gold: #f6c84c;
+        --coral: #ef6351;
+        --cobalt: #2452e6;
+        --pastel-butter: #f7e7b4;
+        --pastel-mint: #b8e8ca;
+        --pastel-sky: #c5e3fa;
+        --pastel-pink: #f9c8dd;
+        --font-pixel: 'Silkscreen', 'Bricolage Grotesque', monospace;
+        --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+        --font-hand: 'Caveat', cursive;
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
       body {
         margin: 0;
         min-height: 100svh;
-        display: grid;
-        place-items: center;
-        padding: 32px 20px;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        background: linear-gradient(180deg, #060d26 0%, #16224f 100%);
-        color: #eef4ff;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--font-sans);
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 27px,
+          var(--paper-rule) 27px,
+          var(--paper-rule) 28px
+        );
+        background-position: 0 14px;
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(248, 247, 242, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1.5px solid var(--ink);
+      }
+      .nav__inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .nav__brand {
+        font-family: var(--font-pixel);
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 0.25rem 0.6rem;
+        background: var(--gold);
+        border: 1.5px solid var(--ink);
+        border-radius: 4px;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+      .nav__links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .nav__links a {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 0.35rem 0.7rem;
+        border-radius: 4px;
+        border: 1.5px solid transparent;
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms;
+      }
+      .nav__links a:hover {
+        background: var(--paper-card);
+        border-color: var(--ink);
       }
       main {
-        width: 100%;
-        max-width: 600px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 24px;
-        padding: 36px 32px;
-        backdrop-filter: blur(18px);
+        flex: 1;
+        width: min(780px, 100% - 2rem);
+        margin: clamp(2.5rem, 6vw, 4.5rem) auto;
       }
-      .eyebrow {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 999px;
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: rgba(255, 210, 122, 0.14);
-        color: #ffd27a;
-        margin: 0 0 14px;
+      .card {
+        position: relative;
+        background: var(--paper-card);
+        border: 1.5px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: clamp(1.75rem, 4vw, 3rem);
       }
-      h1 { margin: 0 0 10px; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.15; }
-      p { margin: 0 0 22px; color: rgba(238, 244, 255, 0.8); line-height: 1.6; }
-      .cta {
+      .tape {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-1.5deg);
+        width: 112px;
+        height: 24px;
+        background: rgba(246, 226, 152, 0.82);
+        border: 1px solid rgba(22, 22, 24, 0.14);
+      }
+      .badge {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 12px 20px;
-        border-radius: 999px;
-        background: #ffd27a;
-        color: #18233a;
-        font-weight: 600;
-        text-decoration: none;
+        gap: 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        background: var(--pastel-pink);
+        color: #5f1535;
+        border: 1.5px solid var(--ink);
+        border-radius: 6px;
+        padding: 0.25rem 0.65rem;
+        margin-bottom: 1rem;
       }
-      .cta:hover { opacity: 0.92; }
-      h2 { margin: 28px 0 10px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(238, 244, 255, 0.65); }
-      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-      li a {
-        display: block;
-        padding: 10px 14px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        color: #eef4ff;
-        text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+      h1 {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-pixel);
+        font-size: clamp(1.85rem, 5vw, 3rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
       }
-      li a:hover { border-color: rgba(255, 210, 122, 0.45); color: #ffd27a; }
+      .hand {
+        font-family: var(--font-hand);
+        font-size: 1.45rem;
+        color: var(--coral);
+        margin: 0 0 0.75rem;
+      }
+      p.lead {
+        margin: 0 0 1.5rem;
+        color: var(--ink-soft);
+        max-width: 60ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.2rem;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1.5px solid var(--ink);
+        border-radius: 8px;
+        box-shadow: 3px 3px 0 var(--ink);
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms;
+      }
+      .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+      .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+      .btn--ink { background: var(--ink); color: #fff; }
+      .btn--paper { background: var(--paper); color: var(--ink); }
+      .btn--gold { background: var(--gold); color: var(--ink); }
+      h2 {
+        margin: 1.5rem 0 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+      }
+      .routes {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.7rem;
+      }
+      .routes a {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: 0.85rem 1rem;
+        background: var(--paper);
+        border: 1.5px solid var(--ink);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms;
+      }
+      .routes a:hover {
+        background: var(--pastel-butter);
+        transform: translateY(-2px);
+      }
+      .routes strong {
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+      }
+      .routes span {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+      footer {
+        border-top: 1.5px solid var(--ink);
+        background: var(--paper-card);
+        padding: 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+      }
+      .footer__inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .footer__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer__links a {
+        text-decoration: none;
+        color: var(--ink-soft);
+      }
+      .footer__links a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
+    <header class="nav">
+      <div class="nav__inner">
+        <a class="nav__brand" href="/">VIKASH</a>
+        <nav class="nav__links" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/#work">Work</a>
+          <a href="/contact/">Contact</a>
+          <a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </nav>
+      </div>
+    </header>
+
     <main>
-      <p class="eyebrow">404 · Page Not Found</p>
-      <h1>This route no longer exists.</h1>
-      <p>The page you requested may have moved during the latest portfolio architecture update. Head back to the main portfolio or open one of the flagship case studies below.</p>
-      <a class="cta" href="/">← Back to vikashin.tech</a>
-      <h2>Flagship Case Studies</h2>
-      <ul>
-        <li><a href="/case/ambry/">Ambry — Zero-server encrypted Android photo vault</a></li>
-        <li><a href="/case/study/">Study Schedule — Local-first offline PWA &amp; 3D reader</a></li>
-        <li><a href="/case/mys-connect/">MYS Connect — Google Play community app &amp; RBAC portal</a></li>
-        <li><a href="/case/essencea/">Essencea — Edge-deployed Next.js 16 platform</a></li>
-        <li><a href="/case/batterypulse/">BatteryPulse — Pure-Rust Windows 11 taskbar monitor</a></li>
-        <li><a href="/Bikash-Kumar-Resume.pdf">Bikash Kumar — Resume (PDF)</a></li>
-      </ul>
+      <div class="card">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="badge">404 · Route Not Found</span>
+        <h1>PAGE TORN OUT</h1>
+        <p class="hand">Looks like this notebook page moved or never existed.</p>
+        <p class="lead">
+          The URL you requested could not be found on <strong>vikashin.tech</strong>. Jump back to the main portfolio,
+          read about Bikash Kumar, or open one of the eight flagship architecture case studies below.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn--ink" href="/">← Back to Home</a>
+          <a class="btn btn--gold" href="/about/">About Bikash</a>
+          <a class="btn btn--paper" href="/contact/">Contact</a>
+        </div>
+
+        <h2>Flagship Architecture Case Studies</h2>
+        <ul class="routes">
+          <li>
+            <a href="/case/ambry/">
+              <strong>Ambry</strong>
+              <span>Zero-server encrypted Android photo vault</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/bca-dojo/">
+              <strong>BCA Dojo</strong>
+              <span>Interactive 6-sem BCA notes, simulators &amp; 75 solvers</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/study/">
+              <strong>Study Schedule</strong>
+              <span>Local-first offline PWA &amp; 3D WebGL reader</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/mys-connect/">
+              <strong>MYS Connect</strong>
+              <span>Google Play community app &amp; RBAC portal</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/essencea/">
+              <strong>Essencea</strong>
+              <span>Edge-deployed Next.js 16 platform</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/oasis-restro/">
+              <strong>Oasis Cafe &amp; Restro</strong>
+              <span>Editorial dining showcase &amp; 250+ dish menu</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/icaies-2027/">
+              <strong>ICAIES³ 2027</strong>
+              <span>Amity University Patna international AI conference portal</span>
+            </a>
+          </li>
+          <li>
+            <a href="/case/batterypulse/">
+              <strong>BatteryPulse</strong>
+              <span>Pure-Rust Windows 11 taskbar monitor</span>
+            </a>
+          </li>
+          <li>
+            <a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">
+              <strong>Resume (PDF)</strong>
+              <span>Bikash Kumar · Full-Stack &amp; Systems</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </main>
+
+    <footer>
+      <div class="footer__inner">
+        <span>© 2026 Bikash Kumar · Vikashintech</span>
+        <nav class="footer__links" aria-label="Legal and site pages">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

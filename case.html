@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Architecture Case Study — Bikash Kumar (Vikashintech)</title>
-    <meta name="description" content="System architecture, tradeoffs, and engineering breakdown by Bikash Kumar (Vikashintech), Full-Stack, Android &amp; Systems Engineer." />
+    <meta
+      name="description"
+      content="System architecture, measured results, and engineering tradeoffs by Bikash Kumar (Vikashintech), Full-Stack, Android &amp; Systems Engineer."
+    />
     <meta name="author" content="Bikash Kumar (Vikashintech)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -16,7 +19,10 @@
     <meta property="og:site_name" content="Vikashintech" />
     <meta property="og:url" content="https://vikashin.tech/case/ambry/" />
     <meta property="og:title" content="Architecture Case Study — Vikashintech" />
-    <meta property="og:description" content="Engineering problem statement, system architecture, and implementation tradeoffs by Bikash Kumar (Vikashintech)." />
+    <meta
+      property="og:description"
+      content="Engineering problem statement, system architecture, measured results, and tradeoffs by Bikash Kumar (Vikashintech)."
+    />
     <meta property="og:image" content="https://vikashin.tech/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,10 +31,13 @@
     <meta name="twitter:site" content="@vikasintech" />
     <meta name="twitter:creator" content="@vikasintech" />
     <meta name="twitter:title" content="Architecture Case Study — Vikashintech" />
-    <meta name="twitter:description" content="System architecture and engineering breakdown by Bikash Kumar (Vikashintech)." />
+    <meta
+      name="twitter:description"
+      content="System architecture, KPI outcomes, and engineering breakdown by Bikash Kumar (Vikashintech)."
+    />
     <meta name="twitter:image" content="https://vikashin.tech/images/og-image.jpg" />
     <meta name="twitter:image:alt" content="Architecture Case Study — Bikash Kumar (Vikashintech)" />
-    <meta name="theme-color" content="#6FB2E8" />
+    <meta name="theme-color" content="#F8F7F2" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -37,140 +46,226 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&family=Syne:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&family=Syne:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
   </head>
-  <body class="case-page" data-chapter="day">
-    <div class="sky case-sky" aria-hidden="true"><div class="sky__sun"></div></div>
-    <div class="grain" aria-hidden="true"></div>
+  <body class="cs-page">
+    <a class="skip" href="#case-root">Skip to case study</a>
 
-    <header class="nav is-scrolled">
-      <a class="nav__brand brand" href="/#work" aria-label="Vikashintech home">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 36 32">
-            <path class="bm-l" d="M10.5 8.5 4 16l6.5 7.5" />
-            <path class="bm-v" d="M13.5 9.5 18 22.5 22.5 9.5" />
-            <path class="bm-r" d="M25.5 8.5 32 16l-6.5 7.5" />
-            <circle class="bm-dot" cx="18" cy="5.5" r="2.2" />
-          </svg>
-        </span>
-        <span class="brand__word"><em class="bw-name">vikash</em><span class="bw-mid">in</span><span class="bw-slash">/</span><span class="bw-tech">tech</span></span>
-      </a>
-      <nav class="nav__links" aria-label="Case study sections">
-        <a href="/#work">← All work</a>
-        <a href="#problem">Problem</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#tradeoff">Tradeoff</a>
-        <a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      </nav>
-      <div class="nav__tools">
-        <a class="nav__resume nav__resume--mobile" href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn btn--light nav__cta" href="/#contact">Let’s talk</a>
+    <header class="studio-nav">
+      <div class="studio-nav__inner">
+        <div class="studio-nav__left">
+          <a class="studio-nav__brand" href="/" aria-label="Vikashintech Home">
+            <span class="studio-nav__brand-dot" aria-hidden="true"></span>
+            <span>VIKASH</span>
+          </a>
+          <nav class="studio-nav__tabs" aria-label="Primary navigation">
+            <a class="studio-nav__tab" href="/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" /></svg>
+              <span>HOME</span>
+            </a>
+            <a class="studio-nav__tab" href="/about/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>
+              <span>ABOUT</span>
+            </a>
+            <a class="studio-nav__tab is-active" href="/#work" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1" /><rect x="14" y="4" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+              <span>WORK</span>
+            </a>
+            <a class="studio-nav__tab" href="/#lab">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v5.5L5.2 17a2.5 2.5 0 0 0 2.1 3.8h9.4a2.5 2.5 0 0 0 2.1-3.8L14 8.5V3" /></svg>
+              <span>LAB</span>
+            </a>
+          </nav>
+        </div>
+        <div class="studio-nav__right">
+          <div class="social-dots" data-render="socialDots" aria-label="Social links"></div>
+          <a class="studio-nav__resume" href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">RESUME</a>
+          <a class="studio-nav__cta" href="/contact/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.6 13.4a5.2 5.2 0 0 1 7.4-7.4 5.2 5.2 0 0 1 7.4 7.4z" /></svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
       </div>
     </header>
 
-    <main class="cs shell" id="case-root">
-      <a class="cs__back" href="/#work">
+    <main class="cs-main shell" id="case-root">
+      <a class="cs-back" href="/#work">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-        Back to production engineering
+        Back to Featured Works
       </a>
 
-      <header class="cs__hero">
-        <div class="cs__meta-top">
-          <span class="pill pill--soft" data-cs="index">01 / 05</span>
-          <span class="cs__platform" data-cs="platform"></span>
-          <span class="cs__year" data-cs="year"></span>
+      <header class="cs-header">
+        <div class="cs-header__main">
+          <p class="cs-date">
+            <span data-cs="date">NOV 2026</span>
+            <span aria-hidden="true">·</span>
+            <span data-cs="index">01 / 08</span>
+          </p>
+          <h1 class="cs-title" data-cs="title"></h1>
+          <p class="cs-tagline" data-cs="kind"></p>
+          <p class="cs-summary" data-cs="summary"></p>
+          <div class="cs-tags">
+            <span class="cs-tag" data-cs="platform"></span>
+            <span class="cs-tag" data-cs="year"></span>
+          </div>
+          <div class="cs-actions">
+            <a class="btn-ink" data-cs-href="live" href="https://ambry.vikashin.tech/" target="_blank" rel="noopener">
+              <span class="btn-ink__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+              <span data-cs="cta-label">Live site</span>
+            </a>
+            <a class="btn-paper" data-cs-href="repo" href="https://github.com/cypherninjaa/free-storage" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
         </div>
-        <h1 class="cs__title" data-cs="title"></h1>
-        <p class="cs__kind" data-cs="kind"></p>
-        <p class="cs__summary" data-cs="summary"></p>
-        <div class="cs__actions">
-          <a class="btn btn--ink" data-cs-href="live" href="#" target="_blank" rel="noopener">Live site</a>
-          <a class="btn btn--outline" data-cs-href="repo" href="#" target="_blank" rel="noopener">Source on GitHub</a>
-        </div>
+
+        <dl class="cs-meta-grid" aria-label="Project metadata">
+          <div class="sticky-meta sticky-meta--blue">
+            <dt>ROLE</dt>
+            <dd data-cs="role"></dd>
+          </div>
+          <div class="sticky-meta sticky-meta--butter">
+            <dt>TIMELINE</dt>
+            <dd data-cs="timeline"></dd>
+          </div>
+          <div class="sticky-meta sticky-meta--mint">
+            <dt>STACK</dt>
+            <dd data-cs="stack-short"></dd>
+          </div>
+          <div class="sticky-meta sticky-meta--pink">
+            <dt>IMPACT</dt>
+            <dd data-cs="impact"></dd>
+          </div>
+        </dl>
       </header>
 
-      <section class="cs__stage" aria-label="Product showcase">
-        <div class="cs__media" data-cs="media"></div>
-        <div class="cs__outcome-bar" data-cs="result"></div>
+      <section class="cs-stage" aria-label="Product showcase">
+        <span class="tape tape--tl tape--sky" aria-hidden="true"></span>
+        <span class="tape tape--tr tape--butter" aria-hidden="true"></span>
+        <div class="cs-frame" data-cs="media"></div>
+        <div class="cs-outcome-bar" data-cs="result"></div>
       </section>
 
-      <div class="cs__grid">
-        <article class="cs__card cs__card--wide" id="problem">
-          <p class="cs__eyebrow">01 · Problem Statement</p>
+      <section class="cs-results" id="results" aria-labelledby="results-heading">
+        <div class="cs-results__head">
+          <span class="hand-note">The Results</span>
+          <h2 id="results-heading">Measured engineering impact</h2>
+        </div>
+        <div class="kpi-grid" data-cs="metrics"></div>
+      </section>
+
+      <div class="cs-grid">
+        <article class="cs-card cs-card--wide" id="problem">
+          <p class="cs-eyebrow">01 · Problem Statement</p>
           <h2>Technical constraints &amp; bottleneck</h2>
           <p data-cs="problem"></p>
         </article>
 
-        <article class="cs__card cs__card--wide" id="architecture">
-          <p class="cs__eyebrow">02 · System Architecture</p>
+        <article class="cs-card cs-card--wide" id="architecture">
+          <p class="cs-eyebrow">02 · System Architecture</p>
           <h2>Data flow &amp; execution pipeline</h2>
           <div data-cs="arch"></div>
         </article>
 
-        <article class="cs__card cs__card--wide" id="tradeoff">
-          <p class="cs__eyebrow">03 · Key Engineering Tradeoff</p>
+        <article class="cs-card cs-card--wide" id="tradeoff">
+          <p class="cs-eyebrow">03 · Key Engineering Tradeoff</p>
           <h2>Design decision under real-world constraints</h2>
           <p data-cs="tradeoff"></p>
         </article>
 
-        <article class="cs__card">
-          <p class="cs__eyebrow">04 · Core Implementation</p>
+        <article class="cs-card" id="deliverables">
+          <p class="cs-eyebrow">04 · Core Deliverables</p>
           <h2>Engineering deliverables</h2>
-          <ul class="cs__list" data-cs="did"></ul>
+          <ul class="cs-list" data-cs="did"></ul>
         </article>
 
-        <article class="cs__card">
-          <p class="cs__eyebrow">05 · Technology Stack</p>
+        <article class="cs-card" id="stack">
+          <p class="cs-eyebrow">05 · Technology Stack</p>
           <h2>Runtimes, frameworks &amp; tooling</h2>
-          <ul class="cs__stack" data-cs="stack"></ul>
+          <ul class="cs-stack" data-cs="stack"></ul>
         </article>
       </div>
 
-      <nav class="cs__pager" aria-label="More case studies" data-cs="pager"></nav>
+      <nav class="cs-pager" aria-label="More case studies" data-cs="pager"></nav>
     </main>
 
-    <footer class="footer">
-      <div class="footer__inner shell">
-        <a class="footer__top" href="/#work">
-          <span class="footer__sun" aria-hidden="true"></span>
-          Explore all systems
-        </a>
-        <ul class="footer__links" data-render="socials"></ul>
-        <p class="footer__fine">
+    <footer class="studio-footer">
+      <div class="studio-footer__inner">
+        <div class="studio-footer__cols">
+          <div>
+            <a class="studio-footer__brand" href="/">VIKASH</a>
+            <p class="studio-footer__bio">
+              Bikash Kumar (Vikashintech) — Full-Stack, Android &amp; Systems Engineer building reliable web, mobile, and native software from Patna, India.
+            </p>
+            <div class="studio-footer__status-row">
+              <span class="presence-pill">
+                <span class="dot" aria-hidden="true"></span>
+                <span data-live-ist>Patna, IN · IST</span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="studio-footer__heading">Navigate</h2>
+            <ul class="studio-footer__list">
+              <li><a href="/">Home</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/#work">Case Studies</a></li>
+              <li><a href="/#lab">Interactive Lab</a></li>
+              <li><a href="/contact/">Contact</a></li>
+              <li><a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="studio-footer__heading">Policies &amp; Legal</h2>
+            <ul class="studio-footer__list">
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Service</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+              <li><a href="mailto:vikashkelly@gmail.com">vikashkelly@gmail.com</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="studio-footer__heading">Profiles</h2>
+            <ul class="studio-footer__list" data-render="socials"></ul>
+          </div>
+        </div>
+
+        <div class="studio-footer__bottom">
           <span>© 2026 Bikash Kumar · Vikashintech</span>
-          <a href="mailto:vikashkelly@gmail.com">vikashkelly@gmail.com</a>
-          <a href="/Bikash-Kumar-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        </p>
+          <span>Patna, Bihar, India · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></span>
+        </div>
       </div>
     </footer>
 
-    <!-- Mobile bottom dock for case study page -->
-    <nav class="dock is-scrolled" aria-label="Case study mobile navigation">
-      <a class="dock__link" href="/#work">
+    <nav class="mobile-dock" aria-label="Case study mobile navigation">
+      <a class="mobile-dock__link" href="/#work">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
         <span>Work</span>
       </a>
-      <a class="dock__link" href="#problem">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v4m0 4h.01" /></svg>
-        <span>Problem</span>
+      <a class="mobile-dock__link" href="#results">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-6" /></svg>
+        <span>Results</span>
       </a>
-      <a class="dock__link" href="#architecture">
+      <a class="mobile-dock__link" href="#architecture">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5" /><rect x="14" y="4" width="7" height="6" rx="1.5" /><rect x="8.5" y="14" width="7" height="6" rx="1.5" /><path d="M10 7h4M12 10v4" /></svg>
         <span>Arch</span>
       </a>
-      <a class="dock__link" href="#tradeoff">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 4 14 2-7h3" /></svg>
-        <span>Tradeoff</span>
+      <a class="mobile-dock__link" href="/contact/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>
+        <span>Contact</span>
       </a>
-      <a class="dock__link" data-cs-href="next" href="/case/study/">
+      <a class="mobile-dock__link" data-cs-href="next" href="/case/study/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         <span>Next</span>
       </a>
