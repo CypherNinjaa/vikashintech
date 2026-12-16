@@ -265,7 +265,7 @@ export const projects = [
     problem:
       'Local salon sites are usually slow CMS templates that stall on mobile data and bury pricing and booking links three menus deep.',
     arch: {
-      caption: 'Edge-cached Next.js 16 site tuned for mobile and 5G visitors',
+      caption: 'Edge-cached Next.js 16 site tuned for mobile visitors',
       nodes: [
         { label: 'Next.js 16 App', sub: 'Catalog · Team · Gallery' },
         { label: 'Cloudflare Edge', sub: 'Wrangler Workers Runtime' },

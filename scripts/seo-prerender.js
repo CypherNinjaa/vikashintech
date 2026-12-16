@@ -638,7 +638,7 @@ function buildAboutPage(stylesheetTags) {
         <section class="about-page-grid" aria-label="Engineering story">
           <div class="about-story-card">
             <p class="about-story-card__lead">
-              I enjoy taking messy real-world problems and turning them into software that loads fast on mobile and 5G, works
+              I enjoy taking messy real-world problems and turning them into software that loads fast on mobile, works
               offline when networks drop, and holds up in production.
             </p>
             <p>
