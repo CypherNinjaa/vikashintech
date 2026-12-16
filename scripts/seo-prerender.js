@@ -283,6 +283,12 @@ function buildLegacyCaseRedirectHtml() {
     <title>Architecture Case Studies — Bikash Kumar (Vikashintech)</title>
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#F8F7F2" />
+    <meta name="google-adsense-account" content="ca-pub-9726297865902200" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9726297865902200"
+      crossorigin="anonymous"
+    ></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (function () {
@@ -519,6 +525,12 @@ function renderStandalonePage({
     <meta name="twitter:image" content="${SITE_URL}/images/og-image.jpg" />
     <meta name="twitter:image:alt" content="${esc(title)}" />
     <meta name="theme-color" content="#F8F7F2" />
+    <meta name="google-adsense-account" content="ca-pub-9726297865902200" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9726297865902200"
+      crossorigin="anonymous"
+    ></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
