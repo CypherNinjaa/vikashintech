@@ -263,9 +263,9 @@ export const projects = [
     summary:
       'Production website for Essencea Unisex Salon in Patna, built with Next.js 16, React 19, and Tailwind CSS 4 on Cloudflare Workers. It brings together service menus, bridal packages, local Schema.org SEO, and direct WhatsApp and phone booking.',
     problem:
-      'Local salon sites are usually slow CMS templates that stall on 4G mobile data and bury pricing and booking links three menus deep.',
+      'Local salon sites are usually slow CMS templates that stall on mobile data and bury pricing and booking links three menus deep.',
     arch: {
-      caption: 'Edge-cached Next.js 16 site tuned for mobile 4G visitors',
+      caption: 'Edge-cached Next.js 16 site tuned for mobile and 5G visitors',
       nodes: [
         { label: 'Next.js 16 App', sub: 'Catalog · Team · Gallery' },
         { label: 'Cloudflare Edge', sub: 'Wrangler Workers Runtime' },
@@ -274,7 +274,7 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Showing large bridal and salon photos with smooth transitions without hurting LCP on Indian 4G networks meant enforcing strict image size budgets, serving from Cloudflare Workers at the edge, and keeping a one-tap WhatsApp booking link visible at every scroll depth.',
+      'Showing large bridal and salon photos with smooth transitions without hurting LCP on mobile networks meant enforcing strict image size budgets, serving from Cloudflare Workers at the edge, and keeping a one-tap WhatsApp booking link visible at every scroll depth.',
     did: [
       'Built modular service catalog, bridal showcase, membership, gallery, and specialist pages in Next.js 16 and TypeScript',
       'Added LocalBusiness Schema.org markup, Open Graph tags, Google Maps embeds, and one-tap WhatsApp booking',
@@ -478,7 +478,7 @@ export const services = [
     title: 'Edge, Speed & Systems',
     tag: 'Low-Latency',
     tone: 'cobalt',
-    text: 'Cloudflare Workers and Pages setups, Core Web Vitals tuning for 4G networks, client-side crypto, and tiny native Rust utilities.',
+    text: 'Cloudflare Workers and Pages setups, Core Web Vitals tuning for mobile networks, client-side crypto, and tiny native Rust utilities.',
     deliverables: ['Cloudflare Workers & Pages', 'Rust / Win32 / Web Crypto', 'CWV & Memory Profiling'],
   },
 ];
