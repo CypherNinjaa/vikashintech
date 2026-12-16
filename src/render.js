@@ -30,6 +30,37 @@ const socialIcons = {
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5 9.5 4.5a3.5 3.5 0 0 1 5 0l5 5a3.5 3.5 0 0 1 0 5l-5 5a3.5 3.5 0 0 1-5 0l-5-5a3.5 3.5 0 0 1 0-5z"/><circle cx="12" cy="12" r="2.6"/></svg>',
 };
 
+const techIcons = {
+  react:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1" fill="#087EA4"/><g fill="none" stroke="#087EA4" stroke-width="1.45"><ellipse cx="12" cy="12" rx="9.6" ry="3.8"/><ellipse cx="12" cy="12" rx="9.6" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.6" ry="3.8" transform="rotate(120 12 12)"/></g></svg>',
+  nextjs:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#111111"/><path d="M8.5 16.5V7.9l8.7 11.1M15.5 7.9v5.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  typescript:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3.5" fill="#3178C6"/><path d="M6.2 11.4h5.4M8.9 11.4v6.7M17.9 12.4c-.5-.6-1.3-1-2.3-1-1.3 0-2.1.6-2.1 1.6 0 1 .7 1.4 2.1 1.8 1.5.4 2.4.9 2.4 2.1 0 1.3-1 2.1-2.6 2.1-1.2 0-2.1-.4-2.7-1.1" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  flutter:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.1 2.2 4.3 12l3 3 12.8-12.8h-6z" fill="#47C5FB"/><path d="M14.1 11.2 8.8 16.5l3 3 8.3-8.3h-6z" fill="#00B5F8"/><path d="m8.8 16.5 3-3 3 3-3 3z" fill="#00569E"/><path d="m11.8 19.5 2.3 2.3h6l-5.3-5.3z" fill="#00569E"/></svg>',
+  kotlin:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18l-9 9 9 9H3z" fill="#7F52FF"/><path d="M3 3h9.4L3 12.4z" fill="#C711E1"/><path d="M3 12.4 12.4 3H21L3 21z" fill="#E44857" opacity=".82"/></svg>',
+  reactnative:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1" fill="#0284C7"/><g fill="none" stroke="#0284C7" stroke-width="1.45"><ellipse cx="12" cy="12" rx="9.3" ry="3.7" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.3" ry="3.7" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="9.3" ry="3.7" transform="rotate(150 12 12)"/></g></svg>',
+  nodejs:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1z" fill="#539E43"/><path d="M9.3 15.1V8.9l5.4 6.2V8.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  postgresql:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8C7.4 3.8 4.2 6.3 4.2 10.6c0 3.3 1.9 5.4 4.2 6.3l.4 3.4 2.8-1.6c.4.1.9.1 1.4.1 3.8 0 6.8-2.7 6.8-7.1 0-4.9-3.1-7.9-7.8-7.9z" fill="none" stroke="#336791" stroke-width="1.85" stroke-linejoin="round"/><circle cx="9.6" cy="9.6" r="1.1" fill="#336791"/><path d="M13.5 12.2c1.2.4 2.1 1.6 1.8 3.3-.2 1.4.6 2.6 2.1 2.4" fill="none" stroke="#336791" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  prisma:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2.5a1.1 1.1 0 0 0-2 .1L4.4 16a1.1 1.1 0 0 0 .3 1.4l4.2 3.4a1.2 1.2 0 0 0 1.2.2l9.2-2.8a1.1 1.1 0 0 0 .7-1.5z" fill="none" stroke="#2D3748" stroke-width="1.85" stroke-linejoin="round"/><path d="M11.6 4.1 9.6 19.9" fill="none" stroke="#2D3748" stroke-width="1.65" stroke-linecap="round"/></svg>',
+  supabase:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21.4c-.5.6-1.7.3-1.7-.5v-7.4h7.9c1 0 1.6 1.1 1 1.9l-7.2 6z" fill="#3ECF8E"/><path d="M10.6 2.6c.5-.6 1.7-.3 1.7.5v7.4H4.4c-1 0-1.6-1.1-1-1.9l7.2-6z" fill="#249361"/></svg>',
+  rust:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="#CE422B" stroke-width="1.85" stroke-dasharray="2.6 1.4"/><path d="M9 15.8V8.2h4a2.2 2.2 0 0 1 0 4.4H9m3.6 0 2.5 3.2" fill="none" stroke="#CE422B" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  threejs:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 4.8 20.4 9.5 8.2 20.6z" fill="none" stroke="#161618" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.1 7.2 6.1 12.7l8.2 2.3z" fill="none" stroke="#161618" stroke-width="1.45" stroke-linejoin="round"/></svg>',
+  gsap:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#0AE448"/><path d="M15.4 9.2A4.4 4.4 0 1 0 16.2 13.6h-3.7" fill="none" stroke="#0B1910" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cloudflare:
+    '<svg class="stack-tile__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3 17.8H6.3a3.5 3.5 0 0 1-.4-7A5.4 5.4 0 0 1 16.1 9.5a3.8 3.8 0 0 1 1.2 8.3z" fill="#F38020"/><path d="M17.8 17.8h2.3a2.2 2.2 0 0 0 .2-4.4 3.1 3.1 0 0 0-2.9-1.4" fill="none" stroke="#FAAD3F" stroke-width="1.85" stroke-linecap="round"/></svg>',
+};
+
 export const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const pad = (n) => String(n).padStart(2, '0');
@@ -171,7 +202,7 @@ export const renderers = {
     stack
       .map(
         (s) =>
-          `<li class="stack-tile" title="${esc(s.name)}"><span class="stack-tile__badge" aria-hidden="true">${esc(s.badge || s.name.slice(0, 2))}</span><span>${esc(s.name)}</span></li>`,
+          `<li class="stack-tile" title="${esc(s.name)}"><span class="stack-tile__icon" aria-hidden="true">${techIcons[s.id] || ''}</span><span>${esc(s.name)}</span></li>`,
       )
       .join(''),
 

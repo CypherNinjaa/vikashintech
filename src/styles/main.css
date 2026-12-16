@@ -1321,17 +1321,17 @@
   font-weight: 600;
   transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease;
 }
-.stack-tile__badge {
-  display: grid;
+.stack-tile__icon {
+  display: inline-grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  background: var(--gold);
-  color: var(--ink);
-  font-size: 0.62rem;
-  font-weight: 800;
-  border: 1px solid var(--ink-border);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.stack-tile__svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 .stack-tile:hover {
   transform: translateY(-2px);

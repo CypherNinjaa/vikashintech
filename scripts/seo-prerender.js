@@ -365,7 +365,7 @@ function renderStudioFooter() {
           <div>
             <a class="studio-footer__brand" href="/">VIKASH</a>
             <p class="studio-footer__bio">
-              Bikash Kumar (Vikashintech) — Full-Stack, Android &amp; Systems Engineer building reliable web, mobile, and native software from Patna, India.
+              Bikash Kumar (Vikashintech). Full-Stack, Android, and Systems Engineer building web, mobile, and native software from Patna, India.
             </p>
             <div class="studio-footer__status-row">
               <span class="presence-pill">
@@ -599,12 +599,7 @@ function buildAboutPage(stylesheetTags) {
     )
     .join('');
 
-  const stackHtml = stack
-    .map(
-      (s) =>
-        `<li class="stack-tile"><span class="stack-tile__badge">${esc(s.badge || '')}</span><span>${esc(s.name)}</span></li>`,
-    )
-    .join('');
+  const stackHtml = renderers.stack();
 
   const numbersHtml = numbers
     .map(
@@ -630,9 +625,8 @@ function buildAboutPage(stylesheetTags) {
           <p class="page-hero__crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>About</span></p>
           <h1 class="page-hero__title">ABOUT BIKASH KUMAR</h1>
           <p class="page-hero__sub">
-            Full-Stack, Android &amp; Systems Software Engineer in Patna, Bihar, India — shipping production Next.js platforms,
-            Google Play Android applications, encrypted local-first apps, and native Rust tools under the studio name
-            <strong>Vikashintech</strong>.
+            Full-Stack, Android, and Systems Engineer in Patna, Bihar, India. I build Next.js sites, Google Play Android
+            apps, offline-first tools, and native Rust utilities under <strong>Vikashintech</strong>.
           </p>
           <div class="page-hero__meta">
             <span class="page-meta-pill page-meta-pill--gold">${esc(person.availability)}</span>
@@ -644,23 +638,22 @@ function buildAboutPage(stylesheetTags) {
         <section class="about-page-grid" aria-label="Engineering story">
           <div class="about-story-card">
             <p class="about-story-card__lead">
-              I like taking messy real-world constraints and turning them into software that feels instant, stays reliable
-              offline or on 4G, and ships cleanly to production.
+              I enjoy taking messy real-world problems and turning them into software that loads fast on 4G, works
+              offline when networks drop, and holds up in production.
             </p>
             <p>
-              I’m <strong>Bikash Kumar (Vikashintech)</strong>. My engineering focus spans full-stack web architecture,
-              native and cross-platform Android development, and low-level systems programming. Whether I am designing a
-              46-route role-based clinical residency logbook at <strong>AIIMS Patna</strong>, re-architecting Immich’s
-              Flutter client into <strong>Ambry</strong> so photos encrypt on-device with Argon2id and AES-256-GCM without
-              any backend server, or compiling a Windows 11 Bluetooth battery telemetry monitor (<strong>BatteryPulse</strong>)
-              down to a 296 KB pure-Rust binary, I take end-to-end ownership from database schema and threat model to UI
-              polish.
+              I’m <strong>Bikash Kumar (Vikashintech)</strong>. Most of my work sits across full-stack web apps,
+              Android clients, and small systems tools. At <strong>AIIMS Patna</strong>, I built a 46-route role-based
+              residency logbook for doctors. On the side, I forked Immich’s Flutter client into <strong>Ambry</strong>
+              so photos encrypt locally with Argon2id and AES-256-GCM without a storage server, and wrote
+              <strong>BatteryPulse</strong>, a Windows 11 Bluetooth battery monitor that compiles down to a 296 KB
+              pure-Rust executable.
             </p>
             <p>
-              Before writing code, I map data boundaries, failure modes, and latency budgets. In production, I verify
-              memory footprint, Core Web Vitals, accessibility, and deployment pipelines on real devices. Alongside my
-              BCA studies and leadership as Tech Head of the Technocrats Club at <strong>Amity University Patna</strong>,
-              I work with engineering teams and founders on high-impact web and mobile products.
+              Before coding, I map out the database tables, access rules, and failure cases. Before shipping, I test
+              memory usage, Core Web Vitals, and mobile layouts on real hardware. Alongside my BCA degree and serving as
+              Tech Head of the Technocrats Club at <strong>Amity University Patna</strong>, I build production web and
+              mobile software for teams and founders.
             </p>
 
             <div class="callout-note callout-note--butter">
@@ -813,8 +806,8 @@ function buildContactPage(stylesheetTags) {
           <p class="page-hero__crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></p>
           <h1 class="page-hero__title">LET'S TALK</h1>
           <p class="page-hero__sub">
-            Hiring for a Software Engineer / Full-Stack role, scoping a web or Android product, or have a question about one of my
-            open-source builds? Drop a note below or email me directly.
+            Hiring for a Software Engineer role, planning a web or Android project, or asking about an open-source repo?
+            Send a message below or email me directly.
           </p>
           <div class="page-hero__meta">
             <span class="page-meta-pill page-meta-pill--gold">Replies within 24 hours (IST)</span>
@@ -947,9 +940,9 @@ function buildPrivacyPolicyPage(stylesheetTags) {
 
         <article class="legal-body">
           <div class="callout-note callout-note--sky">
-            <strong>Plain-English Summary:</strong> This site does not require user accounts, does not sell personal data,
-            uses cookie-free Cloudflare Web Analytics for performance metrics, and may display third-party advertisements
-            served by Google AdSense (which uses advertising cookies that you can opt out of at any time).
+            <strong>Plain-English Summary:</strong> This site has no user accounts and never sells personal data. It uses
+            cookie-free Cloudflare Web Analytics for traffic and speed metrics, and may show ads served by Google AdSense
+            (which uses advertising cookies you can turn off at any time).
           </div>
 
           <h2 id="operator">1. Site Operator &amp; Scope</h2>
@@ -1011,9 +1004,9 @@ function buildPrivacyPolicyPage(stylesheetTags) {
 
           <h2 id="contact-data">4. Contact Form Data Collection, Purpose &amp; Retention</h2>
           <p>
-            When you voluntarily submit an inquiry through the contact forms on the homepage or on
-            <a href="/contact/">/contact/</a>, we collect only the information you enter—typically your name, email address,
-            inquiry category, and message content.
+            When you send a message through the contact forms on the homepage or on
+            <a href="/contact/">/contact/</a>, we collect only what you type into the form: your name, email address,
+            inquiry type, and message.
           </p>
           <ul>
             <li>
@@ -1038,11 +1031,10 @@ function buildPrivacyPolicyPage(stylesheetTags) {
 
           <h2 id="hosting">5. Hosting &amp; Infrastructure Server Logs</h2>
           <p>
-            This Site is delivered as static HTML, CSS, JavaScript, and media assets hosted on <strong>GitHub Pages</strong>
-            and routed through <strong>Cloudflare</strong> DNS/CDN infrastructure. Like virtually all web infrastructure,
-            GitHub and Cloudflare may automatically process standard HTTP request metadata—such as IP address, browser user
-            agent, requested URL, referring page, and timestamp—strictly for security, abuse prevention, DDoS mitigation, and
-            service reliability.
+            This Site is served as static HTML, CSS, JavaScript, and media files hosted on <strong>Cloudflare Pages</strong>
+            and delivered through <strong>Cloudflare</strong> DNS and edge infrastructure. Like standard web hosts,
+            Cloudflare automatically processes basic HTTP request logs (IP address, browser user agent, requested URL,
+            referring page, and timestamp) strictly for security, abuse prevention, DDoS protection, and uptime.
           </p>
 
           <h2 id="external">6. External Links, Interactive Demos &amp; Third-Party Platforms</h2>
@@ -1058,9 +1050,9 @@ function buildPrivacyPolicyPage(stylesheetTags) {
 
           <h2 id="rights">7. Your Privacy Rights (GDPR, CCPA &amp; Indian DPDP Act)</h2>
           <p>
-            Depending on your jurisdiction—including the European Economic Area (EEA) and United Kingdom under the
-            <strong>GDPR / UK GDPR</strong>, California residents under the <strong>CCPA / CPRA</strong>, and residents of
-            India under the <strong>Digital Personal Data Protection (DPDP) Act</strong>—you have the right to:
+            Depending on where you live, including the EEA and UK under the <strong>GDPR / UK GDPR</strong>, California
+            under the <strong>CCPA / CPRA</strong>, and India under the <strong>Digital Personal Data Protection (DPDP) Act</strong>,
+            you have the right to:
           </p>
           <ul>
             <li>Request confirmation of whether we hold personal information about you and request a copy of that data.</li>
@@ -1156,10 +1148,10 @@ function buildTermsPage(stylesheetTags) {
             case study articles, or personal branding as your own work without prior written permission.
           </p>
           <div class="callout-note callout-note--mint">
-            <strong>Open-Source Software Notice:</strong> Public source-code repositories linked from this Site are governed
-            by the specific open-source license declared in each repository—for example, <strong>Ambry</strong> is licensed
-            under <strong>GNU AGPL v3</strong> and <strong>BatteryPulse</strong> is licensed under the <strong>MIT License</strong>.
-            Nothing in these website terms restricts the rights granted to you under those open-source licenses.
+            <strong>Open-Source Software Notice:</strong> Public repositories linked from this Site follow the open-source
+            license in each repo. For example, <strong>Ambry</strong> uses <strong>GNU AGPL v3</strong> and
+            <strong>BatteryPulse</strong> uses the <strong>MIT License</strong>. Nothing on this website limits your rights
+            under those licenses.
           </div>
 
           <h2 id="acceptable-use">3. Acceptable Use</h2>
@@ -1182,19 +1174,17 @@ function buildTermsPage(stylesheetTags) {
 
           <h2 id="warranties">5. Disclaimer of Warranties</h2>
           <p>
-            This Site and all technical documentation, interactive browser widgets, and architecture notes provided herein
-            are offered on an <strong>“AS IS”</strong> and <strong>“AS AVAILABLE”</strong> basis, without warranties of any
-            kind—whether express, implied, or statutory—including implied warranties of merchantability, fitness for a
-            particular purpose, accuracy, or non-infringement. Any client or consulting work performed by Bikash Kumar is
-            governed exclusively by a separate written agreement or statement of work.
+            This Site and all technical notes, interactive browser widgets, and case studies on it are provided
+            <strong>“AS IS”</strong> and <strong>“AS AVAILABLE”</strong>, without express, implied, or statutory warranties
+            of merchantability, fitness for a particular purpose, accuracy, or non-infringement. Any client or consulting
+            work by Bikash Kumar is covered by its own separate written agreement.
           </p>
 
           <h2 id="liability">6. Limitation of Liability</h2>
           <p>
-            To the fullest extent permitted by applicable law, Bikash Kumar (Vikashintech) shall not be liable for any
-            indirect, incidental, consequential, special, or punitive damages—including loss of data, revenue, or profits—arising
-            out of or related to your access to, use of, or inability to use this Site, its case study content, or any
-            external resources linked from it.
+            To the extent allowed by applicable law, Bikash Kumar (Vikashintech) is not liable for indirect, incidental,
+            consequential, special, or punitive damages (including lost data, revenue, or profits) resulting from your use
+            of, or inability to use, this Site, its case studies, or external resources linked from it.
           </p>
 
           <h2 id="changes">7. Modifications to the Site &amp; Terms</h2>
@@ -1261,31 +1251,28 @@ function buildDisclaimerPage(stylesheetTags) {
         <article class="legal-body">
           <h2 id="informational">1. General &amp; Educational Portfolio Information</h2>
           <p>
-            All content published on <a href="https://vikashin.tech/">https://vikashin.tech</a>—including system architecture
-            case studies, cryptography descriptions, software performance notes, and project walkthroughs—is provided in good
-            faith for general informational, educational, and professional portfolio purposes only. Nothing on this Site
-            constitutes formal legal advice, a third-party security audit, a compliance certification, or a binding service
-            level agreement.
+            Everything published on <a href="https://vikashin.tech/">https://vikashin.tech</a>, including architecture case
+            studies, cryptography notes, performance benchmarks, and project write-ups, is shared for general informational,
+            educational, and portfolio purposes. Nothing here is legal advice, a third-party security audit, a compliance
+            certification, or a binding service agreement.
           </p>
 
           <h2 id="benchmarks">2. Engineering Benchmarks &amp; Reported Metrics</h2>
           <p>
-            Technical measurements referenced across our case studies—such as BatteryPulse’s ~296 KB release binary size and
-            ~0.35 MB idle RAM footprint, Study Schedule’s 60 fps WebGL rendering, MYS Connect’s 500+ verified community
-            members, or AIIMS Patna’s 46-route RBAC internship deliverable—reflect real engineering builds measured under
-            specific test environments and release versions at the time of publication. Actual binary sizes, memory usage,
-            frame rates, and load times vary across operating system builds, hardware configurations, network conditions,
-            and subsequent software updates.
+            Numbers cited in case studies (such as BatteryPulse’s ~296 KB release binary and ~0.35 MB idle RAM, Study
+            Schedule’s 60 fps WebGL rendering, MYS Connect’s 500+ verified members, and AIIMS Patna’s 46-route RBAC
+            internship logbook) come from real builds measured on specific test hardware and versions at publication time.
+            Binary size, memory usage, frame rates, and load speed can vary across OS versions, devices, networks, and
+            later updates.
           </p>
 
           <h2 id="trademarks">3. External Links &amp; Third-Party Trademarks</h2>
           <p>
-            References on this Site to organizations, platforms, and technologies—including AIIMS Patna, C-DAC Patna, Amity
+            Mentions of organizations, platforms, and tools on this Site (including AIIMS Patna, C-DAC Patna, Amity
             University Patna, IEEE Student Branch, Maheshwari Yuva Sangathan Ranchi, Essencea, Oasis Cafe &amp; Restro,
             Study With Ritesh, Google Play, Android, Windows 11, Cloudflare, GitHub, Telegram / TDLib, Next.js, React,
-            Flutter, Kotlin, and Rust—are strictly factual and descriptive of projects built, internships completed, or
-            technologies utilized. All product names, logos, and trademarks remain the property of their respective owners
-            and do not imply official sponsorship or endorsement of this Site.
+            Flutter, Kotlin, and Rust) simply describe projects built, internships completed, or technologies used. All
+            product names, logos, and trademarks belong to their respective owners and do not imply endorsement.
           </p>
           <p>
             External links are provided for convenience and verification. We do not guarantee the ongoing accuracy, security,
@@ -1307,10 +1294,9 @@ function buildDisclaimerPage(stylesheetTags) {
 
           <h2 id="demos">5. Client-Side Interactive Widgets</h2>
           <p>
-            Interactive demonstrations on the homepage—such as the BatteryPulse Windows 11 taskbar pill simulator and the
-            Ambry Web Crypto SHA-256 / AES-GCM cipher workbench—are educational browser simulations executed locally on your
-            device. They are designed to illustrate architectural concepts and should not be used to process sensitive
-            production secrets or credentials.
+            Interactive demos on the homepage (the BatteryPulse taskbar simulator and the Ambry Web Crypto SHA-256 / AES-GCM
+            cipher bench) run locally inside your browser to show how those features work. Do not paste real production
+            secrets or passwords into demo fields.
           </p>
 
           <h2 id="contact">6. Questions &amp; Corrections</h2>

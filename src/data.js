@@ -45,9 +45,9 @@ export const projects = [
     stack: ['Flutter', 'Dart', 'Kotlin / JNI', 'Rust', 'SQLite', 'TDLib', 'AES-256-GCM'],
     result: 'Client-side Argon2id + AES-256-GCM · 0 backend servers · AGPL v3',
     metrics: [
-      { value: '0', label: 'Backend storage servers required — 100% client-side vault', tone: 'blue' },
-      { value: '256-bit', label: 'AES-256-GCM + Argon2id on-device authenticated encryption', tone: 'butter' },
-      { value: '24-word', label: 'Keystore-backed recovery kit + daily encrypted SQLite snapshots', tone: 'mint' },
+      { value: '0', label: 'Backend storage servers needed. Everything stays encrypted on your phone.', tone: 'blue' },
+      { value: '256-bit', label: 'AES-256-GCM and Argon2id encryption run directly on the device', tone: 'butter' },
+      { value: '24-word', label: 'Keystore-backed recovery phrase with daily encrypted SQLite snapshots', tone: 'mint' },
     ],
     url: 'https://ambry.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa/free-storage',
@@ -62,11 +62,11 @@ export const projects = [
     tint: '#D98A4E',
     artBg: '#F6F2EA',
     summary:
-      'Open-source Android photo and video backup client that persists end-to-end encrypted media inside private Telegram channels with zero intermediary servers. Adapted Immich’s Flutter codebase so cryptographic hashing, EXIF indexing, thumbnail generation, albums, and local search all execute directly on-device.',
+      'Open-source Android photo and video backup app that encrypts media on your phone and stores it inside private Telegram channels with no backend server in between. I forked Immich’s Flutter client so SHA hashing, EXIF indexing, thumbnails, albums, and search all run locally.',
     problem:
-      'Long-term media backup typically forces a tradeoff between recurring proprietary cloud subscriptions or maintaining a self-hosted server with storage, TLS, and uptime overhead.',
+      'Long-term photo backup usually leaves you with two bad choices: pay recurring cloud storage fees forever, or run your own home server and worry about drives, TLS, and uptime.',
     arch: {
-      caption: 'Zero-knowledge on-device pipeline — no Ambry storage backend in the critical path',
+      caption: 'On-device encryption pipeline with no Ambry server in the middle',
       nodes: [
         { label: 'On-Device Index', sub: 'EXIF · SHA · SQLite' },
         { label: 'AEAD Crypto Core', sub: 'Argon2id + AES-256-GCM' },
@@ -75,11 +75,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Eliminating the backend shifted media indexing, key recovery, and seekable video streaming entirely onto the handset. I engineered a Kotlin/JNI bridge to TDLib paired with a local HTTP Range proxy for on-the-fly chunk decryption, Argon2id key derivation backed by Android Keystore and a 24-word recovery kit, and daily encrypted SQLite index snapshots so full restores on a new device require only Telegram auth and the recovery phrase.',
+      'Dropping the server meant the phone had to handle indexing, key recovery, and seekable video playback by itself. I wrote a Kotlin/JNI bridge to TDLib with a local HTTP Range proxy that decrypts video chunks on the fly, backed Argon2id keys with Android Keystore plus a 24-word recovery kit, and added daily encrypted SQLite snapshots so moving to a new phone only takes Telegram login and your recovery words.',
     did: [
-      'Forked and re-architected Immich’s Flutter client to run SHA deduplication, EXIF parsing, thumbnails, albums, and search entirely on-device',
-      'Implemented client-side AES-256-GCM authenticated encryption with Argon2id key derivation, Android Keystore wrapping, and a 24-word recovery kit',
-      'Engineered a Kotlin/JNI bridge to Telegram TDLib with a local HTTP Range video streamer and daily encrypted index snapshots for disaster recovery',
+      'Forked Immich’s Flutter client and moved SHA deduplication, EXIF parsing, thumbnails, albums, and search onto the device',
+      'Built client-side AES-256-GCM encryption with Argon2id key derivation, Android Keystore wrapping, and a 24-word recovery kit',
+      'Wrote a Kotlin/JNI bridge to Telegram TDLib with a local HTTP Range video streamer and daily encrypted index backups',
     ],
   },
   {
@@ -95,9 +95,9 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Interactive Canvas', 'JSON-LD SEO'],
     result: '75 bilingual English/Hinglish formula solvers · Live OLS & stats simulators · 100% free',
     metrics: [
-      { value: '75', label: 'Bilingual English & Hinglish interactive formula solvers', tone: 'blue' },
-      { value: '6 Sem', label: 'Complete BCA roadmap: Data Science, Time Series, Viz & QT', tone: 'mint' },
-      { value: '100%', label: 'Free browser-native live simulators, split-screen notes & drills', tone: 'butter' },
+      { value: '75', label: 'Bilingual English and Hinglish step-by-step formula solvers', tone: 'blue' },
+      { value: '6 Sem', label: 'Full BCA roadmap across Data Science, Time Series, Viz, and QT', tone: 'mint' },
+      { value: '100%', label: 'Free browser simulators, split-screen notes, and exam drills', tone: 'butter' },
     ],
     url: 'https://bca.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa',
@@ -111,11 +111,11 @@ export const projects = [
     tint: '#2452E6',
     artBg: '#F9F7F2',
     summary:
-      'Free interactive study platform built for the full 6-semester Bachelor of Computer Applications degree—combining live visual simulators (such as an interactive OLS Residual Minimizer), 75 bilingual English/Hinglish formula solvers, split-screen reading notebooks, Python labs, and exam drills.',
+      'Free study platform covering all 6 semesters of a BCA degree. It pairs visual simulators like an interactive OLS Residual Minimizer with 75 bilingual English/Hinglish formula solvers, split-screen notes, Python labs, and exam drills.',
     problem:
-      'BCA students typically study quantitative and data science subjects from static PDFs and scanned notes, making mathematical intuition—like regression residuals, time-series decomposition, and probability distributions—difficult to grasp before exams.',
+      'Most BCA students revise stats and data science from blurry scanned PDFs. Without being able to poke at the numbers, topics like regression residuals, time-series decomposition, and probability distributions stay abstract until the exam hall.',
     arch: {
-      caption: 'Client-side interactive curriculum engine with zero paywalls or login friction',
+      caption: 'Browser-only study engine with no login wall or paywall',
       nodes: [
         { label: 'Curriculum Graph', sub: '6 Semesters · 4 Core Tracks' },
         { label: 'Live Simulators', sub: 'OLS · R² · Interactive Plots' },
@@ -124,11 +124,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Delivering 75 formula solvers, interactive math canvases, and rich bilingual notes without slowing down mobile study sessions required splitting subject modules cleanly in Vite, keeping simulator math purely deterministic in TypeScript with zero server round-trips, and adding structured JSON-LD metadata for organic student discovery.',
+      'Shipping 75 formula solvers, interactive math plots, and bilingual notes without slowing down budget Android browsers meant splitting every subject cleanly in Vite, running all simulator math in local TypeScript with zero API calls, and adding JSON-LD so students find topics straight from search.',
     did: [
-      'Engineered browser-native interactive simulators (including real-time OLS Residual Minimizer with live slope β₁ and R² feedback) in TypeScript',
-      'Authored 75 step-by-step bilingual English/Hinglish formula solvers covering Data Science, Time Series Analysis, Analytical Visualization, and Quantitative Techniques',
-      'Designed a distraction-free split-screen study workspace with dark/light theme support, exam practice drills, and semantic SEO',
+      'Built browser-native visual simulators in TypeScript, including a real-time OLS Residual Minimizer with live slope β₁ and R² feedback',
+      'Wrote 75 step-by-step English/Hinglish formula solvers across Data Science, Time Series Analysis, Analytical Visualization, and Quantitative Techniques',
+      'Built a clean split-screen reading layout with light/dark modes, quick practice drills, and structured SEO metadata',
     ],
   },
   {
@@ -144,9 +144,9 @@ export const projects = [
     stack: ['React 19', 'TypeScript', 'Three.js', 'Zustand', 'Dexie / IndexedDB', 'Tailwind CSS'],
     result: '100% offline PWA · WebGL 3D PDF reader · Deterministic Gist sync',
     metrics: [
-      { value: '100%', label: 'Offline-first PWA runtime powered by Dexie IndexedDB', tone: 'mint' },
-      { value: '60 fps', label: 'Isolated Three.js WebGL 3D PDF & EPUB flipbook renderer', tone: 'blue' },
-      { value: '35+', label: 'Achievement XP milestones, PiP Pomodoro & Gist sync', tone: 'butter' },
+      { value: '100%', label: 'Offline PWA powered by local Dexie IndexedDB storage', tone: 'mint' },
+      { value: '60 fps', label: 'Three.js WebGL 3D PDF and EPUB flipbook reader', tone: 'blue' },
+      { value: '35+', label: 'XP achievements, Picture-in-Picture Pomodoro, and Gist sync', tone: 'butter' },
     ],
     url: 'https://study.vikashin.tech/',
     repo: 'https://github.com/cypherninjaa/study_schedule',
@@ -161,11 +161,11 @@ export const projects = [
     tint: '#D48753',
     artBg: '#161413',
     summary:
-      'Local-first productivity web application for managing academic semesters, recurring timetables, syllabus coverage, and habit telemetry. Features a custom Three.js WebGL 3D textbook reader, Picture-in-Picture Pomodoro focus timer, ⌘K command palette, and 24-hour analytics persisted inside a single portable IndexedDB JSON store.',
+      'Offline-first web app for managing semester timetables, syllabus progress, and daily study habits. It packs a Three.js 3D PDF/EPUB reader, a Picture-in-Picture Pomodoro timer, a ⌘K command bar, and 24-hour study charts into one portable IndexedDB store.',
     problem:
-      'Conventional student planners gate personal notes behind cloud accounts and degrade on unreliable campus networks, while fragmenting PDFs, timers, and schedules across separate browser tabs.',
+      'Most student planners force an account signup and stall on flaky hostel Wi-Fi, while forcing you to juggle separate tabs for PDFs, timers, and timetables.',
     arch: {
-      caption: 'Local-first browser runtime with zero mandatory auth server',
+      caption: 'Local browser workspace with no required cloud account',
       nodes: [
         { label: 'React 19 SPA', sub: '⌘K · Analytics · PiP' },
         { label: 'Three.js WebGL', sub: '3D PDF / EPUB Flipbook' },
@@ -174,11 +174,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Guaranteeing instant offline reads and conflict-free portability without a managed database required modeling the entire workspace as a deterministic JSON state graph in IndexedDB (Dexie) with optional GitHub Gist synchronization, while isolating the Three.js / PDF.js WebGL rendering loop from Zustand store mutations to sustain 60 fps during active timer and chart updates.',
+      'Keeping reads instant offline without running a paid database meant storing the whole workspace as a single JSON state graph in IndexedDB (Dexie) with optional GitHub Gist sync. I also separated the Three.js / PDF.js render loop from Zustand updates so page turns stay at 60 fps while timers and charts tick.',
     did: [
-      'Architected a local-first IndexedDB persistence layer (Dexie + Zustand) with schema-validated JSON export and optional GitHub Gist sync',
-      'Built an interactive Three.js 3D flipbook renderer for PDF/EPUB documents alongside a Document Picture-in-Picture Pomodoro timer',
-      'Implemented 24-hour study allocation charts, exam countdown telemetry, streak tracking, and a 35-achievement XP state machine',
+      'Built a local-first IndexedDB persistence layer with Dexie and Zustand, schema-checked JSON export, and optional GitHub Gist sync',
+      'Wrote a Three.js 3D flipbook reader for PDF and EPUB textbooks plus a Document Picture-in-Picture Pomodoro timer',
+      'Added 24-hour study charts, exam countdowns, daily streaks, and a 35-achievement XP progression system',
     ],
   },
   {
@@ -195,8 +195,8 @@ export const projects = [
     result: 'Live on Google Play · 500+ verified members · 10K+ blood donor network',
     metrics: [
       { value: '500+', label: 'Verified community members across 12 Ranchi chapters', tone: 'blue' },
-      { value: '10K+', label: '24×7 emergency blood-group donor network & QR passes', tone: 'pink' },
-      { value: 'Live', label: 'Published on Google Play + Next.js RBAC Admin Console', tone: 'mint' },
+      { value: '10K+', label: '24×7 emergency blood donor network with QR event passes', tone: 'pink' },
+      { value: 'Live', label: 'Published on Google Play with a Next.js RBAC admin console', tone: 'mint' },
     ],
     url: 'https://admin.mysranchi.in/',
     repo: 'https://play.google.com/store/apps/details?id=com.mysranchi.connect',
@@ -211,11 +211,11 @@ export const projects = [
     tint: '#9E1B32',
     artBg: '#240710',
     summary:
-      'Production Android application and web administration console built for Maheshwari Yuva Sangathan, Ranchi. Connects 500+ verified members across 12 city chapters with a searchable member directory, 24×7 emergency blood donor lookup, QR-verified event passes, and targeted push broadcasts.',
+      'Production Android app and web admin dashboard built for Maheshwari Yuva Sangathan, Ranchi. Over 500 verified members across 12 city chapters use it for the member directory, 24×7 emergency blood donor search, QR event passes, and targeted push alerts.',
     problem:
-      'Coordinating 500+ members, time-critical blood requests, and large community events over ad-hoc WhatsApp threads led to dropped alerts, unverified contacts, and bottlenecked manual event check-ins.',
+      'Running a 500+ member community over WhatsApp groups meant urgent blood requests got buried, contacts went unverified, and event check-in lines backed up at the gate.',
     arch: {
-      caption: 'Unified Android client + role-guarded web operations console',
+      caption: 'Android app paired with a role-gated Next.js operations dashboard',
       nodes: [
         { label: 'Android Client', sub: 'Directory · Blood · QR' },
         { label: 'Next.js Console', sub: 'admin.mysranchi.in' },
@@ -224,11 +224,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Balancing low-friction onboarding for community members against strict directory and donor verification required separating public chapter discovery from RBAC-gated directory and blood-group queries, while giving non-technical chapter admins single-click push broadcasts and browser-based QR gate verification.',
+      'Members needed quick onboarding, but private contact details and blood donor records needed strict verification. I split public chapter browsing from RBAC-protected directory and donor queries, and gave non-technical chapter admins one-click push broadcasts plus browser-based QR gate scanning.',
     did: [
-      'Shipped and published the MYS Connect Android application to Google Play for Maheshwari Yuva Sangathan, Ranchi',
-      'Engineered the Next.js web portal and admin dashboard at admin.mysranchi.in for member verification, chapters, and community drives',
-      'Built the 24×7 blood-group donor lookup, digital QR event entry passes, and broadcast push notification pipeline',
+      'Built and published the MYS Connect Android app to Google Play for Maheshwari Yuva Sangathan, Ranchi',
+      'Built the Next.js admin portal at admin.mysranchi.in for member approval, chapter management, and community drives',
+      'Added 24×7 blood-group search, digital QR entry passes, and targeted push notifications',
     ],
   },
   {
@@ -244,9 +244,9 @@ export const projects = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Framer Motion', 'Cloudflare Workers'],
     result: 'Cloudflare Edge deployment · Structured Local SEO · Instant booking',
     metrics: [
-      { value: 'Edge', label: 'Global Cloudflare Workers runtime with Wrangler CI/CD', tone: 'butter' },
-      { value: '1-Tap', label: 'Direct WhatsApp & click-to-call booking at any scroll depth', tone: 'mint' },
-      { value: 'SEO', label: 'Structured LocalBusiness Schema.org & Open Graph markup', tone: 'blue' },
+      { value: 'Edge', label: 'Served from Cloudflare Workers with automated Wrangler deploys', tone: 'butter' },
+      { value: '1-Tap', label: 'Direct WhatsApp and phone booking from any section on mobile', tone: 'mint' },
+      { value: 'SEO', label: 'LocalBusiness Schema.org and Open Graph metadata baked in', tone: 'blue' },
     ],
     url: 'https://essencea.in/',
     repo: 'https://github.com/CypherNinjaa/essencea-salon',
@@ -261,11 +261,11 @@ export const projects = [
     tint: '#C9A45A',
     artBg: '#17130F',
     summary:
-      'Production web platform for Essencea Unisex Salon (Patna), engineered with Next.js 16, React 19, and Tailwind CSS 4 and deployed to Cloudflare Workers. Combines structured service catalogs, bridal showcases, local Schema.org SEO, and zero-friction WhatsApp and click-to-call conversion flows.',
+      'Production website for Essencea Unisex Salon in Patna, built with Next.js 16, React 19, and Tailwind CSS 4 on Cloudflare Workers. It brings together service menus, bridal packages, local Schema.org SEO, and direct WhatsApp and phone booking.',
     problem:
-      'Local hospitality brands commonly suffer high mobile bounce rates on bloated CMS templates where service pricing, bridal packages, and direct booking take excessive load time and taps on 4G connections.',
+      'Local salon sites are usually slow CMS templates that stall on 4G mobile data and bury pricing and booking links three menus deep.',
     arch: {
-      caption: 'Edge-cached Next.js 16 frontend optimized for mobile 4G conversion',
+      caption: 'Edge-cached Next.js 16 site tuned for mobile 4G visitors',
       nodes: [
         { label: 'Next.js 16 App', sub: 'Catalog · Team · Gallery' },
         { label: 'Cloudflare Edge', sub: 'Wrangler Workers Runtime' },
@@ -274,11 +274,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Delivering high-resolution editorial photography and Framer Motion transitions without degrading LCP on Indian mobile 4G networks required strict image compression budgets, edge delivery on Cloudflare Workers, and keeping direct WhatsApp booking reachable within one tap at every scroll depth.',
+      'Showing large bridal and salon photos with smooth transitions without hurting LCP on Indian 4G networks meant enforcing strict image size budgets, serving from Cloudflare Workers at the edge, and keeping a one-tap WhatsApp booking link visible at every scroll depth.',
     did: [
-      'Engineered modular service catalog, bridal showcase, membership, gallery, and specialist routes in Next.js 16 + TypeScript',
-      'Implemented structured LocalBusiness Schema.org markup, Open Graph metadata, Google Maps embeds, and instant WhatsApp booking',
-      'Configured automated Cloudflare Workers edge deployment with Tailwind CSS 4 and optimized mobile Core Web Vitals',
+      'Built modular service catalog, bridal showcase, membership, gallery, and specialist pages in Next.js 16 and TypeScript',
+      'Added LocalBusiness Schema.org markup, Open Graph tags, Google Maps embeds, and one-tap WhatsApp booking',
+      'Set up automated Cloudflare Workers deploys with Tailwind CSS 4 tuned for mobile Core Web Vitals',
     ],
   },
   {
@@ -294,9 +294,9 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Restaurant Schema SEO', 'Interactive Menu'],
     result: '250+ searchable dishes · Direct table booking · Local Boring Road Patna SEO',
     metrics: [
-      { value: '250+', label: 'Curated Tandoor, North Indian, Chinese, South Indian & craft drinks', tone: 'butter' },
-      { value: '1-Tap', label: 'Instant table reservations, student & party offer conversion flows', tone: 'mint' },
-      { value: 'Schema', label: 'Structured Restaurant JSON-LD & high-contrast editorial menu UX', tone: 'blue' },
+      { value: '250+', label: 'Searchable Tandoor, North Indian, Chinese, South Indian, and drink items', tone: 'butter' },
+      { value: '1-Tap', label: 'Direct table reservations plus student and party offer cards', tone: 'mint' },
+      { value: 'Schema', label: 'Restaurant JSON-LD structured data and fast mobile menu filters', tone: 'blue' },
     ],
     url: 'https://oasisrestro.in/',
     repo: 'https://github.com/cypherninjaa',
@@ -310,11 +310,11 @@ export const projects = [
     tint: '#6B3E17',
     artBg: '#F8F0E5',
     summary:
-      'Production hospitality website for Oasis Cafe & Restro on Boring Road, Patna—pairing rich editorial food photography with an interactive 250+ dish menu browser, dine-in promo highlights (Student ID & Birthday/Kitty Party offers), customer reviews, and frictionless table reservations.',
+      'Hospitality site for Oasis Cafe & Restro on Boring Road, Patna. It pairs plated food photography with a searchable 250+ dish menu, Student ID and party offers, diner reviews, and direct table booking.',
     problem:
-      'Most local restaurants rely on heavy PDF menus or aggregator listings that strip away brand personality, take commission cuts, and frustrate hungry diners browsing on mobile networks.',
+      'Most neighborhood restaurants hand diners a 15 MB PDF menu or push them to third-party food apps that take a cut and hide the actual vibe of the place.',
     arch: {
-      caption: 'Fast editorial hospitality storefront engineered for mobile table bookings',
+      caption: 'Fast hospitality site built to turn mobile visits into table bookings',
       nodes: [
         { label: 'Editorial Hero', sub: 'Signature Dish Carousel' },
         { label: '250+ Dish Menu', sub: 'Category & Cart Filtering' },
@@ -323,11 +323,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Showcasing crisp studio-lit overhead food photography and a 250+ item menu without sacrificing first-paint speed required aggressive WebP asset sizing, modular menu category filtering in React, and prominent table-booking CTAs anchored directly in the navigation bar.',
+      'Displaying overhead food shots alongside a 250+ item menu without slowing down first load meant sizing every image cleanly in WebP, filtering menu categories locally in React, and keeping the Reserve Table button pinned in the top bar.',
     did: [
-      'Designed and built an editorial hospitality storefront featuring an interactive plated-dish hero carousel and warm tactile typography',
-      'Engineered a fast browsable 250+ item digital menu covering Tandoor, North Indian, Chinese, South Indian, Pasta, and craft shakes',
-      'Implemented structured Restaurant Schema.org JSON-LD, Boring Road location discovery, dine-in discount cards, and one-tap table booking',
+      'Designed and built the storefront with a plated-dish hero carousel and clear mobile typography',
+      'Built a fast 250+ dish digital menu covering Tandoor, North Indian, Chinese, South Indian, Pasta, and shakes',
+      'Added Restaurant Schema.org JSON-LD, Boring Road maps discovery, dine-in offer cards, and one-tap table booking',
     ],
   },
   {
@@ -343,9 +343,9 @@ export const projects = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Event JSON-LD SEO', 'Accessibility'],
     result: 'AIIT Amity Patna × IEEE Student Branch & IQAC · Hybrid conference · Manuscript portal',
     metrics: [
-      { value: 'Hybrid', label: 'International online & on-campus academic forum (Jan 28–29, 2027)', tone: 'blue' },
-      { value: 'IEEE', label: 'Built for AIIT Amity Patna, IEEE Student Branch, IQAC & BRC Danapur', tone: 'butter' },
-      { value: 'Full CFP', label: 'Call for Papers, templates, committees, schedule & registration', tone: 'mint' },
+      { value: 'Hybrid', label: 'International online and on-campus conference (Jan 28–29, 2027)', tone: 'blue' },
+      { value: 'IEEE', label: 'Built for AIIT Amity Patna, IEEE Student Branch, IQAC, and BRC Danapur', tone: 'butter' },
+      { value: 'Full CFP', label: 'Call for Papers, templates, committees, schedule, and registration', tone: 'mint' },
     ],
     url: 'https://www.amitypatnaevents.in/',
     repo: 'https://github.com/cypherninjaa',
@@ -359,11 +359,11 @@ export const projects = [
     tint: '#1E3A8A',
     artBg: '#0F1B33',
     summary:
-      'Official web portal for ICAIES³ 2027 (International Conference on Advances in AI-Enabled Intelligent, Secure and Scalable Systems), hosted by Amity Institute of Information Technology, Amity University Patna in collaboration with IEEE Student Branch, IQAC, and Bihar Regiment Centre, Danapur.',
+      'Official website for ICAIES³ 2027 (International Conference on Advances in AI-Enabled Intelligent, Secure and Scalable Systems), hosted by AIIT at Amity University Patna with IEEE Student Branch, IQAC, and Bihar Regiment Centre, Danapur.',
     problem:
-      'International academic conferences must organize dense, high-trust information—Calls for Papers, manuscript templates, organizing and advisory committees, keynote speakers, technical sponsors, and registration guidelines—so global researchers can navigate and submit papers cleanly.',
+      'Academic conference portals have to present a lot of formal material at once: Calls for Papers, manuscript templates, advisory committees, keynote speakers, technical sponsors, and registration rules, all without turning into a maze for international authors.',
     arch: {
-      caption: 'Structured Next.js academic portal built for international researcher workflows',
+      caption: 'Next.js conference site organized around author and reviewer workflows',
       nodes: [
         { label: 'Next.js App Router', sub: 'Authors · Schedule · Tracks' },
         { label: 'Submission Hub', sub: 'CFP · Posters · Templates' },
@@ -372,11 +372,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Balancing institutional academic authority with modern web performance meant structuring multi-level navigation (Authors, Committees, Technical Sponsors, Publication Partners) cleanly for keyboard and mobile users while keeping manuscript templates and registration actions prominently accessible.',
+      'The site had to feel formal enough for IEEE reviewers while staying fast and readable on mobile. I organized multi-level menus for Authors, Committees, Sponsors, and Publication Partners with proper keyboard navigation and kept manuscript templates and registration links upfront.',
     did: [
-      'Architected and deployed the official Next.js conference platform at amitypatnaevents.in for Amity University Patna (AIIT)',
-      'Structured dedicated routes for Call for Papers, Poster Presentations, Submission Guidelines, Keynote Speakers, Committees, and Program Schedule',
-      'Added semantic Event JSON-LD metadata, accessible skip navigation, cookie/privacy consent controls, and responsive hybrid-conference info blocks',
+      'Built and deployed the official Next.js conference site at amitypatnaevents.in for Amity University Patna (AIIT)',
+      'Created dedicated pages for Call for Papers, Poster Presentations, Submission Guidelines, Keynote Speakers, Committees, and Program Schedule',
+      'Added Event JSON-LD metadata, skip links, cookie/privacy controls, and clear hybrid attendance details',
     ],
   },
   {
@@ -392,9 +392,9 @@ export const projects = [
     stack: ['Rust', 'Win32 API / DWM', 'BLE GATT', 'GDI', 'MIT'],
     result: '~296 KB native binary · ~0.35 MB idle RAM · Zero Electron/WebView',
     metrics: [
-      { value: '296 KB', label: 'Single native x64 .exe binary — zero Electron or WebView2', tone: 'mint' },
-      { value: '0.35 MB', label: 'Idle RAM footprint polling BLE GATT, HID & XInput buses', tone: 'blue' },
-      { value: '-99%', label: 'Memory & disk reduction vs 100+ MB web-wrapped tray apps', tone: 'butter' },
+      { value: '296 KB', label: 'Single native x64 .exe binary with zero Electron or WebView2', tone: 'mint' },
+      { value: '0.35 MB', label: 'Idle RAM usage while polling BLE GATT, HID, and XInput devices', tone: 'blue' },
+      { value: '-99%', label: 'Smaller memory and disk footprint than 100+ MB web-wrapped tray apps', tone: 'butter' },
     ],
     url: 'https://github.com/CypherNinjaa/BatteryPulse/releases/latest',
     repo: 'https://github.com/CypherNinjaa/BatteryPulse',
@@ -410,11 +410,11 @@ export const projects = [
     artBg: '#111618',
     interactive: 'batterypulse',
     summary:
-      'Native Windows 11 taskbar utility written in pure Rust that surfaces real-time battery telemetry for Bluetooth mice, earbuds, keyboards, Xbox controllers, and laptops directly inside the taskbar—compiled down to a single ~296 KB binary running in ~0.35 MB of RAM.',
+      'Pure-Rust Windows 11 taskbar tool that shows live battery levels for Bluetooth mice, earbuds, keyboards, Xbox controllers, and laptops right on the taskbar. The whole app compiles to a single ~296 KB binary and idles at ~0.35 MB of RAM.',
     problem:
-      'Windows 11 buries Bluetooth battery levels inside nested Settings panels, while mainstream tray utilities bundle 100+ MB Electron or WebView2 runtimes just to render a two-digit percentage.',
+      'Windows 11 hides Bluetooth battery levels inside Settings submenus, and most tray apps bundle a 100+ MB Electron or WebView2 runtime just to draw a two-digit percentage.',
     arch: {
-      caption: 'Zero-runtime pure-Rust Win32 stack vs 100+ MB web-wrapped tray apps',
+      caption: 'Pure-Rust Win32 stack instead of a 100+ MB web-wrapped tray app',
       nodes: [
         { label: 'Hardware Buses', sub: 'BLE GATT · HID · XInput' },
         { label: 'Pure Rust Core', sub: '~0.35 MB RAM · No Runtime' },
@@ -423,11 +423,11 @@ export const projects = [
       ],
     },
     tradeoff:
-      'Eliminating Electron and Direct2D required writing custom HiDPI Win32 GDI drawing routines, DWM rounded window chrome, and live taskbar geometry tracking directly against the `windows` 0.61 crate—compiled with `opt-level = "z"`, fat LTO, and stripped symbols to slash memory and disk footprint by >99%.',
+      'Skipping Electron and Direct2D meant writing HiDPI Win32 GDI drawing code, DWM rounded corners, and taskbar geometry tracking directly against the `windows` 0.61 crate. Compiling with `opt-level = "z"`, fat LTO, and stripped symbols cut RAM and binary size by over 99%.',
     did: [
-      'Implemented native Windows 11 taskbar indicator pills and a DWM-rounded flyout panel directly on Win32 GDI in pure Rust',
-      'Unified battery telemetry polling across BLE GATT profiles, System Power APIs, USB/2.4G HID descriptors, and XInput controllers',
-      'Tuned Cargo release profiles (`opt-level = "z"`, fat LTO) to ship a ~296 KB single executable (~0.35 MB idle RAM) with Registry auto-start',
+      'Drew native Windows 11 taskbar battery pills and a DWM-rounded flyout panel directly with Win32 GDI in pure Rust',
+      'Polled battery levels across BLE GATT profiles, System Power APIs, USB/2.4G HID descriptors, and XInput controllers',
+      'Tuned Cargo release flags (`opt-level = "z"`, fat LTO) to ship a ~296 KB single executable (~0.35 MB idle RAM) with optional Registry auto-start',
     ],
   },
 ];
@@ -459,10 +459,10 @@ export const stack = [
 export const services = [
   {
     id: 'fullstack',
-    title: 'Full-Stack Product Engineering',
+    title: 'Full-Stack Web Apps',
     tag: 'Web & SaaS',
     tone: 'gold',
-    text: 'End-to-end Next.js, React, TypeScript, and PostgreSQL applications—from normalized RBAC schemas and API contracts to crisp, fast-loading frontends.',
+    text: 'Next.js, React, TypeScript, and PostgreSQL apps built from database schema and RBAC routes through to fast mobile-ready UI.',
     deliverables: ['Next.js 16 / React 19', 'PostgreSQL + Prisma / RLS', 'Auth, Admin Dashboards & SEO'],
   },
   {
@@ -470,16 +470,16 @@ export const services = [
     title: 'Android & Mobile Apps',
     tag: 'Google Play Ready',
     tone: 'mint',
-    text: 'Production Android and cross-platform apps in Flutter, Kotlin, and React Native with offline persistence, native JNI bridges, QR passes, and Play Store release polish.',
+    text: 'Android and cross-platform apps in Flutter, Kotlin, and React Native with offline storage, JNI bridges, QR check-ins, and Play Store releases.',
     deliverables: ['Flutter / Kotlin / React Native', 'Offline SQLite & Push Alerts', 'Play Console Ship & Signing'],
   },
   {
     id: 'systems',
-    title: 'Performance, Edge & Systems',
+    title: 'Edge, Speed & Systems',
     tag: 'Low-Latency',
     tone: 'cobalt',
-    text: 'Cloudflare Workers edge deployments, Core Web Vitals optimization for 4G networks, client-side cryptography, and lightweight native Rust tooling.',
-    deliverables: ['Cloudflare Workers Edge', 'Rust / Win32 / Web Crypto', 'CWV & Memory Profiling'],
+    text: 'Cloudflare Workers and Pages setups, Core Web Vitals tuning for 4G networks, client-side crypto, and tiny native Rust utilities.',
+    deliverables: ['Cloudflare Workers & Pages', 'Rust / Win32 / Web Crypto', 'CWV & Memory Profiling'],
   },
 ];
 
@@ -495,22 +495,22 @@ export const credentials = [
 export const process = [
   {
     title: 'Scope',
-    text: 'Decompose product requirements into concrete system boundaries, threat models, and latency budgets before writing a single line of code.',
+    text: 'Write down the real limits, security risks, and speed targets before opening an editor.',
     detail: 'Technical RFC · Constraints · API Surface',
   },
   {
     title: 'Architect',
-    text: 'Design normalized relational schemas, RBAC boundaries, and type-safe API contracts alongside responsive UI states so backend integrity and UX align.',
+    text: 'Sketch the PostgreSQL tables, role permissions, and typed APIs alongside the screens so data and UI stay in sync.',
     detail: 'Data Modeling · RBAC · Type Contracts',
   },
   {
     title: 'Implement',
-    text: 'Deliver strongly typed, maintainable code across mobile, web, and native runtimes—local-first where offline resilience matters, edge-deployed where latency counts.',
+    text: 'Ship clean, strongly typed code across web, mobile, and native targets. Keep data local when offline matters and push to the edge when speed matters.',
     detail: 'TypeScript · Next.js · Flutter · Rust · PostgreSQL',
   },
   {
     title: 'Harden',
-    text: 'Profile memory, Core Web Vitals, and failure modes on real devices—tightening security headers, error boundaries, and CI/CD pipelines for production uptime.',
+    text: 'Test memory usage, Core Web Vitals, and failure paths on real phones and laptops, then lock down headers, error handling, and CI/CD.',
     detail: 'Profiling · Security · CI/CD · Observability',
   },
 ];
@@ -520,31 +520,31 @@ export const experience = [
     years: 'Jun 2026 — Present',
     role: 'Independent Full-Stack & Mobile Software Engineer',
     place: 'Vikashintech (Remote · Open to Full-Time SWE Roles)',
-    detail: 'Architecting and shipping end-to-end production Android and web platforms—including Ambry, BCA Dojo, MYS Connect (Google Play), Oasis Cafe & Restro, and ICAIES³ 2027.',
+    detail: 'Building and shipping production Android and web software including Ambry, BCA Dojo, MYS Connect on Google Play, Oasis Cafe & Restro, and ICAIES³ 2027.',
   },
   {
     years: 'Feb — May 2026',
     role: 'Software Development Intern',
     place: 'AIIMS Patna · Dept. of Emergency Medicine (Remote)',
-    detail: 'Engineered a 46-route RBAC PG Residency Digital Logbook (Next.js, TypeScript, PostgreSQL, Prisma ORM, Clerk, Railway) with zero build errors, real-time review inbox, web push, and PDF/Excel exports across 300+ case types.',
+    detail: 'Built a 46-route RBAC PG Residency Digital Logbook (Next.js, TypeScript, PostgreSQL, Prisma ORM, Clerk, Railway) with zero build errors, a live review inbox, web push alerts, and PDF/Excel exports for 300+ case types.',
   },
   {
     years: 'Sep 2025 — Jan 2026',
     role: 'Freelance Full-Stack Web Developer',
     place: 'Independent (Remote)',
-    detail: 'Deployed essencea.in on Cloudflare Workers, engineered a custom PHP/JS WordPress news platform with AJAX search, Schema.org SEO & Meta Graph auto-publishing, and built the BCECE & Bihar Nursing College Predictors for Study With Ritesh.',
+    detail: 'Shipped essencea.in on Cloudflare Workers, built a custom PHP/JS WordPress news site with AJAX search, Schema.org SEO, and Meta Graph auto-posting, and created the BCECE and Bihar Nursing College Predictors for Study With Ritesh.',
   },
   {
     years: '2025',
     role: 'MERN Stack Summer Training & Intern',
     place: 'C-DAC Patna',
-    detail: 'Built production MERN stack applications covering REST API design, JWT authentication, database modeling, and cloud deployment.',
+    detail: 'Built MERN stack web apps covering REST APIs, JWT auth, relational and document data modeling, and cloud deployment.',
   },
   {
     years: '2024 — 2027',
     role: 'BCA (CGPA 7.65) · Tech Head',
     place: 'Amity University Patna · Technocrats Club',
-    detail: 'Leading campus engineering initiatives and flagship event software including ICAIES³ 2027 and Amiphoria · 1st Prize, Techphilia 8.0.',
+    detail: 'Leading campus software builds including ICAIES³ 2027 and Amiphoria. Won 1st Prize at Techphilia 8.0.',
   },
 ];
 
@@ -555,7 +555,7 @@ export const builds = [
     tag: 'Next.js · PostgreSQL · Groq LLM · Upstash Redis',
     sticker: 'VERCEL · EDTECH',
     tone: 'sky',
-    text: 'Free Bihar government counseling predictor built for Study With Ritesh—matching PCM/PCB/PCMB ranks and reservation categories (UR/BC/EBC/SC/ST/EWS) against closing cutoff ranks across engineering, nursing, agriculture, and pharmacy colleges.',
+    text: 'Free Bihar government counseling predictor built for Study With Ritesh. Matches PCM/PCB/PCMB ranks and reservation categories (UR/BC/EBC/SC/ST/EWS) against closing cutoffs across engineering, nursing, agriculture, and pharmacy colleges.',
     href: 'https://bcece-college-predictor.vercel.app/',
     cta: 'Open live app',
   },
@@ -564,7 +564,7 @@ export const builds = [
     tag: 'Next.js · DCECE ANM/GNM · 2,111+ Colleges',
     sticker: 'VERCEL · DCECE',
     tone: 'mint',
-    text: 'AI-assisted Bihar PM/PMM government nursing college predictor for Study With Ritesh—covering 2,111+ ANM, GNM, and Dresser seats with rank-based cutoff prediction for DCECE counseling.',
+    text: 'Bihar PM/PMM government nursing college predictor for Study With Ritesh covering 2,111+ ANM, GNM, and Dresser seats with rank-based cutoff checks for DCECE counseling.',
     href: 'https://predictor-swr.vercel.app/',
     cta: 'Open live app',
   },
@@ -573,7 +573,7 @@ export const builds = [
     tag: 'Next.js · Cloud Vision OCR · 10K+ Audience',
     sticker: '10K+ FEST',
     tone: 'pink',
-    text: 'High-throughput registration and QR gate-verification platform for a 10K+ attendee fest featuring Google Cloud Vision Aadhaar OCR, face-api.js liveness checks with salted ID hashing, volunteer scanner rate limits, and audit exports.',
+    text: 'Registration and QR gate-verification system for a 10K+ attendee college fest using Google Cloud Vision Aadhaar OCR, face-api.js liveness checks with salted ID hashing, scanner rate limits, and audit exports.',
     href: 'https://github.com/cypherninjaa',
     cta: 'View on GitHub',
   },
@@ -582,7 +582,7 @@ export const builds = [
     tag: 'React Native · Expo · Supabase RLS',
     sticker: 'SUPABASE RLS',
     tone: 'butter',
-    text: 'Cross-platform Android and web scheduling system with buffer-aware interval conflict detection, Super Admin/Admin/Faculty Row-Level Security policies in Supabase PostgreSQL, and automated PDF/CSV reports.',
+    text: 'Android and web room-booking app with buffer-aware overlap detection, Super Admin/Admin/Faculty Row-Level Security policies in Supabase PostgreSQL, and automated PDF/CSV reports.',
     href: 'https://github.com/cypherninjaa/SeminarHall-booking-App',
     cta: 'View on GitHub',
   },
