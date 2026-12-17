@@ -528,7 +528,7 @@ function renderStandalonePage({
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(trimmedDesc)}" />
-    <meta property="og:image" content="${SITE_URL}/images/og-image.jpg" />
+    <meta property="og:image" content="${SITE_URL}/images/og-image.jpg?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${esc(title)}" />
@@ -537,7 +537,7 @@ function renderStandalonePage({
     <meta name="twitter:creator" content="@vikasintech" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(trimmedDesc)}" />
-    <meta name="twitter:image" content="${SITE_URL}/images/og-image.jpg" />
+    <meta name="twitter:image" content="${SITE_URL}/images/og-image.jpg?v=3" />
     <meta name="twitter:image:alt" content="${esc(title)}" />
     <meta name="theme-color" content="#F8F7F2" />
     <meta name="google-adsense-account" content="ca-pub-9726297865902200" />
