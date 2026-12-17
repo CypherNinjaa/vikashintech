@@ -81,6 +81,11 @@ export const projects = [
       'Built client-side AES-256-GCM encryption with Argon2id key derivation, Android Keystore wrapping, and a 24-word recovery kit',
       'Wrote a Kotlin/JNI bridge to Telegram TDLib with a local HTTP Range video streamer and daily encrypted index backups',
     ],
+    deepDive: [
+      'The trickiest part of Ambry was making encrypted videos scrub cleanly without downloading an entire 400 MB clip first. Instead of decrypting files into temporary storage on disk, the Kotlin layer runs a loopback HTTP server bound to localhost that intercepts ExoPlayer byte-range requests, fetches only the matching encrypted chunks through TDLib, verifies each GCM authentication tag in memory, and streams plaintext bytes directly to the player.',
+      'Key lifecycle also needed strict separation between everyday convenience and disaster recovery. On first setup, Argon2id derives a master key from the user’s passphrase, wraps it inside Android Keystore for biometric unlock, and exports a deterministic 24-word recovery sheet. Every night a background worker snapshots the local SQLite EXIF index, encrypts it with the same vault key, and uploads the compact blob to the user’s private Telegram channel so a wiped or lost phone restores the full timeline in minutes.',
+      'Moving all hashing, thumbnailing, and search onto mid-range Android handsets taught me to batch WorkManager jobs around battery and charging state. Running SHA-256 deduplication before encryption prevents duplicate uploads whenever Android’s MediaStore re-indexes renamed folders.',
+    ],
   },
   {
     id: 'bca-dojo',
@@ -129,6 +134,11 @@ export const projects = [
       'Built browser-native visual simulators in TypeScript, including a real-time OLS Residual Minimizer with live slope β₁ and R² feedback',
       'Wrote 75 step-by-step English/Hinglish formula solvers across Data Science, Time Series Analysis, Analytical Visualization, and Quantitative Techniques',
       'Built a clean split-screen reading layout with light/dark modes, quick practice drills, and structured SEO metadata',
+    ],
+    deepDive: [
+      'Most students open BCA Dojo on budget Android phones right before internal exams or lab vivas, so every simulator had to respond smoothly to touch drags without a backend call. For the OLS Residual Minimizer, dragging a regression line or adding outlier points recomputes sum of squared errors, slope β₁, intercept β₀, and R² directly in TypeScript at 60 fps so the geometry clicks immediately.',
+      'Writing 75 bilingual English and Hinglish formula solvers meant standardizing a clean solver contract: typed numeric inputs, guardrails for edge cases like zero variance or mismatched array lengths, and step-by-step intermediate arithmetic shown in exam-answer order rather than only printing a final number.',
+      'Code-splitting each semester and subject track in Vite kept the initial bundle small even as notes, Python lab walkthroughs, and practice quizzes grew. Adding clean per-topic URLs and JSON-LD schema also helped students land straight on the exact statistical formula they searched for.',
     ],
   },
   {
@@ -180,6 +190,11 @@ export const projects = [
       'Wrote a Three.js 3D flipbook reader for PDF and EPUB textbooks plus a Document Picture-in-Picture Pomodoro timer',
       'Added 24-hour study charts, exam countdowns, daily streaks, and a 35-achievement XP progression system',
     ],
+    deepDive: [
+      'Combining a live Pomodoro timer, 24-hour study charts, and a WebGL textbook reader on one page quickly exposes React re-render bottlenecks. Early builds dropped frames every second when the timer ticked because the WebGL canvas sat inside the same Zustand subscription tree. Isolating the Three.js and PDF.js render loop behind a ref-driven controller kept page turns locked at 60 fps even while focus sessions and XP counters updated live.',
+      'Using Dexie over IndexedDB let large PDFs and semester logs stay completely local so the app still opens in airplane mode or spotty campus Wi-Fi. When a student switches laptops, the optional GitHub Gist sync serializes the timetable, habits, and syllabus state into a single schema-validated JSON payload with deterministic timestamps so nothing gets silently overwritten.',
+      'Document Picture-in-Picture turned out to be the most used feature during exam prep: popping the Pomodoro clock into a tiny always-on-top window lets students keep VS Code or lecture slides full-screen while still tracking study blocks.',
+    ],
   },
   {
     id: 'mys-connect',
@@ -229,6 +244,12 @@ export const projects = [
       'Built and published the MYS Connect Android app to Google Play for Maheshwari Yuva Sangathan, Ranchi',
       'Built the Next.js admin portal at admin.mysranchi.in for member approval, chapter management, and community drives',
       'Added 24×7 blood-group search, digital QR entry passes, and targeted push notifications',
+    ],
+    deepDive: [
+      'MYS Connect serves a real regional organization (Maheshwari Yuva Sangathan, Ranchi) across 12 city chapters, which meant designing for non-technical volunteers and multi-generational families rather than developer power users. Every onboarding screen, chapter filter, and member card was stripped down to clear labels, large tap targets, and fast phone-number lookup so someone in an emergency does not have to hunt through nested menus.',
+      'Privacy and verification were the biggest backend requirements in PostgreSQL. Public visitors can see announcements and chapter info, while the searchable 500+ member directory and 10K+ emergency blood donor lookup sit strictly behind role-based access control. New registrations enter a pending approval queue in the Next.js console at admin.mysranchi.in where chapter admins review identity details before activating directory access.',
+      'For large community events, paper guest lists created long queues at the entrance. Digital QR passes solve that by encoding signed member and event pass tokens that volunteers scan directly from a browser or Android camera, recording check-in timestamps and preventing duplicate pass reuse even when venue mobile reception fluctuates.',
+      'Shipping to Google Play also required passing Play Console data-safety declarations, scoped notification permissions on Android 13+, and clean crash monitoring before rollout. Splitting broadcast push topics by chapter and blood group kept alerts relevant so members stayed opted in instead of muting the app.',
     ],
   },
   {
@@ -280,6 +301,11 @@ export const projects = [
       'Added LocalBusiness Schema.org markup, Open Graph tags, Google Maps embeds, and one-tap WhatsApp booking',
       'Set up automated Cloudflare Workers deploys with Tailwind CSS 4 tuned for mobile Core Web Vitals',
     ],
+    deepDive: [
+      'Beauty and bridal clients judge a salon within two seconds of opening its link from Google Maps or Instagram. Instead of shipping a heavy WordPress theme full of blocking plugins, I built Essencea as a lean Next.js 16 app deployed directly to Cloudflare Workers so HTML and compressed WebP photography arrive from nearby Indian edge PoPs.',
+      'Most visitors browse service pricing on their phones and want to ask about slot availability right away rather than fill out a 10-field booking form. Every service card and bridal package links straight into a pre-filled WhatsApp message or click-to-call button, cutting the steps from browsing a haircut or makeup package to confirming an appointment down to a single tap.',
+      'On the SEO side, adding structured LocalBusiness JSON-LD with exact Patna address coordinates, opening hours, service categories, and clean canonical URLs gave the salon clear visibility in local search without needing recurring ad spend.',
+    ],
   },
   {
     id: 'oasis-restro',
@@ -329,6 +355,11 @@ export const projects = [
       'Built a fast 250+ dish digital menu covering Tandoor, North Indian, Chinese, South Indian, Pasta, and shakes',
       'Added Restaurant Schema.org JSON-LD, Boring Road maps discovery, dine-in offer cards, and one-tap table booking',
     ],
+    deepDive: [
+      'Putting 250+ menu items on a restaurant website usually leads to either endless scrolling or an unreadable scanned PDF. I structured the entire menu as typed client-side data with instant category tabs and search filtering in React so diners looking for Tandoor starters, Chinese combos, or mocktails find prices in under a second.',
+      'Because Oasis Cafe & Restro attracts college groups and family dinners on Boring Road, Student ID discounts and Birthday or Kitty Party packages were placed right next to the reservation CTA instead of hidden in a footer banner. Overhead food photography was resized and served as WebP with fixed aspect ratios to prevent layout shift during mobile scrolling.',
+      'Adding Restaurant Schema.org JSON-LD, accurate Boring Road location embeds, and clean Open Graph previews made links shared in WhatsApp dinner plans display cleanly and drive direct table bookings without third-party aggregator commissions.',
+    ],
   },
   {
     id: 'icaies-2027',
@@ -377,6 +408,11 @@ export const projects = [
       'Built and deployed the official Next.js conference site at amitypatnaevents.in for Amity University Patna (AIIT)',
       'Created dedicated pages for Call for Papers, Poster Presentations, Submission Guidelines, Keynote Speakers, Committees, and Program Schedule',
       'Added Event JSON-LD metadata, skip links, cookie/privacy controls, and clear hybrid attendance details',
+    ],
+    deepDive: [
+      'Academic conference portals have multiple distinct audiences visiting for different reasons: researchers checking paper formatting templates and deadlines, faculty verifying IEEE and advisory committee listings, and students looking up poster tracks and hybrid registration steps. Grouping routes cleanly under Next.js App Router kept every document one or two clicks from the top navigation without cluttering the homepage.',
+      'Because international participants and institutional partners check credibility carefully, typography, color contrast, keyboard focus states, skip links, and clear governance attribution (AIIT Amity University Patna, IEEE Student Branch, IQAC, and Bihar Regiment Centre, Danapur) were treated as first-class requirements rather than afterthoughts.',
+      'Publishing structured Event Schema.org JSON-LD with exact conference dates (January 28–29, 2027), hybrid attendance mode, and venue details ensured search engines index the Call for Papers and program schedule accurately ahead of submission deadlines.',
     ],
   },
   {
@@ -428,6 +464,11 @@ export const projects = [
       'Drew native Windows 11 taskbar battery pills and a DWM-rounded flyout panel directly with Win32 GDI in pure Rust',
       'Polled battery levels across BLE GATT profiles, System Power APIs, USB/2.4G HID descriptors, and XInput controllers',
       'Tuned Cargo release flags (`opt-level = "z"`, fat LTO) to ship a ~296 KB single executable (~0.35 MB idle RAM) with optional Registry auto-start',
+    ],
+    deepDive: [
+      'Windows exposes device battery levels across four completely separate APIs depending on the peripheral: Bluetooth LE GATT Battery Service (0x2A19) for modern mice and earbuds, Windows System Power APIs for laptop cells, raw HID vendor feature reports for 2.4G wireless dongles, and XInput for Xbox controllers. BatteryPulse normalizes all four behind a lightweight Rust polling loop that sleeps cleanly between checks so CPU usage stays near zero.',
+      'Rendering natively inside the Windows 11 taskbar without hooking Explorer or injecting DLLs meant positioning a borderless topmost tool window aligned to live taskbar geometry and DPI scaling, updating whenever monitors change or the taskbar auto-hides. Drawing with raw Win32 GDI plus DWM rounded corners avoided pulling in WebView2, Chromium, or even a heavy UI framework.',
+      'Tuning Cargo with `opt-level = "z"`, fat link-time optimization, `panic = "abort"`, and stripped symbols brought the final standalone x64 executable down to ~296 KB and idle memory to ~0.35 MB—proof that everyday desktop utilities do not need 150 MB of bundled browser runtime.',
     ],
   },
 ];

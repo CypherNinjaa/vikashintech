@@ -348,6 +348,12 @@
   max-width: 70ch;
   line-height: 1.7;
 }
+.cs-prose p {
+  margin: 0 0 0.95rem;
+}
+.cs-prose p:last-child {
+  margin-bottom: 0;
+}
 
 .cs-list {
   display: grid;

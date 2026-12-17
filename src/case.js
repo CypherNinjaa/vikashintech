@@ -46,7 +46,7 @@ if (!isPrerendered) {
         url: canonicalUrl,
         image: `https://vikashin.tech${p.image}`,
         datePublished: `${p.year}-01-01T00:00:00+05:30`,
-        dateModified: '2026-12-16T00:00:00+05:30',
+        dateModified: '2026-12-17T00:00:00+05:30',
         author: {
           '@type': 'Person',
           '@id': 'https://vikashin.tech/#person',
@@ -103,6 +103,7 @@ if (!isPrerendered) {
   setText('tradeoff', p.tradeoff);
   setHtml('did', p.did.map((d) => `<li>${esc(d)}</li>`).join(''));
   setHtml('stack', p.stack.map((s) => `<li>${esc(s)}</li>`).join(''));
+  setHtml('deep-dive', (p.deepDive || []).map((para) => `<p>${esc(para)}</p>`).join(''));
 
   const metricsHtml = (p.metrics || [])
     .map(

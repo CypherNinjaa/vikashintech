@@ -5,7 +5,7 @@ import { renderers, renderArchSvg, esc, pad, caseHref } from '../src/render.js';
 
 const SITE_URL = 'https://vikashin.tech';
 const DATE_PUBLISHED_ISO = '2026-06-01T00:00:00+05:30';
-const DATE_MODIFIED_ISO = '2026-12-16T00:00:00+05:30';
+const DATE_MODIFIED_ISO = '2026-12-17T00:00:00+05:30';
 const EFFECTIVE_DATE_HUMAN = 'December 16, 2026';
 
 const FONTS_URL =
@@ -97,6 +97,18 @@ function prerenderIndexHtml(html) {
    2. CASE STUDY PRERENDER (/case/<id>/index.html)
    ============================================================================ */
 function buildCaseStructuredData(p, canonicalUrl) {
+  const articleText = [
+    p.title,
+    p.kind,
+    p.summary,
+    p.problem,
+    p.tradeoff,
+    ...(p.did || []),
+    ...(p.deepDive || []),
+    ...(p.metrics || []).map((m) => `${m.value} ${m.label}`),
+  ].join(' ');
+  const wordCount = articleText.trim().split(/\s+/).filter(Boolean).length;
+
   return JSON.stringify(
     {
       '@context': 'https://schema.org',
@@ -109,6 +121,8 @@ function buildCaseStructuredData(p, canonicalUrl) {
           description: p.summary,
           url: canonicalUrl,
           image: `${SITE_URL}${p.image}`,
+          wordCount,
+          inLanguage: 'en-US',
           datePublished: `${p.year}-01-01T00:00:00+05:30`,
           dateModified: DATE_MODIFIED_ISO,
           author: {
@@ -228,6 +242,7 @@ ${jsonLd}
   out = replaceEmptyTag(out, 'data-cs="tradeoff"', esc(p.tradeoff));
   out = replaceEmptyTag(out, 'data-cs="did"', p.did.map((d) => `<li>${esc(d)}</li>`).join(''));
   out = replaceEmptyTag(out, 'data-cs="stack"', p.stack.map((s) => `<li>${esc(s)}</li>`).join(''));
+  out = replaceEmptyTag(out, 'data-cs="deep-dive"', (p.deepDive || []).map((para) => `<p>${esc(para)}</p>`).join(''));
 
   const metricsHtml = (p.metrics || [])
     .map(
