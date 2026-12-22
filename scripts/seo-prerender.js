@@ -996,21 +996,30 @@ function buildPrivacyPolicyPage(stylesheetTags) {
             <li><strong>Privacy Contact:</strong> <a href="mailto:vikashkelly@gmail.com">vikashkelly@gmail.com</a></li>
           </ul>
 
-          <h2 id="adsense">2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+          <h2 id="adsense">2. Google AdSense, Third-Party Cookies, Web Beacons &amp; Consent</h2>
           <p>
             To help support hosting, domain, and open-source maintenance costs, this Site may display advertisements served
             by <strong>Google AdSense</strong> and Google-certified third-party ad networks.
           </p>
           <ul>
             <li>
-              <strong>How Advertising Cookies Work:</strong> Third-party vendors, including Google, use cookies (including the
-              DoubleClick / DART cookie) to serve ads based on a user’s prior visits to <strong>vikashin.tech</strong> and
-              other websites across the Internet.
+              <strong>Cookies, Web Beacons, IP Addresses &amp; Identifiers:</strong> Third-party vendors, including Google,
+              may place and read cookies on your browser (including the DoubleClick / DART cookie), or use web beacons,
+              IP addresses, and other device or advertising identifiers to collect information and serve or measure ads
+              based on your prior visits to <strong>vikashin.tech</strong> and other websites across the Internet.
             </li>
             <li>
-              <strong>Personalized Advertising:</strong> Google’s use of advertising cookies enables Google and its partners
-              to serve personalized advertisements to visitors based on their visits to this Site and/or other sites on the
-              Internet.
+              <strong>Personalized &amp; Non-Personalized Advertising:</strong> Google’s use of advertising cookies and
+              identifiers enables Google and its partners to serve personalized advertisements to visitors based on their
+              visits to this Site and/or other sites on the Internet, or non-personalized advertisements where required
+              by regional consent choices or browser settings.
+            </li>
+            <li>
+              <strong>EEA, UK &amp; Switzerland Consent Controls (CMP):</strong> For visitors in the European Economic Area
+              (EEA), the United Kingdom, and Switzerland, this Site follows Google’s EU User Consent Policy using Google’s
+              certified Consent Management Platform (CMP) via AdSense Privacy &amp; Messaging when advertising is active.
+              You can grant, customize, or withdraw consent for cookies and personalized ads through the consent prompt at
+              any time.
             </li>
             <li>
               <strong>Opting Out of Personalized Ads:</strong> You may opt out of personalized advertising by Google at any
@@ -1021,14 +1030,14 @@ function buildPrivacyPolicyPage(stylesheetTags) {
               <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">optout.aboutads.info</a>.
             </li>
             <li>
-              <strong>Further Information:</strong> To learn more about how Google uses data from sites that use its
-              advertising services, please review
+              <strong>Further Information:</strong> To learn more about how Google collects, shares, and uses data from
+              sites that use its advertising products, please review
               <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
             </li>
           </ul>
           <p>
-            You can also configure your browser to block or delete cookies. Blocking advertising cookies will not prevent
-            you from reading any portfolio pages or engineering case studies on this Site.
+            You can also configure your browser to block or delete cookies. Blocking or declining advertising cookies will
+            not prevent you from reading any portfolio pages, engineering articles, or case studies on this Site.
           </p>
 
           <h2 id="analytics">3. Cookie-Free Web Analytics (Cloudflare Web Analytics)</h2>
@@ -1095,7 +1104,7 @@ function buildPrivacyPolicyPage(stylesheetTags) {
             <li>Request confirmation of whether we hold personal information about you and request a copy of that data.</li>
             <li>Request correction of inaccurate personal information you have sent us.</li>
             <li>Request deletion of contact messages or email correspondence you have submitted to us.</li>
-            <li>Opt out of personalized third-party advertising cookies via <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">optout.aboutads.info</a>.</li>
+            <li>Grant, customize, or withdraw consent for advertising cookies and personalized ads (including EEA/UK/Switzerland consent controls) via our consent prompt, <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">optout.aboutads.info</a>.</li>
           </ul>
           <p>
             To exercise any data access, correction, or deletion request, email
@@ -1428,7 +1437,7 @@ function buildBlogIndexPage(stylesheetTags) {
     bodyClass: 'page-studio blog-page',
     mainHtml,
     stylesheetTags,
-    includeAdSenseScript: true,
+    includeAdSenseScript: false,
   });
 }
 

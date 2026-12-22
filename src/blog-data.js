@@ -324,7 +324,7 @@ useEffect(() => {
     publishedIso: '2026-09-19T11:00:00+05:30',
     publishedHuman: 'September 19, 2026',
     updatedIso: '2026-12-22T00:00:00+05:30',
-    readMinutes: 7,
+    readMinutes: 8,
     relatedCaseId: 'mys-connect',
     tags: ['Android', 'Google Play', 'Next.js', 'PostgreSQL', 'QR Passes'],
     summary:
@@ -335,7 +335,8 @@ useEffect(() => {
         heading: 'When WhatsApp groups stop working for 500+ members',
         paragraphs: [
           'Before MYS Connect, Maheshwari Yuva Sangathan (Ranchi) ran 12 city chapters mostly over WhatsApp groups. Good-morning forwards buried urgent blood donation requests, newcomers had no reliable directory to verify members, and large community events created slow paper-list bottlenecks at the check-in desk.',
-          'We shipped two parts: an Android app published on Google Play for members, and a Next.js web admin dashboard at admin.mysranchi.in for chapter officers managing approvals, events, and announcements.',
+          'We shipped two parts: an Android app published on Google Play for members, and a Next.js web admin dashboard at admin.mysranchi.in for chapter officers managing approvals, events, and announcements. Both talk to the same PostgreSQL database so an approval click in the browser unlocks directory access on the member’s phone seconds later.',
+          'Early user interviews with chapter volunteers shaped almost every UI choice. Older family members preferred larger typography and plain Hindi/English labels over icon-only toolbars, while chapter secretaries wanted a single dashboard queue where they could verify new registrations without switching between Google Forms and spreadsheets.',
         ],
       },
       {
@@ -344,6 +345,8 @@ useEffect(() => {
         paragraphs: [
           'Locking every screen behind login turns away prospective members, while leaving phone numbers and blood-group records public exposes them to scrapers and spam.',
           'In MYS Connect, public screens only show general organization info, public announcements, and upcoming events. The 500+ member directory and the 10K+ emergency blood donor lookup sit strictly behind verified RBAC permissions. New signups land in a pending queue inside admin.mysranchi.in, where chapter admins verify identity before unlocking directory search.',
+          'At the database layer, every directory query filters by both membership status and chapter scope on the server. A pending account can edit its own profile and view public notices, but any API call to the member directory or blood-donor phone endpoints returns HTTP 403 until a chapter admin marks the account verified and writes an audit row recording who approved it.',
+          'For blood donor lookups, we also added an availability cooldown flag and explicit donor opt-in toggle. When someone donates blood, they can mark themselves unavailable for 90 days so frantic family members calling at 2 AM only see donors who can actually help right now.',
         ],
         callout: {
           tone: 'sky',
@@ -356,7 +359,28 @@ useEffect(() => {
         heading: 'Event QR passes that hold up under crowded venue signal',
         paragraphs: [
           'At a crowded community hall, mobile data drops right when 300 attendees arrive in the same 20 minutes. Paper lists cause arguments and duplicate entries; online-only QR lookups stall on loading spinners.',
-          'Each digital pass encodes a compact signed token containing the event ID and attendee record. Volunteer gate scanners verify the signature immediately, record the check-in timestamp with duplicate-scan rejection, and show a clear green or red result banner so lines keep moving without manual spreadsheet searches.',
+          'Each digital pass encodes a compact signed token containing the event ID, member ID, pass version, and an HMAC-SHA256 signature. Volunteer gate scanners verify the signature immediately, check a local in-memory set of already-scanned pass IDs to block duplicate entry attempts, and sync check-in timestamps back to PostgreSQL in small batches as signal recovers.',
+          'Showing a full-screen green banner for valid entry, amber for an already-used pass with the original check-in timestamp, and red for an invalid token meant volunteers could process a line of 300 guests without squinting at tiny toast alerts or searching spreadsheets.',
+        ],
+        code: {
+          lang: 'ts',
+          caption: 'Compact HMAC-signed event pass payload verified at the gate',
+          content: `export interface GatePassPayload {
+  ev: string;   // event ID (e.g. "holi-milan-2026")
+  uid: string;  // verified member ID
+  v: number;    // pass revision for re-issue invalidation
+}
+
+export function verifyGateToken(raw: string, secret: string): GatePassPayload | null {
+  const [bodyB64, sigHex] = raw.split('.');
+  if (!bodyB64 || !sigHex) return null;
+  const expected = hmacSha256Hex(bodyB64, secret);
+  if (!timingSafeEqualHex(expected, sigHex)) return null;
+  return JSON.parse(decodeBase64Url(bodyB64)) as GatePassPayload;
+}`,
+        },
+        paragraphsAfter: [
+          'Including a pass revision number inside the signed payload also solved a sneaky operational issue: if an admin revokes or re-issues a family pass after a phone change, bumping the revision invalidates old screenshots without requiring a full re-download of the guest list.',
         ],
       },
       {
@@ -364,10 +388,12 @@ useEffect(() => {
         heading: 'Passing Google Play review without surprises',
         paragraphs: [
           'Getting approved on Google Play meant matching our Data Safety declarations to every transitive SDK dependency, adding runtime notification prompts for Android 13+, and hosting a public privacy policy alongside an account-deletion flow.',
+          'One lesson that saved us days in review was declaring exact phone-number and profile-photo collection purposes upfront and keeping the account-deletion form reachable both inside the Android settings screen and on the public web domain. Play reviewers test both paths during initial submission and major version updates.',
           'Splitting push notifications into chapter-level and blood-group topics also turned out to be essential. When people only receive alerts that match their city chapter or urgent needs they opted into, they keep notifications enabled instead of muting the entire app.',
         ],
         bullets: [
           'Audit every transitive Android SDK before filling out the Google Play Data Safety form.',
+          'Keep both in-app and web-accessible account deletion URLs live before submitting to Play Console.',
           'Use topic-scoped push broadcasts so community members do not suffer alert fatigue.',
           'Give non-technical admins large, unmistakable approval and gate-scan controls in the web console.',
         ],
@@ -383,7 +409,7 @@ useEffect(() => {
     publishedIso: '2026-12-06T09:00:00+05:30',
     publishedHuman: 'December 6, 2026',
     updatedIso: '2026-12-22T00:00:00+05:30',
-    readMinutes: 7,
+    readMinutes: 8,
     relatedCaseId: 'bca-dojo',
     tags: ['TypeScript', 'React', 'Vite', 'EdTech', 'Canvas'],
     summary:
@@ -394,7 +420,8 @@ useEffect(() => {
         heading: 'Why scanned notes fail quantitative subjects',
         paragraphs: [
           'During BCA coursework, subjects like Data Science, Time Series Analysis, Analytical Visualization, and Quantitative Techniques punish passive reading. You can memorize the formula for ordinary least squares slope β₁ and still have zero intuition for why a single outlier yanks the fitted line sideways or crashes R².',
-          'I built BCA Dojo so students can poke directly at the math in their browser with no login wall or fee, even on a phone screen during a bus ride or right before a lab viva.',
+          'I built BCA Dojo so students can poke directly at the math in their browser with no login wall or fee, even on a phone screen during a bus ride or right before a lab viva. Every chapter pairs short conceptual notes with a live simulator or calculator right beside the derivation so you never have to switch between a PDF viewer and a separate calculator app.',
+          'Writing explanations in both standard university English and conversational Hinglish came straight from watching classmates study for semester exams. Students have to write formal English definitions on the answer sheet, but they grasp what variance, autocorrelation, or a p-value actually means much faster when the intuition is explained in everyday Hinglish.',
         ],
       },
       {
@@ -402,7 +429,8 @@ useEffect(() => {
         heading: 'One strict contract for 75 bilingual formula solvers',
         paragraphs: [
           'Writing five calculators by hand is manageable, but across 75 solvers covering correlation, moving averages, probability distributions, hypothesis tests, and matrix operations, inconsistent inputs and rounding edge cases quickly get out of hand.',
-          'Standardizing a single typed solver interface fixed that. Every solver declares its input fields, validates edge cases upfront (zero variance, empty arrays, mismatched X/Y lengths), outputs step-by-step intermediate arithmetic in the exact order students write answers in university exams, and pairs clean English definitions with plain Hinglish explanations.',
+          'Standardizing a single typed solver interface fixed that. Every solver declares its input fields, validates edge cases upfront (zero variance, empty arrays, mismatched X/Y lengths, negative degrees of freedom), outputs step-by-step intermediate arithmetic in the exact order students write answers in university exams, and pairs clean English definitions with plain Hinglish explanations.',
+          'Parsing comma- or space-separated number lists also turned out to be worth centralizing in one helper. On mobile keyboards, students often type trailing commas, extra spaces, or accidental line breaks when copying sample datasets from WhatsApp notes. Normalizing input strings once before validation eliminated almost every false syntax error across all 75 calculators.',
         ],
         code: {
           lang: 'ts',
@@ -420,24 +448,31 @@ useEffect(() => {
   };
 }`,
         },
+        paragraphsAfter: [
+          'Every solver also carries a small deterministic test fixture with a known textbook problem and expected intermediate sums (Σx, Σy, Σxy, x̄, and final rounded value). Running those fixtures in Node catches floating-point regressions immediately whenever a shared math helper changes.',
+        ],
       },
       {
         id: 'touch-ols',
         heading: 'Keeping the OLS Residual Minimizer smooth on budget phones',
         paragraphs: [
-          'Dragging a regression line is straightforward with a mouse, but on a mid-range Android phone touch drags often scroll the page instead of moving a scatter point. Setting touch-action: none on the plot surface, batching recomputations inside requestAnimationFrame, and drawing onto a DPR-scaled canvas kept squared-error boxes, slope β₁, intercept β₀, and R² running at 60 fps.',
+          'Dragging a regression line is straightforward with a mouse, but on a mid-range Android phone touch drags often scroll the page instead of moving a scatter point. Setting touch-action: none on the plot surface, listening to unified Pointer Events with setPointerCapture, batching recomputations inside requestAnimationFrame, and drawing onto a DPR-scaled canvas kept squared-error boxes, slope β₁, intercept β₀, and R² running at 60 fps.',
+          'Canvas sharpness on high-DPI mobile screens requires multiplying the backing buffer dimensions by window.devicePixelRatio while keeping CSS width and height fixed, then scaling the 2D drawing context once per resize. Without that step, axis ticks and residual labels look blurry on 3x Android screens.',
+          'We also gave each draggable scatter point a generous 22 px hit radius on coarse touch pointers even though the drawn dot is only 6 px wide. That small adjustment stopped students from missing points with their thumbs while testing how leverage points distort the fitted slope.',
         ],
       },
       {
         id: 'vite-splitting',
         heading: 'Code-splitting 6 semesters and winning organic search',
         paragraphs: [
-          'Bundling six semesters of notes, Python lab walkthroughs, quizzes, and 75 solvers into one JS file would crush first-load time on campus networks. Dynamic imports per semester and subject track in Vite mean a student revising Time Series only downloads the code for that module.',
+          'Bundling six semesters of notes, Python lab walkthroughs, quizzes, and 75 solvers into one JS file would crush first-load time on campus networks. Dynamic imports per semester and subject track in Vite mean a student revising Time Series only downloads the code for that module, keeping the initial shell light even as new semesters and formula labs get added.',
+          'Because all math executes locally in TypeScript with zero API round-trips, every solver works offline once the chunk is cached and responds instantaneously as you type new sample values. That also keeps hosting costs at zero on static edge infrastructure.',
           'With clean per-topic URLs, semantic headings, and JSON-LD structured data, students searching for a specific BCA formula land directly on the working solver instead of a PDF download page.',
         ],
         bullets: [
           'Show intermediate steps (Σx, Σy, Σxy, x̄) instead of jumping straight to the final decimal.',
           'Guard every division against zero variance and explain the invalid input in plain language.',
+          'Use Pointer Events with touch-action: none and a larger touch hit target on interactive math canvases.',
           'Split subjects at the route level in Vite so adding Semester 6 never slows down Semester 1.',
         ],
       },
@@ -452,7 +487,7 @@ useEffect(() => {
     publishedIso: '2026-10-15T10:00:00+05:30',
     publishedHuman: 'October 15, 2026',
     updatedIso: '2026-12-22T00:00:00+05:30',
-    readMinutes: 6,
+    readMinutes: 8,
     relatedCaseId: 'essencea',
     tags: ['Next.js', 'Cloudflare Workers', 'Schema.org', 'Core Web Vitals'],
     summary:
@@ -464,6 +499,7 @@ useEffect(() => {
         paragraphs: [
           'Almost every visitor to a local salon or restaurant website arrives from two places: Google Maps directions or an Instagram bio link on their phone. They want three answers in under five seconds: what you offer, roughly how much it costs, and how to book a slot or table right now.',
           'When I built Essencea Unisex Salon (essencea.in) and Oasis Cafe & Restro (oasisrestro.in) in Patna, both businesses were replacing the usual local-site problems: WordPress themes loaded with a dozen unused plugins and 15 MB scanned PDF menus that made visitors pinch-and-zoom on a phone screen until they gave up.',
+          'Mobile visitors opening a link from Instagram inside an in-app browser are especially unforgiving. In-app webviews often start with a cold cache, block heavy popups awkwardly, and lose impatient shoppers if the hero section stays blank for three seconds while waiting on an overseas origin server.',
         ],
       },
       {
@@ -471,7 +507,8 @@ useEffect(() => {
         heading: 'Edge delivery and strict WebP image budgets',
         paragraphs: [
           'Deploying Essencea as a lean Next.js 16 app on Cloudflare Workers serves pages directly from Indian edge locations without origin cold starts. For Oasis Cafe & Restro, keeping the 250+ dish menu as typed client-side data gives instant category switching and search across Tandoor, North Indian, Chinese, South Indian, Pasta, and shakes without loading a single PDF.',
-          'Unoptimized photography is usually what wrecks Core Web Vitals on local business sites. Every hero photo, bridal look, and overhead dish shot gets resized to its display breakpoints, encoded as WebP, and given explicit width and height attributes in HTML so Cumulative Layout Shift stays at zero while images decode.',
+          'Structuring the restaurant menu as clean TypeScript data also makes price updates safe and fast. Instead of asking a designer to re-export a 14-page PDF every time paneer tikka prices change or a seasonal mocktail gets added, updating one data file updates search, category filters, and mobile pricing cards in one deploy.',
+          'Unoptimized photography is usually what wrecks Core Web Vitals on local business sites. Every hero photo, bridal look, and overhead dish shot gets resized to its display breakpoints, encoded as WebP, and given explicit width and height attributes in HTML so Cumulative Layout Shift stays at zero while images decode. Above-the-fold hero images get fetchpriority="high", while gallery grids below the fold stay lazy-loaded.',
         ],
       },
       {
@@ -479,10 +516,32 @@ useEffect(() => {
         heading: 'LocalBusiness and Restaurant JSON-LD that pays off',
         paragraphs: [
           'Search engines should not have to guess where a business is located or when it opens. Embedding accurate LocalBusiness schema for Essencea and Restaurant schema for Oasis (exact street address on Boring Road, coordinates, opening hours, price range, and service categories) paired with crisp Open Graph preview images gives both Google results and WhatsApp link shares accurate hours, location, and previews.',
-          'Essencea skips 10-field booking forms and puts pre-filled WhatsApp and click-to-call buttons right on each service and bridal card. Oasis keeps Reserve Table and Student/Party offer cards right next to the menu sections people scroll through.',
+          'Consistency between Google Business Profile and on-site JSON-LD matters more than clever copy. Keeping the business name, street address, phone number, and opening hours identical across Maps, footer text, and structured data prevents search engines from splitting local authority across duplicate listings.',
+        ],
+        code: {
+          lang: 'json',
+          caption: 'Minimal Restaurant JSON-LD block used for local Boring Road discovery',
+          content: `{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Oasis Cafe & Restro",
+  "url": "https://oasisrestro.in/",
+  "servesCuisine": ["North Indian", "Tandoor", "Chinese", "South Indian", "Cafe"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Boring Road",
+    "addressLocality": "Patna",
+    "addressRegion": "BR",
+    "addressCountry": "IN"
+  }
+}`,
+        },
+        paragraphsAfter: [
+          'Essencea skips 10-field booking forms and puts pre-filled WhatsApp and click-to-call buttons right on each service and bridal card. When someone taps a bridal makeup package, WhatsApp opens with the exact package name pre-filled so the salon desk gets a qualified lead in one tap. Oasis keeps Reserve Table and Student/Party offer cards right next to the menu sections people scroll through, making group bookings obvious for college crowds and families.',
         ],
         bullets: [
           'Drop unnecessary third-party scripts; one bloated chat widget can double Time to Interactive on mobile.',
+          'Lock explicit width and height attributes on every dish and salon image to keep CLS at 0.',
           'Keep phone number, map directions, and booking CTA reachable in one tap from every viewport.',
           'Treat WhatsApp link previews (og:title, og:description, 1200×630 og:image) as part of the storefront.',
         ],
@@ -498,7 +557,7 @@ useEffect(() => {
     publishedIso: '2026-12-18T14:00:00+05:30',
     publishedHuman: 'December 18, 2026',
     updatedIso: '2026-12-22T00:00:00+05:30',
-    readMinutes: 7,
+    readMinutes: 8,
     relatedCaseId: null,
     tags: ['Vite 8', 'Cloudflare Pages', 'Technical SEO', 'JSON-LD'],
     summary:
@@ -509,7 +568,8 @@ useEffect(() => {
         heading: 'What Google Search Console actually flagged',
         paragraphs: [
           'Earlier versions of this portfolio served every project case study through a single shell file: /case.html?project=ambry, /case.html?project=study, and so on. That worked visually for humans running JavaScript, but in raw Wave-1 HTML every URL returned the same empty <h1>, the same <title>, and a hardcoded canonical pointing back to /case.html.',
-          'Search Console promptly filed those pages under "Crawled - currently not indexed" and "Discovered - currently not indexed". On top of that, ProfilePage JSON-LD used date-only strings like "2026-12-08" instead of full ISO-8601 timestamps with timezone offsets, triggering two non-critical structured data errors.',
+          'Search Console promptly filed those pages under "Crawled - currently not indexed" and "Discovered - currently not indexed". Even when Googlebot eventually executed JavaScript in Wave 2, seeing eight URLs share an identical initial HTML shell with a conflicting canonical tag gave the indexer strong duplicate-page signals.',
+          'On top of that, ProfilePage JSON-LD used date-only strings like "2026-12-08" instead of full ISO-8601 timestamps with timezone offsets, triggering two non-critical structured data errors in the Profile Page enhancement report.',
         ],
       },
       {
@@ -517,7 +577,8 @@ useEffect(() => {
         heading: 'Zero-framework static pre-rendering in Vite closeBundle',
         paragraphs: [
           'I did not want to rewrite a lightweight Vite portfolio into a heavy SSR framework just to output static HTML. Instead, I wrote a small Node plugin (scripts/seo-prerender.js) that runs in Vite’s closeBundle hook right after asset bundling completes.',
-          'It reads the compiled dist/index.html, injects pre-rendered markup from the same pure renderer functions used in the browser, extracts the hashed /assets/*.css stylesheet tags, and emits standalone HTML pages for every route (/case/<id>/index.html, /about/index.html, /blog/<slug>/index.html, /contact/index.html, and the legal pages). Legacy /case.html?project=<id> stays around strictly as a noindex redirector so old backlinks keep working.',
+          'In Vite 8 (Rolldown), generating extra HTML files inside generateBundle can collide with asset emission order, whereas running in closeBundle lets the plugin read the final hashed dist/index.html and dist/case.html directly from disk after bundling has finished.',
+          'The plugin reads the compiled dist/index.html, injects pre-rendered markup from the same pure renderer functions used in the browser, extracts the hashed /assets/*.css stylesheet tags, and emits standalone HTML pages for every route (/case/<id>/index.html, /about/index.html, /blog/<slug>/index.html, /contact/index.html, and the legal pages). Legacy /case.html?project=<id> stays around strictly as a noindex redirector so old backlinks keep working.',
         ],
         code: {
           lang: 'js',
@@ -539,6 +600,7 @@ useEffect(() => {
         },
         paragraphsAfter: [
           'In the browser, client-side renderers check if a container already has SSR child nodes before writing, preventing flashes or duplicate markup during hydration. Every indexable page also receives a valid ISO-8601 DateTime (for example, 2026-12-22T00:00:00+05:30), a self-referencing trailing-slash canonical matching sitemap.xml, and an accurate wordCount on TechArticle and BlogPosting schemas.',
+          'I also added a post-build Node verification script to check every file in dist/ before pushing: it confirms zero empty data-render or data-cs slots, parses every JSON-LD script block as strict JSON, verifies every sitemap.xml URL maps to a real file on disk, and checks that AdSense scripts never leak onto noindex, 404, contact, or legal pages.',
         ],
       },
       {
@@ -547,11 +609,13 @@ useEffect(() => {
         paragraphs: [
           'Switching hosts without breaking subdomains or email routing requires listing every DNS record before deleting anything. On vikashin.tech, only the four GitHub Pages apex A records (185.199.108-111.153) and the www CNAME were replaced with proxied CNAMEs pointing to vikashintech.pages.dev.',
           'All subdomain records (ambry, study, bca, contact), Cloudflare Email Routing MX records, DKIM/DMARC/SPF TXT records, and Google Search Console verification TXT records remained completely untouched. Once the Pages build passed on Node 22 and returned HTTP 200 across valid routes and HTTP 404 on unknown paths, I removed the old GitHub Pages workflow, CNAME, and .nojekyll files and disabled GitHub Pages in the repository settings.',
+          'One subtle Cloudflare Pages behavior worth checking right after cutover is automatic .html stripping: requests to /case.html receive an HTTP 308 redirect to /case, while directory routes like /case/ambry/ and /blog/ serve HTTP 200 directly with zero redirect hops. Verifying live responses with both Googlebot and Mediapartners-Google user agents caught that immediately and confirmed Cloudflare returned zero challenge pages on HTML, robots.txt, ads.txt, or sitemap.xml.',
         ],
         bullets: [
           'Match sitemap.xml trailing slashes exactly to your host’s canonical redirect behavior to avoid 301 chains.',
           'Keep AdSense scripts strictly off noindex redirect stubs, 404 screens, and empty utility pages.',
           'Always snapshot existing MX, SPF, DKIM, and site-verification TXT records before modifying apex DNS.',
+          'Verify live HTTP status codes with both Googlebot and Mediapartners-Google user agents right after DNS cutover.',
           'Use cache-busted OG image URLs (?v=3) and LinkedIn Post Inspector whenever redesigning social preview cards.',
         ],
       },
