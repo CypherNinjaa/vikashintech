@@ -1080,9 +1080,9 @@ function buildPrivacyPolicyPage(stylesheetTags) {
             including GitHub, Google Play, LinkedIn, X (Twitter), Instagram, Hashnode, <code>ambry.vikashin.tech</code>,
             <code>bca.vikashin.tech</code>, <code>study.vikashin.tech</code>, <code>admin.mysranchi.in</code>,
             <code>essencea.in</code>, <code>oasisrestro.in</code>, and <code>amitypatnaevents.in</code>. Those external
-            services operate under their own privacy policies and terms. Additionally, interactive demos embedded on the
-            homepage (such as the BatteryPulse taskbar simulator and the Ambry Web Crypto cipher workbench) execute strictly
-            locally inside your browser and do not transmit your typed text to any server.
+            services operate under their own privacy policies and terms. The interactive demos on the homepage (the
+            BatteryPulse taskbar simulator and the Ambry Web Crypto cipher workbench) run locally inside your browser
+            and never send your typed text to a server.
           </p>
 
           <h2 id="rights">7. Your Privacy Rights (GDPR, CCPA &amp; Indian DPDP Act)</h2>
@@ -1196,7 +1196,7 @@ function buildTermsPage(stylesheetTags) {
           <ul>
             <li>Send automated spam, abusive messages, phishing payloads, or unsolicited bulk solicitations to the contact endpoint (<code>contact.vikashin.tech</code>) or email address.</li>
             <li>Attempt to probe, disrupt, overload, or bypass security controls on the Site, its hosting infrastructure, or linked demonstration applications.</li>
-            <li>Impersonate Bikash Kumar or Vikashintech, or misrepresent your affiliation with any project showcased on this Site.</li>
+            <li>Impersonate Bikash Kumar or Vikashintech, or misrepresent your affiliation with any project listed on this Site.</li>
             <li>Use automated scraping tools in a manner that degrades availability for other visitors.</li>
           </ul>
 

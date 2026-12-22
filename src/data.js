@@ -411,7 +411,7 @@ export const projects = [
     ],
     deepDive: [
       'Academic conference portals have multiple distinct audiences visiting for different reasons: researchers checking paper formatting templates and deadlines, faculty verifying IEEE and advisory committee listings, and students looking up poster tracks and hybrid registration steps. Grouping routes cleanly under Next.js App Router kept every document one or two clicks from the top navigation without cluttering the homepage.',
-      'Because international participants and institutional partners check credibility carefully, typography, color contrast, keyboard focus states, skip links, and clear governance attribution (AIIT Amity University Patna, IEEE Student Branch, IQAC, and Bihar Regiment Centre, Danapur) were treated as first-class requirements rather than afterthoughts.',
+      'Because international participants and institutional partners check credibility carefully, typography, color contrast, keyboard focus states, skip links, and clear governance attribution (AIIT Amity University Patna, IEEE Student Branch, IQAC, and Bihar Regiment Centre, Danapur) were built in from the start.',
       'Publishing structured Event Schema.org JSON-LD with exact conference dates (January 28–29, 2027), hybrid attendance mode, and venue details ensured search engines index the Call for Papers and program schedule accurately ahead of submission deadlines.',
     ],
   },
@@ -468,7 +468,7 @@ export const projects = [
     deepDive: [
       'Windows exposes device battery levels across four completely separate APIs depending on the peripheral: Bluetooth LE GATT Battery Service (0x2A19) for modern mice and earbuds, Windows System Power APIs for laptop cells, raw HID vendor feature reports for 2.4G wireless dongles, and XInput for Xbox controllers. BatteryPulse normalizes all four behind a lightweight Rust polling loop that sleeps cleanly between checks so CPU usage stays near zero.',
       'Rendering natively inside the Windows 11 taskbar without hooking Explorer or injecting DLLs meant positioning a borderless topmost tool window aligned to live taskbar geometry and DPI scaling, updating whenever monitors change or the taskbar auto-hides. Drawing with raw Win32 GDI plus DWM rounded corners avoided pulling in WebView2, Chromium, or even a heavy UI framework.',
-      'Tuning Cargo with `opt-level = "z"`, fat link-time optimization, `panic = "abort"`, and stripped symbols brought the final standalone x64 executable down to ~296 KB and idle memory to ~0.35 MB—proof that everyday desktop utilities do not need 150 MB of bundled browser runtime.',
+      'Tuning Cargo with `opt-level = "z"`, fat link-time optimization, `panic = "abort"`, and stripped symbols brought the final standalone x64 executable down to ~296 KB and idle memory to ~0.35 MB, without bundling a 150 MB browser runtime.',
     ],
   },
 ];
