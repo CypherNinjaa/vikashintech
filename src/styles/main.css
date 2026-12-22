@@ -2070,6 +2070,30 @@
 }
 
 /* ==========================================================================
+   05B. ENGINEERING WRITING STRIP (Homepage Latest Articles)
+   ========================================================================== */
+.writing-strip {
+  padding: clamp(2.8rem, 6vh, 4.5rem) 0;
+  border-top: 1.5px solid var(--ink-border);
+  border-bottom: 1.5px solid var(--ink-border);
+  background: rgba(248, 247, 242, 0.78);
+}
+.writing-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.writing-strip__sub {
+  margin-top: 0.4rem;
+  max-width: 58ch;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
    06. CREDENTIALS STRIP & "LET'S TALK" CONTACT DESK
    ========================================================================== */
 .contact-desk {

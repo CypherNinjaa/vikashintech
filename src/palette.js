@@ -1,4 +1,5 @@
 import { person, projects } from './data.js';
+import { blogPosts } from './blog-data.js';
 
 /**
  * ⌘K Command Palette — keyboard-driven navigation across case studies,
@@ -110,10 +111,23 @@ export function initPalette({ scrollTo, openCase, sound, showToast, lenis, getLe
       },
     })),
 
+    // Engineering Articles (Blog)
+    ...blogPosts.map((post) => ({
+      group: 'Engineering Blog',
+      title: post.title,
+      hint: `${post.category} · ${post.readMinutes} min`,
+      keywords: `${post.title} ${post.category} ${post.tags.join(' ')} blog article tutorial`,
+      run: () => {
+        sound?.play('tick');
+        navigate(`/blog/${post.slug}/`);
+      },
+    })),
+
     // Dedicated Site Pages
     ...[
       { href: '/', label: 'Home', hint: 'vikashin.tech' },
       { href: '/about/', label: 'About Bikash Kumar', hint: '/about/' },
+      { href: '/blog/', label: 'Engineering Blog', hint: '/blog/' },
       { href: '/contact/', label: 'Contact & Hire', hint: '/contact/' },
       { href: '/privacy-policy/', label: 'Privacy Policy', hint: '/privacy-policy/' },
       { href: '/terms/', label: 'Terms of Service', hint: '/terms/' },

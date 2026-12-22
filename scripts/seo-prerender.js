@@ -1,12 +1,20 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { projects, person, capabilities, experience, services, stack, numbers, builds } from '../src/data.js';
+import { blogPosts, getBlogPostBySlug } from '../src/blog-data.js';
 import { renderers, renderArchSvg, esc, pad, caseHref } from '../src/render.js';
 
 const SITE_URL = 'https://vikashin.tech';
 const DATE_PUBLISHED_ISO = '2026-06-01T00:00:00+05:30';
-const DATE_MODIFIED_ISO = '2026-12-17T00:00:00+05:30';
-const EFFECTIVE_DATE_HUMAN = 'December 16, 2026';
+const DATE_MODIFIED_ISO = '2026-12-22T00:00:00+05:30';
+const EFFECTIVE_DATE_HUMAN = 'December 22, 2026';
+
+const ADSENSE_META_TAG = '<meta name="google-adsense-account" content="ca-pub-9726297865902200" />';
+const ADSENSE_SCRIPT_TAG = `<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9726297865902200"
+      crossorigin="anonymous"
+    ></script>`;
 
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap';
@@ -298,12 +306,7 @@ function buildLegacyCaseRedirectHtml() {
     <title>Architecture Case Studies — Bikash Kumar (Vikashintech)</title>
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#F8F7F2" />
-    <meta name="google-adsense-account" content="ca-pub-9726297865902200" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9726297865902200"
-      crossorigin="anonymous"
-    ></script>
+    ${ADSENSE_META_TAG}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (function () {
@@ -343,6 +346,7 @@ function renderStudioNav(activeRoute) {
     home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" /></svg>',
     about: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>',
     work: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1" /><rect x="14" y="4" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>',
+    blog: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" /><path d="M8 7h8M8 11h8M8 15h5" /></svg>',
     lab: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v5.5L5.2 17a2.5 2.5 0 0 0 2.1 3.8h9.4a2.5 2.5 0 0 0 2.1-3.8L14 8.5V3" /></svg>',
   };
   const tab = (href, label, key) => {
@@ -360,6 +364,7 @@ function renderStudioNav(activeRoute) {
             ${tab('/', 'HOME', 'home')}
             ${tab('/about/', 'ABOUT', 'about')}
             ${tab('/#work', 'WORK', 'work')}
+            ${tab('/blog/', 'BLOG', 'blog')}
             ${tab('/#lab', 'LAB', 'lab')}
           </nav>
         </div>
@@ -402,6 +407,7 @@ function renderStudioFooter() {
               <li><a href="/">Home</a></li>
               <li><a href="/about/">About</a></li>
               <li><a href="/#work">Case Studies</a></li>
+              <li><a href="/blog/">Blog &amp; Articles</a></li>
               <li><a href="/#lab">Interactive Lab</a></li>
               <li><a href="/contact/">Contact</a></li>
               <li><a href="${esc(person.resume)}" target="_blank" rel="noopener">Resume (PDF)</a></li>
@@ -446,13 +452,13 @@ function renderMobileDock(activeRoute) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 10h18" /></svg>
         <span>Work</span>
       </a>
+      <a class="mobile-dock__link" href="/blog/"${activeRoute === 'blog' ? ' aria-current="page"' : ''}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" /><path d="M8 7h8M8 11h8" /></svg>
+        <span>Blog</span>
+      </a>
       <a class="mobile-dock__link" href="/contact/"${activeRoute === 'contact' ? ' aria-current="page"' : ''}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>
         <span>Contact</span>
-      </a>
-      <a class="mobile-dock__link" href="${esc(person.resume)}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></svg>
-        <span>Resume</span>
       </a>
     </nav>`;
 }
@@ -464,14 +470,23 @@ function renderStandalonePage({
   description,
   breadcrumbName,
   schemaType = 'WebPage',
+  ogType = 'website',
+  articleMeta = '',
+  extraBreadcrumbs = [],
   extraGraph = [],
   bodyClass = 'page-studio',
   mainHtml,
   extraScripts = '',
   stylesheetTags = '',
+  includeAdSenseScript = false,
 }) {
   const canonicalUrl = `${SITE_URL}/${slug}/`;
   const trimmedDesc = trimDesc(description, 160);
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Vikashintech', item: `${SITE_URL}/` },
+    ...extraBreadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: 2 + i, name: b.name, item: b.item })),
+    { '@type': 'ListItem', position: 2 + extraBreadcrumbs.length, name: breadcrumbName, item: canonicalUrl },
+  ];
   const jsonLd = JSON.stringify(
     {
       '@context': 'https://schema.org',
@@ -497,10 +512,7 @@ function renderStandalonePage({
         {
           '@type': 'BreadcrumbList',
           '@id': `${canonicalUrl}#breadcrumb`,
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Vikashintech', item: `${SITE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: breadcrumbName, item: canonicalUrl },
-          ],
+          itemListElement: breadcrumbItems,
         },
         ...extraGraph,
       ],
@@ -522,7 +534,7 @@ function renderStandalonePage({
     <link rel="canonical" href="${canonicalUrl}" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${esc(ogType)}" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Vikashintech" />
     <meta property="og:url" content="${canonicalUrl}" />
@@ -532,6 +544,7 @@ function renderStandalonePage({
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${esc(title)}" />
+    ${articleMeta}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@vikasintech" />
     <meta name="twitter:creator" content="@vikasintech" />
@@ -540,12 +553,8 @@ function renderStandalonePage({
     <meta name="twitter:image" content="${SITE_URL}/images/og-image.jpg?v=3" />
     <meta name="twitter:image:alt" content="${esc(title)}" />
     <meta name="theme-color" content="#F8F7F2" />
-    <meta name="google-adsense-account" content="ca-pub-9726297865902200" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9726297865902200"
-      crossorigin="anonymous"
-    ></script>
+    ${ADSENSE_META_TAG}
+    ${includeAdSenseScript ? ADSENSE_SCRIPT_TAG : ''}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -756,6 +765,7 @@ function buildAboutPage(stylesheetTags) {
     bodyClass: 'page-studio about-page',
     mainHtml,
     stylesheetTags,
+    includeAdSenseScript: true,
   });
 }
 
@@ -1350,8 +1360,255 @@ function buildDisclaimerPage(stylesheetTags) {
   });
 }
 
+function buildBlogIndexPage(stylesheetTags) {
+  const cardsHtml = blogPosts
+    .map(
+      (post) => `<a class="blog-card" href="/blog/${esc(post.slug)}/">
+          <div class="blog-card__top">
+            <span class="blog-card__cat blog-card__cat--${esc(post.tone || 'butter')}">${esc(post.category)}</span>
+            <span class="blog-card__meta">${esc(post.publishedHuman)} · ${post.readMinutes} min read</span>
+          </div>
+          <h2 class="blog-card__title">${esc(post.title)}</h2>
+          <p class="blog-card__excerpt">${esc(post.summary)}</p>
+          <ul class="blog-card__tags">${post.tags.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+          <span class="blog-card__cta">Read article →</span>
+        </a>`,
+    )
+    .join('\n');
+
+  const mainHtml = `
+      <div class="shell">
+        <header class="page-hero">
+          <p class="page-hero__crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Blog</span></p>
+          <h1 class="page-hero__title">ENGINEERING BLOG</h1>
+          <p class="page-hero__sub">
+            Long-form notes on real software I built and shipped: zero-server Android encryption, pure-Rust Win32
+            utilities, local-first React PWAs, PostgreSQL RBAC backends, and edge web performance.
+          </p>
+          <div class="page-hero__meta">
+            <span class="page-meta-pill page-meta-pill--gold">${blogPosts.length} original articles</span>
+            <span class="page-meta-pill">Written by Bikash Kumar</span>
+            <a class="page-meta-pill" href="/#work">View case studies →</a>
+          </div>
+        </header>
+
+        <section class="blog-grid" aria-label="All engineering articles">
+          ${cardsHtml}
+        </section>
+      </div>
+  `;
+
+  const blogGraph = [
+    {
+      '@type': 'Blog',
+      '@id': `${SITE_URL}/blog/#blog`,
+      url: `${SITE_URL}/blog/`,
+      name: 'Vikashintech Engineering Blog',
+      description: 'Technical articles and architecture notes by Bikash Kumar.',
+      author: { '@id': `${SITE_URL}/#person` },
+      blogPost: blogPosts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.title,
+        url: `${SITE_URL}/blog/${p.slug}/`,
+        datePublished: p.publishedIso,
+        dateModified: p.updatedIso,
+      })),
+    },
+  ];
+
+  return renderStandalonePage({
+    slug: 'blog',
+    activeRoute: 'blog',
+    title: 'Engineering Blog — Bikash Kumar (Vikashintech)',
+    description:
+      'Original technical articles by Bikash Kumar on Android cryptography, pure-Rust Win32 tools, local-first React PWAs, Next.js RBAC backends, and Cloudflare Pages SEO.',
+    breadcrumbName: 'Blog',
+    schemaType: 'CollectionPage',
+    extraGraph: blogGraph,
+    bodyClass: 'page-studio blog-page',
+    mainHtml,
+    stylesheetTags,
+    includeAdSenseScript: true,
+  });
+}
+
+function buildBlogPostPage(post, idx, stylesheetTags) {
+  const prev = blogPosts[(idx - 1 + blogPosts.length) % blogPosts.length];
+  const next = blogPosts[(idx + 1) % blogPosts.length];
+  const relatedProject = post.relatedCaseId ? projects.find((pr) => pr.id === post.relatedCaseId) : null;
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}/`;
+
+  const tocHtml = post.sections
+    .map((sec, i) => `<a class="toc-pill" href="#${esc(sec.id)}">${i + 1}. ${esc(sec.heading)}</a>`)
+    .join('\n          ');
+
+  const sectionsHtml = post.sections
+    .map((sec) => {
+      const parasBefore = (sec.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('\n          ');
+      const codeHtml = sec.code
+        ? `<figure class="article-code">
+            <figcaption class="article-code__head"><span>${esc(sec.code.caption)}</span><span>${esc(sec.code.lang)}</span></figcaption>
+            <pre><code>${esc(sec.code.content)}</code></pre>
+          </figure>`
+        : '';
+      const parasAfter = (sec.paragraphsAfter || []).map((p) => `<p>${esc(p)}</p>`).join('\n          ');
+      const bulletsHtml = sec.bullets?.length
+        ? `<ul>${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
+        : '';
+      const calloutHtml = sec.callout
+        ? `<div class="callout-note callout-note--${esc(sec.callout.tone || 'butter')}"><strong>${esc(sec.callout.title)}:</strong> ${esc(sec.callout.text)}</div>`
+        : '';
+
+      return `<h2 id="${esc(sec.id)}">${esc(sec.heading)}</h2>
+          ${parasBefore}
+          ${codeHtml}
+          ${parasAfter}
+          ${bulletsHtml}
+          ${calloutHtml}`;
+    })
+    .join('\n\n          ');
+
+  const relatedCaseHtml = relatedProject
+    ? `<aside class="article-related-case" aria-label="Related case study">
+            <div>
+              <strong>Related case study: ${esc(relatedProject.title)}</strong>
+              <span>${esc(relatedProject.kind)} (${esc(relatedProject.result)})</span>
+            </div>
+            <a class="btn-ink" href="${caseHref(relatedProject.id)}">Read case study →</a>
+          </aside>`
+    : '';
+
+  const wordText = [
+    post.title,
+    post.subtitle,
+    post.summary,
+    ...post.sections.flatMap((s) => [
+      s.heading,
+      ...(s.paragraphs || []),
+      ...(s.paragraphsAfter || []),
+      ...(s.bullets || []),
+      s.callout?.text || '',
+    ]),
+  ].join(' ');
+  const wordCount = wordText.trim().split(/\s+/).filter(Boolean).length;
+
+  const extraGraph = [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${canonicalUrl}#article`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      headline: post.title,
+      description: post.summary,
+      url: canonicalUrl,
+      image: `${SITE_URL}/images/og-image.jpg?v=3`,
+      wordCount,
+      inLanguage: 'en-US',
+      datePublished: post.publishedIso,
+      dateModified: post.updatedIso,
+      keywords: post.tags.join(', '),
+      articleSection: post.category,
+      author: {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: person.fullName,
+        alternateName: person.name,
+        url: `${SITE_URL}/`,
+      },
+      publisher: {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: person.fullName,
+        url: `${SITE_URL}/`,
+      },
+    },
+  ];
+
+  const mainHtml = `
+      <div class="shell shell--narrow">
+        <header class="page-hero">
+          <p class="page-hero__crumb">
+            <a href="/">Home</a> <span aria-hidden="true">/</span>
+            <a href="/blog/">Blog</a> <span aria-hidden="true">/</span>
+            <span>${esc(post.category)}</span>
+          </p>
+          <h1 class="page-hero__title" style="font-family: var(--font-display); text-transform: none; letter-spacing: -0.03em; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12;">${esc(post.title)}</h1>
+          <p class="page-hero__sub">${esc(post.subtitle)}</p>
+          <div class="article-byline">
+            <span>By <strong>${esc(person.fullName)}</strong></span>
+            <span aria-hidden="true">·</span>
+            <time datetime="${esc(post.publishedIso)}">${esc(post.publishedHuman)}</time>
+            <span aria-hidden="true">·</span>
+            <span>${post.readMinutes} min read</span>
+            <span aria-hidden="true">·</span>
+            <span>${wordCount} words</span>
+          </div>
+          <div class="page-hero__meta">
+            ${post.tags.map((t) => `<span class="page-meta-pill">${esc(t)}</span>`).join('')}
+          </div>
+        </header>
+
+        <nav class="toc-pills" aria-label="Article sections">
+          ${tocHtml}
+        </nav>
+
+        <article class="legal-body">
+          <div class="callout-note callout-note--butter">
+            <strong>TL;DR:</strong> ${esc(post.summary)}
+          </div>
+
+          ${sectionsHtml}
+
+          ${relatedCaseHtml}
+
+          <div class="article-author-box">
+            <img src="${esc(person.portraitSm)}" width="64" height="64" alt="${esc(person.fullName)}" loading="lazy" />
+            <div>
+              <strong>Written by ${esc(person.fullName)} (${esc(person.name)})</strong>
+              <p>
+                Full-Stack, Android, and Systems Engineer in Patna, Bihar, India. Previously SWE Intern at AIIMS Patna
+                and Tech Head at Amity University Patna. <a href="/about/">More about me</a> or
+                <a href="/contact/">get in touch</a>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <nav class="article-pager" aria-label="More engineering articles">
+          <a class="article-pager__card" href="/blog/${esc(prev.slug)}/">
+            <span class="article-pager__dir">← Previous article</span>
+            <strong>${esc(prev.title)}</strong>
+          </a>
+          <a class="article-pager__card article-pager__card--next" href="/blog/${esc(next.slug)}/">
+            <span class="article-pager__dir">Next article →</span>
+            <strong>${esc(next.title)}</strong>
+          </a>
+        </nav>
+      </div>
+  `;
+
+  return renderStandalonePage({
+    slug: `blog/${post.slug}`,
+    activeRoute: 'blog',
+    title: `${post.title} | Bikash Kumar`,
+    description: post.summary,
+    breadcrumbName: post.title,
+    extraBreadcrumbs: [{ name: 'Blog', item: `${SITE_URL}/blog/` }],
+    schemaType: 'WebPage',
+    ogType: 'article',
+    articleMeta: `<meta property="article:published_time" content="${esc(post.publishedIso)}" />
+    <meta property="article:modified_time" content="${esc(post.updatedIso)}" />
+    <meta property="article:author" content="${SITE_URL}/" />`,
+    extraGraph,
+    bodyClass: 'page-studio blog-post-page',
+    mainHtml,
+    stylesheetTags,
+    includeAdSenseScript: true,
+  });
+}
+
 const STANDALONE_PAGES = {
   about: buildAboutPage,
+  blog: buildBlogIndexPage,
   contact: buildContactPage,
   'privacy-policy': buildPrivacyPolicyPage,
   terms: buildTermsPage,
@@ -1387,8 +1644,27 @@ export function seoPrerenderPlugin() {
           return next();
         }
 
-        // Dev server support for all 5 standalone AdSense/legal pages
-        const pageMatch = cleanPath.match(/^\/(about|contact|privacy-policy|terms|disclaimer)\/?$/i);
+        // Dev server support for /blog/<slug>/ articles
+        const blogPostMatch = cleanPath.match(/^\/blog\/([a-z0-9-]+)\/?$/i);
+        if (blogPostMatch) {
+          const postIdx = blogPosts.findIndex((p) => p.slug === blogPostMatch[1]);
+          if (postIdx !== -1) {
+            try {
+              const devStyleTag = '<link rel="stylesheet" href="/src/styles/main.css" />';
+              const rawHtml = buildBlogPostPage(blogPosts[postIdx], postIdx, devStyleTag);
+              const transformed = await server.transformIndexHtml(req.url, rawHtml);
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.end(transformed);
+              return;
+            } catch (err) {
+              return next(err);
+            }
+          }
+        }
+
+        // Dev server support for all standalone pages (/about/, /blog/, /contact/, legal pages)
+        const pageMatch = cleanPath.match(/^\/(about|blog|contact|privacy-policy|terms|disclaimer)\/?$/i);
         if (pageMatch) {
           const key = pageMatch[1].toLowerCase();
           const builder = STANDALONE_PAGES[key];
@@ -1439,12 +1715,19 @@ export function seoPrerenderPlugin() {
         writeFileSync(casePath, buildLegacyCaseRedirectHtml(), 'utf8');
       }
 
-      // 3. Emit all 5 statically pre-rendered AdSense & Legal standalone pages
+      // 3. Emit all statically pre-rendered standalone pages (/about/, /blog/, /contact/, legal)
       for (const [slug, builder] of Object.entries(STANDALONE_PAGES)) {
         const pageDir = join(distPath, slug);
         mkdirSync(pageDir, { recursive: true });
         writeFileSync(join(pageDir, 'index.html'), builder(stylesheetTags), 'utf8');
       }
+
+      // 4. Emit all statically pre-rendered long-form engineering articles at dist/blog/<slug>/index.html
+      blogPosts.forEach((post, idx) => {
+        const postDir = join(distPath, 'blog', post.slug);
+        mkdirSync(postDir, { recursive: true });
+        writeFileSync(join(postDir, 'index.html'), buildBlogPostPage(post, idx, stylesheetTags), 'utf8');
+      });
     },
   };
 }

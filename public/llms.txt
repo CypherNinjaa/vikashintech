@@ -4,9 +4,20 @@
 
 ## Primary Pages
 - Portfolio Home: https://vikashin.tech/
+- Engineering Blog: https://vikashin.tech/blog/
 - About Bikash Kumar: https://vikashin.tech/about/
 - Contact & Project Inquiries: https://vikashin.tech/contact/
 - Resume (PDF): https://vikashin.tech/Bikash-Kumar-Resume.pdf
+
+## Engineering Articles
+- [Building a Zero-Server Encrypted Android Photo Vault with Flutter, Kotlin/JNI, and TDLib](https://vikashin.tech/blog/zero-server-encrypted-android-photo-vault/)
+- [How I Built a Windows 11 Battery Monitor in Pure Rust Under 300 KB](https://vikashin.tech/blog/pure-rust-windows-11-taskbar-monitor-under-300kb/)
+- [Keeping a Three.js 3D PDF Reader at 60 fps Inside a Local-First React 19 PWA](https://vikashin.tech/blog/local-first-pwa-react-dexie-indexeddb-gist-sync/)
+- [Designing a 46-Route RBAC Clinical Residency Logbook with Next.js, Prisma, and PostgreSQL](https://vikashin.tech/blog/rbac-clinical-logbook-nextjs-prisma-postgresql/)
+- [Shipping a Community Android App to Google Play with RBAC Directories and QR Event Passes](https://vikashin.tech/blog/google-play-community-app-rbac-qr-passes/)
+- [Building 75 Bilingual Formula Solvers and Live Math Simulators in TypeScript](https://vikashin.tech/blog/interactive-math-simulators-typescript-vite/)
+- [Replacing Slow CMS Sites and 15 MB PDF Menus with Edge-Deployed Next.js and Local SEO](https://vikashin.tech/blog/edge-first-nextjs-cloudflare-workers-local-seo/)
+- [Fixing SPA Indexing Issues in Vite 8 and Migrating from GitHub Pages to Cloudflare Pages](https://vikashin.tech/blog/migrating-static-portfolio-github-pages-to-cloudflare-pages/)
 
 ## Legal & Site Policies
 - Privacy Policy: https://vikashin.tech/privacy-policy/

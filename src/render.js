@@ -10,6 +10,7 @@ import {
   experience,
   builds,
 } from './data.js';
+import { blogPosts } from './blog-data.js';
 
 const capIcons = {
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
@@ -282,6 +283,22 @@ export const renderers = {
   process: () =>
     process
       .map((s, i) => `<li><strong>${pad(i + 1)} · ${esc(s.title)}</strong><p>${esc(s.text)}</p></li>`)
+      .join(''),
+
+  latestPosts: () =>
+    blogPosts
+      .slice(0, 4)
+      .map(
+        (post) => `<a class="blog-card" href="/blog/${esc(post.slug)}/">
+          <div class="blog-card__top">
+            <span class="blog-card__cat blog-card__cat--${esc(post.tone || 'butter')}">${esc(post.category)}</span>
+            <span class="blog-card__meta">${esc(post.publishedHuman)} · ${post.readMinutes} min</span>
+          </div>
+          <h3 class="blog-card__title">${esc(post.title)}</h3>
+          <p class="blog-card__excerpt">${esc(post.summary)}</p>
+          <span class="blog-card__cta">Read article →</span>
+        </a>`,
+      )
       .join(''),
 
   socials: () =>
