@@ -4,6 +4,7 @@
 export const blogPosts = [
   {
     slug: 'zero-server-encrypted-android-photo-vault',
+    seoTitle: 'Zero-Server Encrypted Android Photo Vault | Bikash Kumar',
     title: 'Building a Zero-Server Encrypted Android Photo Vault with Flutter, Kotlin/JNI, and TDLib',
     subtitle: 'How Ambry encrypts photos and seekable videos on the handset using Argon2id, AES-256-GCM, and a localhost HTTP Range proxy.',
     category: 'Android & Security',
@@ -88,6 +89,7 @@ export const blogPosts = [
   },
   {
     slug: 'pure-rust-windows-11-taskbar-monitor-under-300kb',
+    seoTitle: 'Windows 11 Battery Monitor in Rust (<300 KB) | Bikash',
     title: 'How I Built a Windows 11 Battery Monitor in Pure Rust Under 300 KB',
     subtitle: 'Replacing 150 MB Electron tray apps with Win32 GDI, DWM rounded surfaces, BLE GATT 0x2A19, and Cargo size tuning.',
     category: 'Systems & Rust',
@@ -167,6 +169,7 @@ strip = "symbols"    # remove debug symbols from final .exe`,
   },
   {
     slug: 'local-first-pwa-react-dexie-indexeddb-gist-sync',
+    seoTitle: '60 fps Three.js PDF Reader in React 19 PWA | Bikash',
     title: 'Keeping a Three.js 3D PDF Reader at 60 fps Inside a Local-First React 19 PWA',
     subtitle: 'State isolation, Dexie IndexedDB schemas, Document Picture-in-Picture timers, and optional GitHub Gist sync in Study Schedule.',
     category: 'Web & Performance',
@@ -240,6 +243,7 @@ useEffect(() => {
   },
   {
     slug: 'rbac-clinical-logbook-nextjs-prisma-postgresql',
+    seoTitle: '46-Route RBAC Clinical Logbook in Next.js | Bikash Kumar',
     title: 'Designing a 46-Route RBAC Clinical Residency Logbook with Next.js, Prisma, and PostgreSQL',
     subtitle: 'Lessons from my AIIMS Patna Emergency Medicine internship: role isolation, audit trails, review queues, and zero-error deploys.',
     category: 'Backend & Full-Stack',
@@ -317,6 +321,7 @@ useEffect(() => {
   },
   {
     slug: 'google-play-community-app-rbac-qr-passes',
+    seoTitle: 'Shipping a Community Android App & QR Passes | Bikash',
     title: 'Shipping a Community Android App to Google Play with RBAC Directories and QR Event Passes',
     subtitle: 'What it took to launch MYS Connect for 500+ verified members across 12 Ranchi chapters and pass Play Console review.',
     category: 'Mobile & Product',
@@ -402,6 +407,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
   },
   {
     slug: 'interactive-math-simulators-typescript-vite',
+    seoTitle: '75 Formula Solvers & Math Simulators in TS | Bikash',
     title: 'Building 75 Bilingual Formula Solvers and Live Math Simulators in TypeScript',
     subtitle: 'How BCA Dojo turns static statistics PDFs into touch-friendly browser labs with Vite code splitting.',
     category: 'EdTech & Frontend',
@@ -480,6 +486,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
   },
   {
     slug: 'edge-first-nextjs-cloudflare-workers-local-seo',
+    seoTitle: 'Edge Next.js on Cloudflare Workers & Local SEO | Bikash',
     title: 'Replacing Slow CMS Sites and 15 MB PDF Menus with Edge-Deployed Next.js and Local SEO',
     subtitle: 'Practical performance and conversion lessons from building Essencea Unisex Salon and Oasis Cafe & Restro in Patna.',
     category: 'Edge & SEO',
@@ -550,6 +557,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
   },
   {
     slug: 'migrating-static-portfolio-github-pages-to-cloudflare-pages',
+    seoTitle: 'Vite 8 Pre-Rendering & Cloudflare Pages SEO | Bikash',
     title: 'Fixing SPA Indexing Issues in Vite 8 and Migrating from GitHub Pages to Cloudflare Pages',
     subtitle: 'How a custom build-time pre-render plugin, ISO-8601 JSON-LD, and clean trailing-slash URLs solved Google Search Console coverage errors.',
     category: 'DevOps & SEO',

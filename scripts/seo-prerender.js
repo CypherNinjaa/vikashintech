@@ -128,7 +128,12 @@ function buildCaseStructuredData(p, canonicalUrl) {
           headline: `${p.title} — ${p.kind}`,
           description: p.summary,
           url: canonicalUrl,
-          image: `${SITE_URL}${p.image}`,
+          image: {
+            '@type': 'ImageObject',
+            url: `${SITE_URL}${p.image}`,
+            width: p.width || 900,
+            height: p.height || 600,
+          },
           wordCount,
           inLanguage: 'en-US',
           datePublished: `${p.year}-01-01T00:00:00+05:30`,
@@ -206,6 +211,18 @@ function prerenderCaseHtml(templateHtml, p, idx) {
     `<meta property="og:description" content="${esc(pageDesc)}" />`,
   );
   out = out.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image" content="${SITE_URL}${esc(p.image)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:width" content="${p.width || 900}" />`,
+  );
+  out = out.replace(
+    /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:height" content="${p.height || 600}" />`,
+  );
+  out = out.replace(
     /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/i,
     `<meta property="og:image:alt" content="${esc(ogAlt)}" />`,
   );
@@ -216,6 +233,10 @@ function prerenderCaseHtml(templateHtml, p, idx) {
   out = out.replace(
     /<meta\s+name="twitter:description"[\s\S]*?\/>/i,
     `<meta name="twitter:description" content="${esc(pageDesc)}" />`,
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/i,
+    `<meta name="twitter:image" content="${SITE_URL}${esc(p.image)}" />`,
   );
   out = out.replace(
     /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/>/i,
@@ -534,6 +555,7 @@ function renderStandalonePage({
     <link rel="canonical" href="${canonicalUrl}" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Vikashintech Engineering Blog" href="${SITE_URL}/rss.xml" />
     <meta property="og:type" content="${esc(ogType)}" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Vikashintech" />
@@ -757,7 +779,7 @@ function buildAboutPage(stylesheetTags) {
   return renderStandalonePage({
     slug: 'about',
     activeRoute: 'about',
-    title: 'About Bikash Kumar (Vikashintech) — Full-Stack, Android & Systems Engineer',
+    title: 'About Bikash Kumar — Full-Stack & Systems Engineer',
     description:
       'About Bikash Kumar (Vikashintech): engineering story, AIIMS Patna & C-DAC experience, flagship architecture case studies, client services, and resume.',
     breadcrumbName: 'About',
@@ -935,7 +957,7 @@ function buildContactPage(stylesheetTags) {
   return renderStandalonePage({
     slug: 'contact',
     activeRoute: 'contact',
-    title: 'Contact Bikash Kumar (Vikashintech) — SWE Roles & Project Inquiries',
+    title: 'Contact Bikash Kumar — SWE Roles & Projects',
     description:
       'Contact Bikash Kumar (Vikashintech) for Software Engineer roles, freelance full-stack or Android projects, or open-source collaboration. Replies within 24 hours IST.',
     breadcrumbName: 'Contact',
@@ -1509,13 +1531,27 @@ function buildBlogPostPage(post, idx, stylesheetTags) {
       headline: post.title,
       description: post.summary,
       url: canonicalUrl,
-      image: `${SITE_URL}/images/og-image.jpg?v=3`,
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/og-image.jpg?v=3`,
+        width: 1200,
+        height: 630,
+      },
       wordCount,
       inLanguage: 'en-US',
       datePublished: post.publishedIso,
       dateModified: post.updatedIso,
       keywords: post.tags.join(', '),
       articleSection: post.category,
+      ...(relatedProject
+        ? {
+            about: {
+              '@type': 'SoftwareApplication',
+              name: relatedProject.title,
+              url: `${SITE_URL}${caseHref(relatedProject.id)}`,
+            },
+          }
+        : {}),
       author: {
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
@@ -1598,7 +1634,7 @@ function buildBlogPostPage(post, idx, stylesheetTags) {
   return renderStandalonePage({
     slug: `blog/${post.slug}`,
     activeRoute: 'blog',
-    title: `${post.title} | Bikash Kumar`,
+    title: post.seoTitle || `${post.title} | Bikash Kumar`,
     description: post.summary,
     breadcrumbName: post.title,
     extraBreadcrumbs: [{ name: 'Blog', item: `${SITE_URL}/blog/` }],
@@ -1623,6 +1659,117 @@ const STANDALONE_PAGES = {
   terms: buildTermsPage,
   disclaimer: buildDisclaimerPage,
 };
+
+function buildRssXml() {
+  const xmlEsc = (s) =>
+    String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const sorted = [...blogPosts].sort((a, b) => new Date(b.publishedIso) - new Date(a.publishedIso));
+  const lastBuild = new Date(sorted[0]?.updatedIso || DATE_MODIFIED_ISO).toUTCString();
+
+  const items = sorted
+    .map((post) => {
+      const link = `${SITE_URL}/blog/${post.slug}/`;
+      const pubDate = new Date(post.publishedIso).toUTCString();
+      const cats = [post.category, ...(post.tags || [])]
+        .map((c) => `      <category>${xmlEsc(c)}</category>`)
+        .join('\n');
+      return `    <item>
+      <title>${xmlEsc(post.title)}</title>
+      <link>${link}</link>
+      <guid isPermaLink="true">${link}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <author>${xmlEsc(person.email)} (${xmlEsc(person.fullName)})</author>
+      <description>${xmlEsc(post.summary)}</description>
+${cats}
+    </item>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vikashintech Engineering Blog — Bikash Kumar</title>
+    <link>${SITE_URL}/blog/</link>
+    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Original technical articles on Android cryptography, pure-Rust Win32 utilities, local-first React PWAs, PostgreSQL RBAC backends, and Cloudflare Pages SEO.</description>
+    <language>en-us</language>
+    <lastBuildDate>${lastBuild}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
+}
+
+function buildLlmsFullTxt() {
+  const lines = [
+    `# ${person.fullName} (${person.name}) — Full Site Corpus`,
+    '',
+    `> ${person.role} in ${person.location}. Website: ${SITE_URL}/ | Email: ${person.email}`,
+    '',
+    '## Summary Index',
+    `- Concise index: ${SITE_URL}/llms.txt`,
+    `- RSS feed: ${SITE_URL}/rss.xml`,
+    `- Sitemap: ${SITE_URL}/sitemap.xml`,
+    '',
+    '## Flagship Architecture Case Studies',
+    '',
+  ];
+
+  for (const p of projects) {
+    lines.push(`### ${p.title} — ${p.kind}`);
+    lines.push(`- URL: ${SITE_URL}${caseHref(p.id)}`);
+    lines.push(`- Live: ${p.url} | Repo: ${p.repo}`);
+    lines.push(`- Stack: ${p.stack.join(', ')}`);
+    lines.push(`- Result: ${p.result}`);
+    lines.push('');
+    lines.push(p.summary);
+    lines.push('');
+    lines.push(`Problem: ${p.problem}`);
+    lines.push('');
+    lines.push(`Tradeoff: ${p.tradeoff}`);
+    for (const para of p.deepDive || []) {
+      lines.push('');
+      lines.push(para);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Engineering Blog Articles');
+  lines.push('');
+
+  for (const post of blogPosts) {
+    lines.push(`### ${post.title}`);
+    lines.push(`- URL: ${SITE_URL}/blog/${post.slug}/`);
+    lines.push(`- Published: ${post.publishedHuman} | Category: ${post.category} | Tags: ${post.tags.join(', ')}`);
+    lines.push('');
+    lines.push(`TL;DR: ${post.summary}`);
+    for (const sec of post.sections) {
+      lines.push('');
+      lines.push(`#### ${sec.heading}`);
+      for (const p of sec.paragraphs || []) {
+        lines.push('');
+        lines.push(p);
+      }
+      for (const p of sec.paragraphsAfter || []) {
+        lines.push('');
+        lines.push(p);
+      }
+      if (sec.bullets?.length) {
+        lines.push('');
+        for (const b of sec.bullets) lines.push(`- ${b}`);
+      }
+    }
+    lines.push('');
+  }
+
+  return `${lines.join('\n')}\n`;
+}
 
 /* ============================================================================
    6. VITE PLUGIN (DEV MIDDLEWARE + BUILD STATIC PRERENDER)
@@ -1737,6 +1884,10 @@ export function seoPrerenderPlugin() {
         mkdirSync(postDir, { recursive: true });
         writeFileSync(join(postDir, 'index.html'), buildBlogPostPage(post, idx, stylesheetTags), 'utf8');
       });
+
+      // 5. Emit RSS 2.0 feed and full-text llms-full.txt corpus for readers and AI search engines
+      writeFileSync(join(distPath, 'rss.xml'), buildRssXml(), 'utf8');
+      writeFileSync(join(distPath, 'llms-full.txt'), buildLlmsFullTxt(), 'utf8');
     },
   };
 }
