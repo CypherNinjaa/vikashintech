@@ -6,8 +6,8 @@ import { renderers, renderArchSvg, esc, pad, caseHref } from '../src/render.js';
 
 const SITE_URL = 'https://vikashin.tech';
 const DATE_PUBLISHED_ISO = '2026-06-01T00:00:00+05:30';
-const DATE_MODIFIED_ISO = '2026-12-22T00:00:00+05:30';
-const EFFECTIVE_DATE_HUMAN = 'December 22, 2026';
+const DATE_MODIFIED_ISO = '2026-12-25T00:00:00+05:30';
+const EFFECTIVE_DATE_HUMAN = 'December 25, 2026';
 
 const ADSENSE_META_TAG = '<meta name="google-adsense-account" content="ca-pub-9726297865902200" />';
 const ADSENSE_SCRIPT_TAG = `<script
@@ -286,6 +286,14 @@ ${jsonLd}
 
   const pagerHtml = `<a class="cs-pager__card" data-theme="${esc(prev.theme || 'obsidian')}" href="${caseHref(prev.id)}"><span class="cs-pager__dir">← Previous project</span><strong>${esc(prev.title)}</strong><span>${esc(prev.kind)}</span></a><a class="cs-pager__card cs-pager__card--next" data-theme="${esc(next.theme || 'gold')}" href="${caseHref(next.id)}"><span class="cs-pager__dir">Next project →</span><strong>${esc(next.title)}</strong><span>${esc(next.kind)}</span></a>`;
   out = replaceEmptyTag(out, 'data-cs="pager"', pagerHtml);
+
+  const relatedPost =
+    blogPosts.find((b) => b.relatedCaseId === p.id) ||
+    (p.id === 'oasis-restro' ? getBlogPostBySlug('edge-first-nextjs-cloudflare-workers-local-seo') : null);
+  const relatedArticleHtml = relatedPost
+    ? `<aside class="article-related-case" aria-label="Related engineering article"><div><strong>Companion technical article: ${esc(relatedPost.title)}</strong><span>${esc(relatedPost.category)} · ${relatedPost.readMinutes} min read — ${esc(relatedPost.summary)}</span></div><a class="btn-ink" href="/blog/${esc(relatedPost.slug)}/">Read article →</a></aside>`
+    : `<aside class="article-related-case" aria-label="Engineering blog"><div><strong>More architecture write-ups</strong><span>Read 8 original engineering articles on Android cryptography, pure-Rust Win32 tools, local-first PWAs, RBAC backends, and edge SEO.</span></div><a class="btn-ink" href="/blog/">Browse blog →</a></aside>`;
+  out = replaceEmptyTag(out, 'data-cs="related-article"', relatedArticleHtml);
 
   out = replaceEmptyTag(out, 'data-render="socials"', renderers.socials());
   out = replaceEmptyTag(out, 'data-render="socialDots"', renderers.socialDots());
