@@ -11,7 +11,7 @@ export const blogPosts = [
     tone: 'cobalt',
     publishedIso: '2026-11-28T09:00:00+05:30',
     publishedHuman: 'November 28, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 8,
     relatedCaseId: 'ambry',
     tags: ['Flutter', 'Kotlin / JNI', 'AES-256-GCM', 'Argon2id', 'TDLib'],
@@ -67,6 +67,7 @@ export const blogPosts = [
         id: 'background-sync',
         heading: 'WorkManager deduplication and mid-range handset reality',
         paragraphs: [
+          "To check recovery, use a small test album with two different images and a second copy of the first image. Interrupt the connection during upload, restart the app and let it reconnect. Compare the restored files with the originals on a second device. Count both the logical album entries and the stored objects. A progress bar reaching 100% alone cannot tell you whether restore works.",
           'Android aggressively kills background services, and MediaStore routinely re-indexes files when a user renames a folder or restores from WhatsApp. If your uploader keys off file paths, you end up encrypting and uploading the same birthday photo three times.',
           'Ambry hashes candidate files with SHA-256 before encryption and checks the local SQLite index first. Only unseen digests enter the encryption queue. Uploads run inside WorkManager jobs constrained by battery and unmetered network settings chosen by the user, with small resumable chunk checkpoints so a train tunnel or flaky Wi-Fi router does not restart a large video from zero.',
         ],
@@ -89,19 +90,19 @@ export const blogPosts = [
   },
   {
     slug: 'pure-rust-windows-11-taskbar-monitor-under-300kb',
-    seoTitle: 'Windows 11 Battery Monitor in Rust (<300 KB) | Bikash',
-    title: 'How I Built a Windows 11 Battery Monitor in Pure Rust Under 300 KB',
+    seoTitle: 'Windows 11 Battery Monitor in Rust (<300 KiB) | Bikash',
+    title: 'How I Built a Windows 11 Battery Monitor in Pure Rust Under 300 KiB',
     subtitle: 'Replacing 150 MB Electron tray apps with Win32 GDI, DWM rounded surfaces, BLE GATT 0x2A19, and Cargo size tuning.',
     category: 'Systems & Rust',
     tone: 'gold',
     publishedIso: '2026-11-12T10:30:00+05:30',
     publishedHuman: 'November 12, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 7,
     relatedCaseId: 'batterypulse',
     tags: ['Rust', 'Win32 API', 'BLE GATT', 'DWM', 'Windows 11'],
     summary:
-      'Windows 11 hides Bluetooth battery levels inside Settings, and most tray apps bundle a Chromium runtime just to draw two digits. BatteryPulse pulls four hardware APIs into a ~296 KB native Rust binary that idles at ~0.35 MB of RAM.',
+      'Windows 11 hides Bluetooth battery levels inside Settings, and most tray apps bundle a Chromium runtime just to draw two digits. BatteryPulse pulls four hardware APIs into a 296.5 KiB native Rust binary that idles at ~0.35 MB of RAM.',
     sections: [
       {
         id: 'the-annoyance',
@@ -136,13 +137,14 @@ export const blogPosts = [
       },
       {
         id: 'cargo-size',
-        heading: 'Shrinking the release executable to ~296 KB',
+        heading: 'Shrinking the release executable to 296.5 KiB',
         paragraphs: [
-          'Default Cargo release builds keep unwinding tables, throughput-oriented inlining, and symbol metadata that push a Win32 Rust binary past 2 MB. Five Cargo profile flags cut the executable by nearly 85 percent with no code changes.',
+          "The v1.0.0 release on GitHub lists BatteryPulse.exe at 303,616 bytes. To check your copy in PowerShell, run (Get-Item .\\BatteryPulse.exe).Length / 1KB in the download folder. The result is 296.5 KiB. That distinction matters here because the same file measures 303.616 kB in decimal units. Compare the executable itself, excluding the source archive and debugging symbols.",
+          'The release profile below favors a small executable. Keep the target architecture and Rust toolchain fixed when comparing builds. Change one setting at a time and record the resulting file size.',
         ],
         code: {
           lang: 'toml',
-          caption: 'Cargo.toml release profile used to hit ~296 KB',
+          caption: 'Cargo.toml release profile used to hit 296.5 KiB',
           content: `[profile.release]
 opt-level = "z"      # optimize aggressively for binary size
 lto = "fat"          # cross-crate link-time dead code elimination
@@ -154,14 +156,14 @@ strip = "symbols"    # remove debug symbols from final .exe`,
         callout: {
           tone: 'mint',
           title: 'Measured result',
-          text: 'Final standalone x64 executable: ~296 KB on disk. Idle private working set in Task Manager: ~0.35 MB RAM with zero external DLLs or WebView2 dependency.',
+          text: 'Final standalone x64 executable: 296.5 KiB on disk. Idle private working set in Task Manager: ~0.35 MB RAM in one session. Memory usage varies by device and workload.',
         },
       },
       {
         id: 'tradeoffs',
         heading: 'When native Win32 beats cross-platform toolkits',
         paragraphs: [
-          'Custom GDI text alignment, rounded pill hit-testing, and DPI scaling take more boilerplate than dropping a React component into Tauri or Electron, and you give up hot reload and CSS layout. In return, the app cold-starts in under 20 ms, takes ~296 KB on disk, and ships without a bundled browser engine to patch.',
+          'Custom GDI text alignment, rounded pill hit-testing, and DPI scaling take more boilerplate than dropping a React component into Tauri or Electron, and you give up hot reload and CSS layout. In return, the app cold-starts in under 20 ms, takes 296.5 KiB on disk, and ships without a bundled browser engine to patch.',
           'I would still pick a web UI for a large productivity app, but for a small utility sitting in the taskbar 12 hours a day, writing directly against Win32 in Rust paid off.',
         ],
       },
@@ -176,7 +178,7 @@ strip = "symbols"    # remove debug symbols from final .exe`,
     tone: 'mint',
     publishedIso: '2026-10-24T08:30:00+05:30',
     publishedHuman: 'October 24, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 7,
     relatedCaseId: 'study',
     tags: ['React 19', 'TypeScript', 'Three.js', 'Dexie', 'IndexedDB'],
@@ -195,6 +197,7 @@ strip = "symbols"    # remove debug symbols from final .exe`,
         id: 'sixty-fps-bug',
         heading: 'The 1 Hz Pomodoro tick that tanked WebGL frame rate',
         paragraphs: [
+          "For a repeatable comparison, open the same PDF page twice at the same zoom level. Record ten seconds of page turns with the timer paused, then repeat with it running. In the Performance panel, look for a long frame every second. A repeating spike points toward the timer update. A spike only on the first visit to each page suggests decoding or texture upload instead.",
           'My first integrated build felt sluggish the moment a user opened a textbook while running the Pomodoro timer. Every second, the timer decremented its countdown inside Zustand, which triggered a re-render across the workspace shell, including the container mounting the Three.js WebGL flipbook canvas.',
           'Even though the PDF textures had not changed, React reconciled the viewer wrapper, recomputed props, and pushed unnecessary layout checks right in the middle of a page-flip animation. On laptops running on battery saver mode, page turns visibly stuttered.',
         ],
@@ -250,7 +253,7 @@ useEffect(() => {
     tone: 'coral',
     publishedIso: '2026-10-04T09:15:00+05:30',
     publishedHuman: 'October 4, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 8,
     relatedCaseId: null,
     tags: ['Next.js', 'PostgreSQL', 'Prisma ORM', 'RBAC', 'TypeScript'],
@@ -308,6 +311,7 @@ useEffect(() => {
         id: 'exports-and-push',
         heading: 'PDF/Excel exports and web push during shift changes',
         paragraphs: [
+          "A useful regression test uses two fictional residents and one supervisor. Give each resident a unique dummy entry, then export from each account. Compare the exported row IDs with the rows visible in the logbook. Repeat after changing the supervisor assignment. Check the file contents as well as the download status so a successful export cannot hide an incorrect scope.",
           'Hospital departments still need formatted printouts for university audits and accreditation packets. Server-side Excel and PDF generation compiles each resident’s totals per category straight from aggregated PostgreSQL queries so column sums always match the live dashboard.',
           'Adding web push notifications meant faculty did not have to keep refreshing the review inbox after night shifts, while residents got an instant nudge whenever a supervisor requested a correction before submission deadlines.',
         ],
@@ -328,7 +332,7 @@ useEffect(() => {
     tone: 'butter',
     publishedIso: '2026-09-19T11:00:00+05:30',
     publishedHuman: 'September 19, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 8,
     relatedCaseId: 'mys-connect',
     tags: ['Android', 'Google Play', 'Next.js', 'PostgreSQL', 'QR Passes'],
@@ -363,6 +367,7 @@ useEffect(() => {
         id: 'qr-passes',
         heading: 'Event QR passes that hold up under crowded venue signal',
         paragraphs: [
+          "A gate rehearsal needs two phones and a test pass. Scan the same pass at both entrances while offline, then reconnect in reverse order. Two disconnected devices cannot know what the other has accepted. Decide in advance which scans need a live check and how staff should resolve duplicates after sync. Keep test data separate from actual attendance.",
           'At a crowded community hall, mobile data drops right when 300 attendees arrive in the same 20 minutes. Paper lists cause arguments and duplicate entries; online-only QR lookups stall on loading spinners.',
           'Each digital pass encodes a compact signed token containing the event ID, member ID, pass version, and an HMAC-SHA256 signature. Volunteer gate scanners verify the signature immediately, check a local in-memory set of already-scanned pass IDs to block duplicate entry attempts, and sync check-in timestamps back to PostgreSQL in small batches as signal recovers.',
           'Showing a full-screen green banner for valid entry, amber for an already-used pass with the original check-in timestamp, and red for an invalid token meant volunteers could process a line of 300 guests without squinting at tiny toast alerts or searching spreadsheets.',
@@ -414,7 +419,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
     tone: 'sky',
     publishedIso: '2026-12-06T09:00:00+05:30',
     publishedHuman: 'December 6, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 8,
     relatedCaseId: 'bca-dojo',
     tags: ['TypeScript', 'React', 'Vite', 'EdTech', 'Canvas'],
@@ -462,6 +467,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
         id: 'touch-ols',
         heading: 'Keeping the OLS Residual Minimizer smooth on budget phones',
         paragraphs: [
+          "Try the points (1, 2), (2, 4) and (3, 6). With slope 2 and intercept 0 the squared error is zero. Move the intercept to 1 and all three predictions overshoot by one, giving a sum of squared errors of 3. If the chart reports 1, it is showing the mean instead of the sum. This tiny dataset checks both the arithmetic and the label.",
           'Dragging a regression line is straightforward with a mouse, but on a mid-range Android phone touch drags often scroll the page instead of moving a scatter point. Setting touch-action: none on the plot surface, listening to unified Pointer Events with setPointerCapture, batching recomputations inside requestAnimationFrame, and drawing onto a DPR-scaled canvas kept squared-error boxes, slope β₁, intercept β₀, and R² running at 60 fps.',
           'Canvas sharpness on high-DPI mobile screens requires multiplying the backing buffer dimensions by window.devicePixelRatio while keeping CSS width and height fixed, then scaling the 2D drawing context once per resize. Without that step, axis ticks and residual labels look blurry on 3x Android screens.',
           'We also gave each draggable scatter point a generous 22 px hit radius on coarse touch pointers even though the drawn dot is only 6 px wide. That small adjustment stopped students from missing points with their thumbs while testing how leverage points distort the fitted slope.',
@@ -493,7 +499,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
     tone: 'mint',
     publishedIso: '2026-10-15T10:00:00+05:30',
     publishedHuman: 'October 15, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 8,
     relatedCaseId: 'essencea',
     tags: ['Next.js', 'Cloudflare Workers', 'Schema.org', 'Core Web Vitals'],
@@ -513,6 +519,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
         id: 'edge-and-assets',
         heading: 'Edge delivery and strict WebP image budgets',
         paragraphs: [
+          "To separate image weight from cache effects, open the menu twice with browser caching disabled. Compare the transferred bytes, time to first byte and CF-Cache-Status for the same image URL. A fast second response with an equally large payload still costs a first-time visitor mobile data. Check the image dimensions against the actual menu width before changing cache settings.",
           'Deploying Essencea as a lean Next.js 16 app on Cloudflare Workers serves pages directly from Indian edge locations without origin cold starts. For Oasis Cafe & Restro, keeping the 250+ dish menu as typed client-side data gives instant category switching and search across Tandoor, North Indian, Chinese, South Indian, Pasta, and shakes without loading a single PDF.',
           'Structuring the restaurant menu as clean TypeScript data also makes price updates safe and fast. Instead of asking a designer to re-export a 14-page PDF every time paneer tikka prices change or a seasonal mocktail gets added, updating one data file updates search, category filters, and mobile pricing cards in one deploy.',
           'Unoptimized photography is usually what wrecks Core Web Vitals on local business sites. Every hero photo, bridal look, and overhead dish shot gets resized to its display breakpoints, encoded as WebP, and given explicit width and height attributes in HTML so Cumulative Layout Shift stays at zero while images decode. Above-the-fold hero images get fetchpriority="high", while gallery grids below the fold stay lazy-loaded.',
@@ -564,7 +571,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
     tone: 'cobalt',
     publishedIso: '2026-12-18T14:00:00+05:30',
     publishedHuman: 'December 18, 2026',
-    updatedIso: '2026-12-22T00:00:00+05:30',
+    updatedIso: '2026-12-31T13:19:00+05:30',
     readMinutes: 8,
     relatedCaseId: null,
     tags: ['Vite 8', 'Cloudflare Pages', 'Technical SEO', 'JSON-LD'],
@@ -576,7 +583,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
         heading: 'What Google Search Console actually flagged',
         paragraphs: [
           'Earlier versions of this portfolio served every project case study through a single shell file: /case.html?project=ambry, /case.html?project=study, and so on. That worked visually for humans running JavaScript, but in raw Wave-1 HTML every URL returned the same empty <h1>, the same <title>, and a hardcoded canonical pointing back to /case.html.',
-          'Search Console promptly filed those pages under "Crawled - currently not indexed" and "Discovered - currently not indexed". Even when Googlebot eventually executed JavaScript in Wave 2, seeing eight URLs share an identical initial HTML shell with a conflicting canonical tag gave the indexer strong duplicate-page signals.',
+          'Search Console grouped some URLs under "Crawled - currently not indexed" and others under "Discovered - currently not indexed". These labels describe the state of each URL. They do not establish why Google made that decision or whether a page will be indexed later.',
           'On top of that, ProfilePage JSON-LD used date-only strings like "2026-12-08" instead of full ISO-8601 timestamps with timezone offsets, triggering two non-critical structured data errors in the Profile Page enhancement report.',
         ],
       },
@@ -584,6 +591,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
         id: 'vite-prerender',
         heading: 'Zero-framework static pre-rendering in Vite closeBundle',
         paragraphs: [
+          "For example, fetch /case/ambry/ and /case/study/ directly and compare their HTML before JavaScript runs. Each response should contain its own title, canonical URL and project description. Then request a made-up path and check for a 404. An attractive error screen served with a success status can disguise a routing mistake.",
           'I did not want to rewrite a lightweight Vite portfolio into a heavy SSR framework just to output static HTML. Instead, I wrote a small Node plugin (scripts/seo-prerender.js) that runs in Vite’s closeBundle hook right after asset bundling completes.',
           'In Vite 8 (Rolldown), generating extra HTML files inside generateBundle can collide with asset emission order, whereas running in closeBundle lets the plugin read the final hashed dist/index.html and dist/case.html directly from disk after bundling has finished.',
           'The plugin reads the compiled dist/index.html, injects pre-rendered markup from the same pure renderer functions used in the browser, extracts the hashed /assets/*.css stylesheet tags, and emits standalone HTML pages for every route (/case/<id>/index.html, /about/index.html, /blog/<slug>/index.html, /contact/index.html, and the legal pages). Legacy /case.html?project=<id> stays around strictly as a noindex redirector so old backlinks keep working.',
@@ -617,7 +625,7 @@ export function verifyGateToken(raw: string, secret: string): GatePassPayload | 
         paragraphs: [
           'Switching hosts without breaking subdomains or email routing requires listing every DNS record before deleting anything. On vikashin.tech, only the four GitHub Pages apex A records (185.199.108-111.153) and the www CNAME were replaced with proxied CNAMEs pointing to vikashintech.pages.dev.',
           'All subdomain records (ambry, study, bca, contact), Cloudflare Email Routing MX records, DKIM/DMARC/SPF TXT records, and Google Search Console verification TXT records remained completely untouched. Once the Pages build passed on Node 22 and returned HTTP 200 across valid routes and HTTP 404 on unknown paths, I removed the old GitHub Pages workflow, CNAME, and .nojekyll files and disabled GitHub Pages in the repository settings.',
-          'One subtle Cloudflare Pages behavior worth checking right after cutover is automatic .html stripping: requests to /case.html receive an HTTP 308 redirect to /case, while directory routes like /case/ambry/ and /blog/ serve HTTP 200 directly with zero redirect hops. Verifying live responses with both Googlebot and Mediapartners-Google user agents caught that immediately and confirmed Cloudflare returned zero challenge pages on HTML, robots.txt, ads.txt, or sitemap.xml.',
+          'One subtle Cloudflare Pages behavior worth checking right after cutover is automatic .html stripping: requests to /case.html receive an HTTP 308 redirect to /case, while directory routes like /case/ambry/ and /blog/ serve HTTP 200 directly with zero redirect hops. Changing the user agent can reveal differences in responses. Only verified request logs can show what the real crawlers received.',
         ],
         bullets: [
           'Match sitemap.xml trailing slashes exactly to your host’s canonical redirect behavior to avoid 301 chains.',

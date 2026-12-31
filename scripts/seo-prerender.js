@@ -5,7 +5,6 @@ import { blogPosts, getBlogPostBySlug } from '../src/blog-data.js';
 import { renderers, renderArchSvg, esc, pad, caseHref } from '../src/render.js';
 
 const SITE_URL = 'https://vikashin.tech';
-const DATE_PUBLISHED_ISO = '2026-06-01T00:00:00+05:30';
 const DATE_MODIFIED_ISO = '2026-12-25T00:00:00+05:30';
 const EFFECTIVE_DATE_HUMAN = 'December 25, 2026';
 
@@ -136,8 +135,7 @@ function buildCaseStructuredData(p, canonicalUrl) {
           },
           wordCount,
           inLanguage: 'en-US',
-          datePublished: `${p.year}-01-01T00:00:00+05:30`,
-          dateModified: DATE_MODIFIED_ISO,
+          // Project years do not establish publication dates for the case studies.
           author: {
             '@type': 'Person',
             '@id': `${SITE_URL}/#person`,
@@ -244,9 +242,7 @@ function prerenderCaseHtml(templateHtml, p, idx) {
   );
 
   // Inject article timestamps + static JSON-LD inside <head>
-  const articleMetaAndLd = `    <meta property="article:published_time" content="${p.year}-01-01T00:00:00+05:30" />
-    <meta property="article:modified_time" content="${DATE_MODIFIED_ISO}" />
-    <meta property="article:author" content="${SITE_URL}/" />
+  const articleMetaAndLd = `    <meta property="article:author" content="${SITE_URL}/" />
     <script type="application/ld+json">
 ${jsonLd}
     </script>
@@ -527,8 +523,6 @@ function renderStandalonePage({
           name: title,
           description: trimmedDesc,
           isPartOf: { '@id': `${SITE_URL}/#website` },
-          datePublished: DATE_PUBLISHED_ISO,
-          dateModified: DATE_MODIFIED_ISO,
           inLanguage: 'en-US',
           author: {
             '@type': 'Person',
@@ -988,7 +982,7 @@ function buildPrivacyPolicyPage(stylesheetTags) {
             messages, and your privacy rights.
           </p>
           <div class="page-hero__meta">
-            <span class="page-meta-pill page-meta-pill--gold">Effective &amp; Last Updated: ${EFFECTIVE_DATE_HUMAN}</span>
+            <span class="page-meta-pill page-meta-pill--gold">Effective &amp; Last Updated: December 31, 2026</span>
             <span class="page-meta-pill">Operator: Bikash Kumar (Vikashintech)</span>
           </div>
         </header>
@@ -1046,9 +1040,8 @@ function buildPrivacyPolicyPage(stylesheetTags) {
             </li>
             <li>
               <strong>EEA, UK &amp; Switzerland Consent Controls (CMP):</strong> For visitors in the European Economic Area
-              (EEA), the United Kingdom, and Switzerland, this Site follows Google’s EU User Consent Policy using Google’s
-              certified Consent Management Platform (CMP) via AdSense Privacy &amp; Messaging when advertising is active.
-              You can grant, customize, or withdraw consent for cookies and personalized ads through the consent prompt at
+              (EEA), the United Kingdom, and Switzerland, personalized Google ads require consent through a Google-certified consent management platform (CMP).
+              When displayed, the consent prompt lets you manage your advertising choices at
               any time.
             </li>
             <li>
